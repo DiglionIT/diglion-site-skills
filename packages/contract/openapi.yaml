@@ -1,0 +1,684 @@
+openapi: 3.1.0
+info:
+  title: Diglion Skills API
+  version: 0.1.0
+  summary: Catálogo de skills, repositórios, conectores e sites, o conector MCP e a inscrição no e-mail da semana.
+  description: |
+    Fonte da verdade entre `apps/web`, `apps/api` e o conector MCP. Os tipos TypeScript são gerados deste arquivo
+    (`npm run contract:gen`) e nunca editados à mão. Rota nova ou alterada: este arquivo primeiro.
+
+    ## Convenções
+
+    - Tudo é público e só de leitura, menos `POST /v1/inscricoes`. Não há login: nenhuma operação declara `security`.
+    - O limite de chamadas por endereço vale em todas as rotas (`429` com `retry-after`).
+    - Os campos de JSON usam `snake_case`, como os campos dos arquivos de conteúdo e as entradas das ferramentas do MCP.
+    - Listas de itens são paginadas (`pagina`, `por_pagina`, máximo 100 por página).
+    - Todo erro é `application/problem+json` (RFC 9457) com `code` fixo e `requestId`. Renomear um `code` é quebra de
+      contrato. A pilha de chamadas nunca vai na resposta.
+    - O corpo de qualquer requisição tem limite de 64 KB; acima disso a API responde 422 `validation.failed`.
+
+    ## Catálogo de `code`
+
+    | Status | `code` | Quando |
+    |---|---|---|
+    | 404 | `not_found` | Rota inexistente |
+    | 404 | `catalogo.item_nao_encontrado` | O `id` do item não existe; `parecidos` traz ids próximos |
+    | 404 | `catalogo.kit_nao_encontrado` | O `id` do kit não existe; `parecidos` traz ids próximos |
+    | 422 | `validation.failed` | Formato inválido (parâmetro, corpo, e-mail); detalhes em `fields`. Também: JSON malformado, tipo de conteúdo diferente de `application/json` e corpo acima de 64 KB (`fields._root`) |
+    | 429 | `rate_limit.exceeded` | Limite de chamadas por endereço; `retry-after` indica a espera |
+    | 500 | `internal` | Erro inesperado; use o `requestId` para achar o log |
+    | 503 | `comunidade.lista_indisponivel` | O serviço de e-mail está fora do ar; nada foi guardado; tente de novo depois |
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Proprietary
+servers:
+  - url: http://localhost:8080
+    description: local
+
+tags:
+  - name: Catalogo
+    description: Categorias, itens, kits, recomendação e configuração pública do site.
+  - name: Comunidade
+    description: Inscrição no e-mail da semana.
+  - name: Conector
+    description: Conector MCP remoto (HTTP) e o catálogo em formatos que a IA lê.
+  - name: System
+    description: Saúde.
+
+security: []
+
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      tags: [System]
+      summary: Saúde da API
+      responses:
+        '200':
+          description: API no ar
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Health' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /v1/categorias:
+    get:
+      operationId: listarCategorias
+      tags: [Catalogo]
+      summary: As nove categorias, com a contagem de itens de cada uma
+      responses:
+        '200':
+          description: As categorias, em ordem fixa
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CategoriasResponse' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /v1/itens:
+    get:
+      operationId: buscarItens
+      tags: [Catalogo]
+      summary: Busca e filtros de itens
+      description: |
+        A busca ignora acento e procura no nome, na explicação, nas categorias e nos apelidos. O nome pesa mais, os
+        apelidos depois, e "Usamos na Diglion" desempata. Sem `busca`, lista tudo, com os que a Diglion usa primeiro.
+        Quando nada é achado, `sugestoes` traz categorias e termos parecidos.
+      parameters:
+        - { $ref: '#/components/parameters/Busca' }
+        - { $ref: '#/components/parameters/Tipo' }
+        - { $ref: '#/components/parameters/Custo' }
+        - { $ref: '#/components/parameters/Usamos' }
+        - { $ref: '#/components/parameters/Categoria' }
+        - { $ref: '#/components/parameters/Pagina' }
+        - { $ref: '#/components/parameters/PorPagina' }
+      responses:
+        '200':
+          description: Uma página de itens
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ItensResponse' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /v1/itens/{id}:
+    get:
+      operationId: detalharItem
+      tags: [Catalogo]
+      summary: Um item, com "combina com" e "está nos kits"
+      parameters:
+        - { $ref: '#/components/parameters/ItemId' }
+      responses:
+        '200':
+          description: O item completo
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Item' }
+        '404': { $ref: '#/components/responses/ItemNaoEncontrado' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /v1/kits:
+    get:
+      operationId: listarKits
+      tags: [Catalogo]
+      summary: Os kits prontos
+      responses:
+        '200':
+          description: Os kits, sem os itens
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KitsResponse' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /v1/kits/{id}:
+    get:
+      operationId: abrirKit
+      tags: [Catalogo]
+      summary: Um kit, com os itens em ordem de uso
+      parameters:
+        - { $ref: '#/components/parameters/KitId' }
+      responses:
+        '200':
+          description: O kit com os itens
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Kit' }
+        '404': { $ref: '#/components/responses/KitNaoEncontrado' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /v1/recomendar:
+    post:
+      operationId: recomendar
+      tags: [Catalogo]
+      summary: Recomenda itens para um projeto descrito em texto
+      description: |
+        Regra por palavras, apelidos e sinais dos kits, sem IA no servidor. Quando a descrição não diz o tipo de
+        projeto, a linguagem ou se é conteúdo ou código, devolve `perguntas_pendentes` para o Claude perguntar e
+        chamar de novo. Quando nada serve, traz o link da comunidade em `comunidade_url`. Não guarda o texto enviado.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RecomendarRequest' }
+            example: { projeto: Vou fazer um site para uma clínica, ja_tenho: [playwright] }
+      responses:
+        '200':
+          description: A lista ordenada e as perguntas que faltam
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RecomendarResponse' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /v1/site:
+    get:
+      operationId: lerSite
+      tags: [Catalogo]
+      summary: Configuração pública do site
+      description: O link do grupo da comunidade vem só daqui. Sem link, o botão some em todos os lugares.
+      responses:
+        '200':
+          description: A configuração
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Site' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /v1/inscricoes:
+    post:
+      operationId: inscreverEmail
+      tags: [Comunidade]
+      summary: Inscreve um e-mail no e-mail da semana
+      description: |
+        Envia o e-mail à lista com confirmação por e-mail. A resposta é a mesma para e-mail novo e repetido, e nada é
+        duplicado. Só o e-mail e a data do aceite são guardados, no serviço de e-mail.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/InscricaoRequest' }
+            example: { email: pessoa@exemplo.com.br }
+      responses:
+        '202':
+          description: Pedido recebido; a pessoa precisa confirmar pelo e-mail
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InscricaoResponse' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '500': { $ref: '#/components/responses/InternalError' }
+        '503': { $ref: '#/components/responses/ListaIndisponivel' }
+
+  /mcp:
+    post:
+      operationId: conectarMcp
+      tags: [Conector]
+      summary: Conector MCP (transporte HTTP, só de leitura, sem estado)
+      description: |
+        Recebe uma mensagem JSON-RPC do protocolo MCP e responde no mesmo formato. Seis ferramentas: `listar_categorias`,
+        `buscar`, `detalhar`, `listar_kits`, `abrir_kit` e `recomendar`. Não guarda estado entre chamadas, não pede
+        login e não guarda o texto da pessoa.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: true }
+      responses:
+        '200':
+          description: Resposta JSON-RPC
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /llms.txt:
+    get:
+      operationId: lerLlmsTxt
+      tags: [Conector]
+      summary: O catálogo em texto, para a IA ler pelo link
+      responses:
+        '200':
+          description: Os itens em texto, agrupados por categoria
+          content:
+            text/plain:
+              schema: { type: string }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+  /catalogo.json:
+    get:
+      operationId: lerCatalogoJson
+      tags: [Conector]
+      summary: O catálogo completo em JSON
+      responses:
+        '200':
+          description: Categorias, kits e todos os itens
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CatalogoCompleto' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '500': { $ref: '#/components/responses/InternalError' }
+
+components:
+  parameters:
+    Busca:
+      name: busca
+      in: query
+      description: Texto livre; ignora acento.
+      schema: { type: string, minLength: 1, maxLength: 100 }
+    Tipo:
+      name: tipo
+      in: query
+      schema: { $ref: '#/components/schemas/Tipo' }
+    Custo:
+      name: custo
+      in: query
+      schema: { $ref: '#/components/schemas/Custo' }
+    Usamos:
+      name: usamos
+      in: query
+      description: '`true` devolve só o que a Diglion usa.'
+      schema: { type: boolean }
+    Categoria:
+      name: categoria
+      in: query
+      schema: { $ref: '#/components/schemas/CategoriaId' }
+    Pagina:
+      name: pagina
+      in: query
+      schema: { type: integer, minimum: 1, default: 1 }
+    PorPagina:
+      name: por_pagina
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    ItemId:
+      name: id
+      in: path
+      required: true
+      schema: { $ref: '#/components/schemas/Id' }
+    KitId:
+      name: id
+      in: path
+      required: true
+      schema: { $ref: '#/components/schemas/Id' }
+
+  schemas:
+    ProblemDetails:
+      type: object
+      description: RFC 9457 com os campos de extensão `code`, `fields` e `requestId`.
+      required: [type, title, status, code, requestId]
+      properties:
+        type:
+          type: string
+          format: uri-reference
+          description: Identificador do tipo do problema (ex. `/errors/catalogo.item_nao_encontrado`).
+        title: { type: string }
+        status: { type: integer, minimum: 400, maximum: 599 }
+        detail: { type: string }
+        instance:
+          type: string
+          description: Caminho da requisição que originou o problema, sem a query string.
+        code:
+          type: string
+          description: Código fixo `<módulo>.<motivo>` (ou `internal`). A web chaveia nele.
+          examples: [catalogo.item_nao_encontrado]
+        fields:
+          type: object
+          description: Mensagens por campo (caminho com ponto). Presente em 422.
+          additionalProperties:
+            type: array
+            items: { type: string }
+        requestId:
+          type: string
+          description: Identificador da requisição, o mesmo do log e do cabeçalho `x-request-id`.
+
+    NaoEncontrado:
+      description: ProblemDetails de item ou kit inexistente, com sugestões.
+      allOf:
+        - { $ref: '#/components/schemas/ProblemDetails' }
+        - type: object
+          required: [parecidos]
+          properties:
+            parecidos:
+              type: array
+              description: Ids existentes parecidos com o pedido, do mais próximo ao mais distante.
+              maxItems: 5
+              items: { $ref: '#/components/schemas/Id' }
+
+    Health:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status: { type: string, enum: [ok] }
+
+    Id:
+      type: string
+      pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'
+      maxLength: 80
+      examples: [impeccable]
+
+    CategoriaId:
+      type: string
+      enum: [conteudo, programacao, design, seguranca, automacao, negocios, documentos, noar, economia]
+
+    Tipo:
+      type: string
+      enum: [skill, repositorio, mcp, site, ferramenta]
+
+    Custo:
+      type: string
+      enum: [gratis, freemium, pago]
+
+    Categoria:
+      type: object
+      additionalProperties: false
+      required: [id, nome, descricao, total]
+      properties:
+        id: { $ref: '#/components/schemas/CategoriaId' }
+        nome: { type: string, examples: [Produzir conteúdo] }
+        descricao: { type: string }
+        total:
+          type: integer
+          minimum: 0
+          description: Quantos itens a categoria tem (um item em duas categorias conta nas duas).
+
+    CategoriasResponse:
+      type: object
+      additionalProperties: false
+      required: [categorias]
+      properties:
+        categorias:
+          type: array
+          items: { $ref: '#/components/schemas/Categoria' }
+
+    ItemResumo:
+      type: object
+      additionalProperties: false
+      required: [id, nome, tipo, categorias, custo, usamos, o_que_faz, link, instalar]
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        nome: { type: string }
+        tipo: { $ref: '#/components/schemas/Tipo' }
+        categorias:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/CategoriaId' }
+        custo: { $ref: '#/components/schemas/Custo' }
+        usamos:
+          type: boolean
+          description: Selo "Usamos na Diglion".
+        o_que_faz: { type: string }
+        link:
+          type: string
+          format: uri
+          pattern: '^https://'
+          description: Sempre `https`; item sem link `https` nunca aparece.
+        instalar:
+          type: [string, 'null']
+          description: Comando que a pessoa copia; nulo quando o item não se instala por comando.
+
+    KitRef:
+      type: object
+      additionalProperties: false
+      required: [id, nome]
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        nome: { type: string }
+
+    Item:
+      description: O item completo da página do item.
+      allOf:
+        - { $ref: '#/components/schemas/ItemResumo' }
+        - type: object
+          required: [quando_usar, conferido_em, combina, kits]
+          properties:
+            quando_usar: { type: string }
+            conferido_em:
+              type: string
+              format: date
+              description: Data da última conferência de link, licença e preço.
+            combina:
+              type: array
+              items: { $ref: '#/components/schemas/ItemResumo' }
+            kits:
+              type: array
+              description: Os kits em que o item está.
+              items: { $ref: '#/components/schemas/KitRef' }
+
+    Sugestoes:
+      type: object
+      additionalProperties: false
+      required: [categorias, termos]
+      properties:
+        categorias:
+          type: array
+          items: { $ref: '#/components/schemas/CategoriaId' }
+        termos:
+          type: array
+          items: { type: string }
+
+    ItensResponse:
+      type: object
+      additionalProperties: false
+      required: [itens, pagina, por_pagina, total]
+      properties:
+        itens:
+          type: array
+          maxItems: 100
+          items: { $ref: '#/components/schemas/ItemResumo' }
+        pagina: { type: integer, minimum: 1 }
+        por_pagina: { type: integer, minimum: 1, maximum: 100 }
+        total: { type: integer, minimum: 0 }
+        sugestoes:
+          description: Presente só quando nada foi achado.
+          $ref: '#/components/schemas/Sugestoes'
+
+    KitResumo:
+      type: object
+      additionalProperties: false
+      required: [id, nome, descricao, total]
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        nome: { type: string, examples: [Vou criar um site] }
+        descricao: { type: string }
+        total: { type: integer, minimum: 1 }
+
+    KitsResponse:
+      type: object
+      additionalProperties: false
+      required: [kits]
+      properties:
+        kits:
+          type: array
+          items: { $ref: '#/components/schemas/KitResumo' }
+
+    Kit:
+      description: Um kit com os itens em ordem de uso.
+      allOf:
+        - { $ref: '#/components/schemas/KitResumo' }
+        - type: object
+          required: [itens]
+          properties:
+            itens:
+              type: array
+              items: { $ref: '#/components/schemas/ItemResumo' }
+
+    RecomendarRequest:
+      type: object
+      additionalProperties: false
+      required: [projeto]
+      properties:
+        projeto: { type: string, minLength: 1, maxLength: 2000 }
+        ja_tenho:
+          type: array
+          description: Ids dos itens que a pessoa já tem instalados; saem da lista.
+          maxItems: 50
+          items: { $ref: '#/components/schemas/Id' }
+
+    Recomendacao:
+      type: object
+      additionalProperties: false
+      required: [item, motivo, kit]
+      properties:
+        item: { $ref: '#/components/schemas/ItemResumo' }
+        motivo: { type: string }
+        kit:
+          description: O kit que trouxe o item, ou nulo quando bateu direto pelas palavras.
+          oneOf:
+            - { $ref: '#/components/schemas/KitRef' }
+            - { type: 'null' }
+
+    RecomendarResponse:
+      type: object
+      additionalProperties: false
+      required: [itens, perguntas_pendentes, comunidade_url]
+      properties:
+        itens:
+          type: array
+          items: { $ref: '#/components/schemas/Recomendacao' }
+        perguntas_pendentes:
+          type: array
+          description: O que falta saber para recomendar melhor; o Claude pergunta e chama de novo.
+          items: { type: string }
+        comunidade_url:
+          type: [string, 'null']
+          format: uri
+          description: Preenchido quando nada serve e o link da comunidade existe.
+
+    Site:
+      type: object
+      additionalProperties: false
+      required: [comunidade_url]
+      properties:
+        comunidade_url:
+          type: [string, 'null']
+          format: uri
+          description: Link do grupo da comunidade; nulo faz o botão sumir.
+
+    InscricaoRequest:
+      type: object
+      additionalProperties: false
+      required: [email]
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+
+    InscricaoResponse:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status: { type: string, enum: [confirmar_no_email] }
+
+    CatalogoCompleto:
+      type: object
+      additionalProperties: false
+      required: [categorias, kits, itens]
+      properties:
+        categorias:
+          type: array
+          items: { $ref: '#/components/schemas/Categoria' }
+        kits:
+          type: array
+          items:
+            allOf:
+              - { $ref: '#/components/schemas/KitResumo' }
+              - type: object
+                required: [itens]
+                properties:
+                  itens:
+                    type: array
+                    items: { $ref: '#/components/schemas/Id' }
+        itens:
+          type: array
+          items: { $ref: '#/components/schemas/Item' }
+
+  responses:
+    ItemNaoEncontrado:
+      description: O item não existe (`catalogo.item_nao_encontrado`); `parecidos` traz ids próximos.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/NaoEncontrado' }
+          example:
+            type: /errors/catalogo.item_nao_encontrado
+            title: Item não encontrado
+            status: 404
+            code: catalogo.item_nao_encontrado
+            parecidos: [impeccable]
+            requestId: 0192b7c4-5e1a-7c3d-9a41-6f2b8d1e0a77
+    KitNaoEncontrado:
+      description: O kit não existe (`catalogo.kit_nao_encontrado`); `parecidos` traz ids próximos.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/NaoEncontrado' }
+          example:
+            type: /errors/catalogo.kit_nao_encontrado
+            title: Kit não encontrado
+            status: 404
+            code: catalogo.kit_nao_encontrado
+            parecidos: [site]
+            requestId: 0192b7c4-5e1a-7c3d-9a41-6f2b8d1e0a77
+    ValidationFailed:
+      description: Formato inválido (`validation.failed`); detalhes por campo em `fields`.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetails' }
+          example:
+            type: /errors/validation.failed
+            title: Dados inválidos
+            status: 422
+            code: validation.failed
+            fields: { por_pagina: ['Valor acima do máximo'] }
+            requestId: 0192b7c4-5e1a-7c3d-9a41-6f2b8d1e0a77
+    TooManyRequests:
+      description: Limite de chamadas por endereço (`rate_limit.exceeded`); vale para todas as rotas.
+      headers:
+        retry-after:
+          required: true
+          description: Segundos até a próxima tentativa permitida.
+          schema: { type: integer, minimum: 0 }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetails' }
+          example:
+            type: /errors/rate_limit.exceeded
+            title: Muitas requisições
+            status: 429
+            code: rate_limit.exceeded
+            requestId: 0192b7c4-5e1a-7c3d-9a41-6f2b8d1e0a77
+    ListaIndisponivel:
+      description: O serviço de e-mail está fora do ar (`comunidade.lista_indisponivel`); nada foi guardado.
+      headers:
+        retry-after:
+          required: false
+          description: Segundos até valer a pena tentar de novo.
+          schema: { type: integer, minimum: 0 }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetails' }
+          example:
+            type: /errors/comunidade.lista_indisponivel
+            title: Não deu agora, tente em alguns minutos
+            status: 503
+            code: comunidade.lista_indisponivel
+            requestId: 0192b7c4-5e1a-7c3d-9a41-6f2b8d1e0a77
+    InternalError:
+      description: Erro inesperado (`internal`). Sem pilha; use o `requestId` para achar o log.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetails' }
+          example:
+            type: /errors/internal
+            title: Erro interno
+            status: 500
+            code: internal
+            requestId: 0192b7c4-5e1a-7c3d-9a41-6f2b8d1e0a77

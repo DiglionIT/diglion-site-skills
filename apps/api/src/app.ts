@@ -10,7 +10,7 @@ import {
 import { registerHealthRoutes } from './http/health-routes.js';
 import { generateRequestId } from './http/request-id.js';
 import { installRequestHooks } from './http/request-hooks.js';
-import './http/types.js';
+import type { RegisteredRoute } from './http/types.js';
 import type { Config } from './shared/config.js';
 import { TooManyRequests } from './shared/errors/index.js';
 
@@ -47,6 +47,14 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
     requestTimeout: REQUEST_TIMEOUT_MS,
     frameworkErrors: frameworkErrorHandler,
     exposeHeadRoutes: false,
+  });
+
+  const routeRegistry: RegisteredRoute[] = [];
+  app.decorate('routeRegistry', routeRegistry);
+  app.addHook('onRoute', (route) => {
+    for (const method of [route.method].flat()) {
+      if (method !== 'HEAD' && method !== 'OPTIONS') routeRegistry.push({ method, url: route.url });
+    }
   });
 
   installRequestHooks(app);

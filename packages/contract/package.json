@@ -1,0 +1,25 @@
+{
+  "name": "@skills/contract",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Contrato OpenAPI 3.1 (fonte da verdade entre a web e a API) e os tipos TypeScript gerados.",
+  "types": "./src/schema.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/schema.d.ts"
+    },
+    "./openapi.yaml": "./openapi.yaml"
+  },
+  "files": [
+    "openapi.yaml",
+    "src/schema.d.ts"
+  ],
+  "scripts": {
+    "contract:gen": "openapi-typescript openapi.yaml -o src/schema.d.ts",
+    "contract:check": "openapi-typescript openapi.yaml -o src/schema.d.ts --check"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0"
+  }
+}

@@ -101,3 +101,7 @@ Nenhum é tarefa de código. Cada um bloqueia só a tarefa indicada.
 ## Blockers
 
 Nenhum bloqueio ativo. P2 a P5 e o material de origem (extra) só bloqueiam as tarefas indicadas.
+
+### AD-014: Forma do JSON da API (2026-12-19)
+
+**Decision:** campos em `snake_case` (`o_que_faz`, `quando_usar`, `conferido_em`, `por_pagina`, `ja_tenho`, `perguntas_pendentes`, `comunidade_url`); 404 de item e kit traz `parecidos` (ids); inscrição responde `202` com `status: confirmar_no_email`. **Reason:** mesma grafia dos arquivos de conteúdo e das entradas do MCP, sem tradução entre as pontas.

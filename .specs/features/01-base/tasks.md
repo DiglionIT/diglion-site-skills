@@ -76,7 +76,7 @@ Detalhe: T2 e T4 saem da T1 e podem andar em paralelo; T3 depende só da T2; T5 
 
 ### T3: Contrato
 
-**Status:** pending
+**Status:** done
 
 **What:**
 - `openapi.yaml` com todas as rotas e erros do desenho;
