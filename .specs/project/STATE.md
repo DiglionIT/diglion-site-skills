@@ -1,0 +1,95 @@
+# State
+
+**Last Updated:** 2026-12-19
+**Current Work:** Specs completas (6 features, 32 tarefas, 0 concluídas). **Próximo passo: T1** (monorepo e controle por specs, feature `01-base`). Aguarda a aprovação do desenho v2 pelo dono do produto e os pré-requisitos P2 a P5 nas tarefas que dependem deles. Retomada: ver `.specs/HANDOFF.md`.
+
+---
+
+## Pré-requisitos da Diglion (P1 a P5)
+
+Nenhum é tarefa de código. Cada um bloqueia só a tarefa indicada.
+
+| # | O quê | Quem | Bloqueia | Situação |
+|---|---|---|---|---|
+| P1 | Criar o repositório no GitHub (privado até o lançamento) | Dono do produto | T1 | Resolvido: `DiglionIT/diglion-site-skills` existe (o desenho previa `diglion-skills`; o nome ficou como foi criado) |
+| P2 | Entrada de DNS `skills.diglion.com.br` para a VPS Oracle e dizer qual proxy ela usa | Responsável pela infraestrutura | T31 | Pendente |
+| P3 | Link do grupo da Comunidade Diglion (ver Q-08) | Dono do produto | Só o botão; sem link ele some (T28) | Pendente |
+| P4 | Lista ("Audience") no Resend da Diglion e a chave de envio no cofre do servidor | Dono do produto ou infraestrutura | T27 | Pendente |
+| P5 | Repositório do Founder Pack: achar o oficial ou tirar o item do lançamento (Q-07) | Dono do produto | T14 | Pendente |
+
+**Extra (não numerado no plano):** levar para o repositório, ou indicar onde estão, o material de origem usado nas tarefas T4 e T9: fontes Alfabet e Chivo Mono, logo e símbolo (T4) e os dados do protótipo aprovado (`dados.js`, com os 73 itens, 9 categorias e 5 kits; T9). Bloqueia T4 e T9.
+
+---
+
+## Open Questions
+
+| ID | Pergunta | Default adotado até a resposta | Afeta |
+|---|---|---|---|
+| Q-07 | Os links e comandos que faltam conferir: o repositório do Founder Pack (licença MIT, repositório oficial não achado) e cada comando `npx skills add` | Nenhum item vai ao ar sem link e comando testados (CAT-05); o que falhar sai do lançamento | T14 |
+| Q-08 | Link e formato da comunidade | Sugestão: uma "Comunidade" do WhatsApp com um grupo de avisos (só a Diglion posta a skill da semana) e um grupo de conversa. O site usa um link só (COM-06) | T28 |
+| Q-09 | Quem modera o grupo | Sugestão: alguém da casa responde dúvidas uma vez por dia; regras fixadas (sem spam, sem venda) | Fora do código |
+| Q-10 | Licença de uso web da Alfabet e da Chivo Mono | O site da Diglion já usa as duas; provavelmente está coberto | T4 |
+| Q-11 | O plano do Resend da Diglion inclui Audiences? Quantos contatos cabem? | Conferir na documentação oficial antes da T27 | T27 |
+| Q-12 | O transporte HTTP do SDK do MCP em TypeScript se pluga numa rota do Fastify só com as requisições cruas do Node? | Conferir na documentação oficial antes da T24 | T24 |
+| Q-13 | Qual proxy a VPS Oracle usa (Caddy ou nginx)? | Resolvido junto com P2 | T31 |
+
+---
+
+## Recent Decisions
+
+### AD-001: Nome e endereço (2026-12-18)
+
+**Decision:** "Diglion Skills", em `skills.diglion.com.br`. **Reason:** diz o que é, carrega a marca e fica debaixo do domínio da casa, o que reforça a vitrine. Dá para trocar o nome antes do lançamento.
+
+### AD-002: Stack do Prospector, com Fastify no lugar de Nest (2026-12-19)
+
+**Decision:** Next 16 + Fastify 5 + contrato OpenAPI, em TypeScript, camadas `domain / application / infrastructure / http`, specs e harness dentro do repositório. Substitui a v1 (só Next.js). **Reason:** um padrão só na casa, com regras já testadas. O pedido citava "Next e Nest", mas o Prospector usa Fastify; com o Nest seria preciso adaptar as regras de camada e o harness.
+
+### AD-003: Site aberto, sem login (2026-12-18)
+
+**Decision:** nenhum login. No lugar, grupo da Comunidade no WhatsApp e e-mail semanal, os dois opcionais. **Reason:** o valor é achar rápido; login só quando houver o que salvar entre aparelhos ou kit de time (KIT-04).
+
+### AD-004: Sem banco, sem worker, sem fila (2026-12-19)
+
+**Decision:** cada item do catálogo é um arquivo `.md` em `conteudo/itens/`; o catálogo é lido, conferido ao subir e mantido em memória; os e-mails ficam no Resend. A porta `FonteDoCatalogo` permite trocar por Postgres depois. **Reason:** o catálogo é pequeno, só de leitura, e muda por pedido de alteração revisável; nada demora, então não há o que enfileirar.
+
+### AD-005: Item reprovado não entra (2026-12-18)
+
+**Decision:** o que reprovamos na conferência não entra na primeira versão. **Reason:** catálogo de "o melhor" perde força se mostrar o que não presta. Uma página "o que não recomendamos e por quê" pode virar conteúdo depois.
+
+### AD-006: Só português do Brasil (2026-12-18)
+
+**Decision:** sem versão em outra língua na primeira versão; textos em `lib/copy/`. **Reason:** o público vem do Instagram brasileiro e conteúdo de skills em português é raro.
+
+### AD-007: Curadoria recorrente por agente (2026-12-18)
+
+**Decision:** um agente confere todo mês link, licença e preço e abre um pedido de alteração com o que mudou; a Diglion aprova. É o CAT-07, fica para depois do lançamento. **Reason:** mesmo método da coleção original, sem trabalho manual repetido.
+
+### AD-008: Conversa no grupo, não no site (2026-12-18)
+
+**Decision:** comentários, sugestões e dúvidas ficam no grupo do WhatsApp. O COM-05 ("Sugira na comunidade") substitui o formulário próprio do CAT-08, que só volta se o grupo não der conta. **Reason:** zero moderação dentro do site.
+
+### AD-009: Códigos BAS e LAN (2026-12-19)
+
+**Decision:** as tarefas de base (T1, T2, T3, T5, T6) e de entrega (T30, T31, T32) ganham requisitos técnicos com código próprio (BAS-01 a BAS-06 na `01-base`; LAN-01 a LAN-03 na `06-lancamento`), tirados das regras do desenho. Não acrescentam comportamento ao produto. **Reason:** o harness exige que toda tarefa aponte para um requisito existente.
+
+### AD-010: Status de tarefa e dependência entre features (2026-12-19)
+
+**Decision:** o campo `Status` usa os valores do harness do Prospector (`pending`, `in-progress`, `done`, `blocked`). A numeração das tarefas é global (T1 a T32), e uma tarefa pode citar requisito e dependência de outra feature; por isso a T1 adapta `traceability.mjs` e `next-task.mjs` para resolver os dois contra todas as features, e não só contra a própria. **Reason:** o Prospector numera as tarefas por feature e as specs são isoladas; aqui o plano já nasceu global.
+
+### AD-011: Recomendação sem IA no servidor (2026-12-19)
+
+**Decision:** `recomendar` é busca por palavras e apelidos mais regras dos kits, no `domain` do catálogo, e devolve `perguntas_pendentes` quando a descrição é vaga. **Reason:** custo zero por consulta, nenhum dado da pessoa passa por modelo nosso, e o Claude da pessoa é a parte inteligente.
+
+---
+
+## Deferred Ideas
+
+- Página por perfil de quem ensinou (o vídeo de onde veio a dica), com crédito ao criador.
+- Página "o que não recomendamos e por quê" (conteúdo para redes sociais).
+- Selo "Usamos na Diglion" com link para o caso.
+- CAT-07, CAT-08, KIT-03, KIT-04, MCP-06 e NEWS-03 (ver ROADMAP).
+
+## Blockers
+
+Nenhum bloqueio ativo. P2 a P5 e o material de origem (extra) só bloqueiam as tarefas indicadas.

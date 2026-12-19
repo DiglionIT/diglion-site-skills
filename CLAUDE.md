@@ -1,0 +1,99 @@
+# CLAUDE.md: Diglion Skills
+
+Guia de **toda** sessão de IA neste repositório. O desenvolvimento é **IA-first**: agentes especificam, implementam, verificam e documentam; humanos decidem nos portões. O produto é o site aberto da Diglion que organiza skills, repositórios, conectores (MCP) e sites por tarefa, mais o conector MCP que deixa o Claude consultar o catálogo (ver `README.md` e `.specs/project/PROJECT.md`).
+
+## 1. Antes de qualquer trabalho (ordem fixa)
+
+1. `PROGRESS.md` (visão geral e o que precisa do dono) e `.specs/HANDOFF.md`: onde a última sessão parou.
+2. `.specs/project/STATE.md`: decisões (AD-xxx), pré-requisitos (P1 a P5), perguntas abertas.
+3. `.specs/project/ROADMAP.md`: qual feature está em andamento.
+4. A feature ativa: `.specs/features/<NN-slug>/spec.md` + `tasks.md` (e `design.md` quando existir).
+5. Sob demanda: `TECH-STACK.md`, `ARCHITECTURE.md` e `DESIGN-SYSTEM.md` (em `.specs/project/`), `.specs/codebase/TESTING.md` e as constituições em `docs/engineering/`.
+
+Nunca carregue duas specs de feature ao mesmo tempo.
+
+`npm run harness:next` diz qual é a próxima tarefa executável (a partir da T1).
+
+## 2. Processo (não negociável)
+
+Este projeto segue a skill **`tlc-spec-driven`**: Specify → Design → Tasks → Execute.
+
+- **Nenhum código sem tarefa.** Nenhuma tarefa sem requisito (exceto as de base, que apontam para os requisitos BAS).
+- Uma tarefa entrega **uma peça só** e diz como conferir (`Done when`, `Tests`, `Gate`).
+- **Mudança de comportamento muda a spec primeiro.** Se a implementação precisar divergir do desenho, registre a divergência na tarefa e pare para o humano decidir se é de produto.
+- Ideia fora do escopo da tarefa vai para `STATE.md` (Deferred Ideas). Nunca implemente "de brinde".
+- Antes de codar a T24 (SDK do MCP) e a T27 (Resend), **confira a documentação oficial**; nunca de memória.
+- As telas usam as skills `frontend-design` e `impeccable`; as tarefas T6, T24 e T27 usam também `security-audit`.
+
+## 3. Definição de pronto de uma tarefa
+
+Uma tarefa só está pronta quando **todos** os itens forem verdade, com evidência:
+
+1. Todos os itens de **Done when** atendidos.
+2. Testes escritos **na mesma tarefa** (matriz em `.specs/codebase/TESTING.md`) e o **portão** da tarefa executado e verde, com a contagem de testes registrada. Nenhum teste apagado nem pulado para "passar".
+3. Documentação sincronizada:
+   - `tasks.md`: `**Status:** done` e os itens marcados;
+   - `spec.md › Requirement Traceability`: `Pending` → `Implementing` → `Verified`;
+   - `PROGRESS.md` atualizado; `STATE.md` só quando houver decisão nova.
+4. `npm run harness:check` sem erro.
+5. **Um commit por tarefa**, com a mensagem do `tasks.md` e o rodapé `Refs: <feature> <Tn>`.
+6. Código **limpo**: sem comentário desnecessário, sem menção a tarefa, requisito ou IA no código e nos testes, sem `Co-Authored-By` de modelo nas mensagens de commit.
+
+Portões (detalhe em `TESTING.md`):
+
+| Portão | Comando | Quando |
+|---|---|---|
+| API | `npm run lint && npm run typecheck && npm run test:unit && npm run test:int && npm run test:arch && npm run contract:check` | Tarefas da API e do MCP |
+| Web | `npm run lint && npm run typecheck && npm run test:e2e -w @skills/web` | Tarefas de tela |
+| Base | `npm run build && npm run harness:check` | Tarefas de base, conteúdo e publicação |
+
+"Parece pronto" não é pronto. Declarar sucesso sem portão verde é a falha nº 1 que este processo existe para impedir.
+
+## 4. Stack e arquitetura (decididas: AD-002, AD-004)
+
+- **Monorepo** npm workspaces: `apps/web` (Next.js 16, só telas), `apps/api` (Fastify 5), `packages/contract` (OpenAPI 3.1, contract-first), `packages/config`. O catálogo fica em `conteudo/` (um `.md` por item).
+- **API:** Clean Architecture modular + CQRS. `modules/<m>/{domain,application,infrastructure,http}`, com os módulos `catalogo`, `mcp` e `comunidade`. Um caso de uso é definido com `defineUseCase` (pipeline sem Transaction e sem Idempotency, porque não há banco). Regras de camada em `docs/engineering/constitution-api.md` e conferidas por `npm run test:arch`:
+  - `domain` não importa nada de fora;
+  - `application` fala com o mundo só por portas;
+  - `infrastructure` implementa as portas;
+  - `http` só valida e chama o caso de uso;
+  - `mcp` só usa a `application` do catálogo; `comunidade` não importa outro módulo.
+- **Web:** Server Components por padrão; dados só pelo cliente gerado do contrato (`openapi-fetch`); shadcn + Tailwind v4 com a marca da Diglion. A web nunca importa a API nem lê `conteudo/`. Regras em `docs/engineering/constitution-web.md`.
+- **Contrato primeiro:** endpoint novo = editar `packages/contract/openapi.yaml` → `npm run contract:gen` → implementar → teste de conformidade. Os arquivos gerados nunca são editados à mão.
+- **Sem banco, sem fila, sem login, sem IA no servidor.** Se algo disso virar necessário, a spec muda primeiro e entra atrás de uma porta nova (a `FonteDoCatalogo` já permite trocar os arquivos por Postgres).
+
+## 5. Convenções
+
+- **Idioma:** textos de UI, specs e docs em pt-BR; textos de UI centralizados em `apps/web/lib/copy/`. Nomes de módulos, casos de uso, rotas e conteúdo seguem o desenho em português (`catalogo`, `buscar-itens`, `/v1/itens`); nomes técnicos de infraestrutura e de bibliotecas ficam no inglês delas (`server.ts`, `app.ts`, `defineUseCase`).
+- **Git:** siga `docs/engineering/git-workflow.md` (copiado do Prospector na T1).
+  - Conventional Commits com os escopos `repo`, `api`, `web`, `contract`, `catalogo`, `mcp`, `comunidade`, `conteudo`, `arch`, `ci`, `deploy` e `specs`; **um commit por tarefa**.
+  - Push direto em `main` é bloqueado. Merge e publicação são decisões humanas.
+- **Segredos:** nunca leia nem escreva `.env`; use `.env.example` como referência. A chave do Resend fica no cofre do servidor.
+- **Design system:** nenhum hex, raio ou espaçamento arbitrário em componente; tokens só em `apps/web/app/globals.css`. Nenhuma fonte de fora (Inter, Geist, Hanken).
+- **Erros:** só o catálogo de `apps/api/src/shared/errors`, em `problem+json` (RFC 9457) com `code` fixo.
+
+## 6. Regras críticas do produto (quebrar = incidente)
+
+1. **Item sem link `https` nunca aparece.** Ele fica marcado "link em conferência" e fora de toda rota.
+2. **A API não sobe com arquivo de item errado.** A publicação falha dizendo o que falta, e a versão anterior continua no ar. Item vencido (mais de 90 dias) só gera aviso.
+3. **Nenhum dado da pessoa.** O site guarda só o e-mail e a data do aceite (no Resend); o MCP não guarda o texto da pessoa; o Meu kit fica no navegador.
+4. **Tudo é público e só de leitura**, menos `POST /v1/inscricoes`. O limite de chamadas vale em todas as rotas.
+5. **Sem IA no servidor.** `recomendar` é regra por palavras, apelidos e sinais dos kits, no `domain` do catálogo.
+6. **O site só aponta para o original.** Nenhuma skill é hospedada ou espelhada, e a instalação é um comando que a pessoa copia.
+7. **Item reprovado na conferência não entra** no catálogo da primeira versão.
+
+## 7. Comandos
+
+```bash
+npm install
+npm run dev                      # web e API em watch
+npm run test:unit | test:int | test:arch
+npm run test:e2e -w @skills/web  # Playwright contra a API simulada (Prism)
+npm run contract:gen | contract:check
+npm run typecheck && npm run lint
+npm run build
+npm run harness:next             # próxima tarefa executável
+npm run harness:check            # consistência spec ↔ tarefas
+```
+
+(Os scripts passam a existir com a T1 da feature `01-base`; antes dela o repositório só tem as specs.)
