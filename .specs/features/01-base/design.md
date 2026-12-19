@@ -44,7 +44,7 @@ graph TD
 | Prospector: `apps/api/src/http/*` e `shared/` | Borda HTTP, erros `problem+json`, `request-id`, pino com redaction e `defineUseCase`, sem Transaction, Idempotency e o que dependa de banco |
 | Prospector: `packages/contract` e teste de conformidade | Mesmo fluxo de `contract:gen` e `contract:check` |
 | Prospector: `.dependency-cruiser.cjs` | Sem a lista de exceções da POC |
-| Prospector: `.github/` e `.githooks/` | Esteira e hooks |
+| Prospector: `.githooks/` | Hooks do git; `.github/` fica de fora por ora (AD-013) |
 | Prospector: estrutura de `apps/web` | Árvore, trocando o design da intranet pela marca do site da Diglion |
 | Protótipo aprovado: estilos de `index.html` e arquivos de marca | Tokens, fontes, logo e símbolo |
 
@@ -83,8 +83,8 @@ graph TD
 - **Regras:** as de BAS-04 na spec.
 
 ### C6: Esteira
-- **Purpose:** Os mesmos passos do Prospector, sem banco.
-- **Location:** `.github/workflows/`, `.github/dependabot.yml`, `.githooks/`.
+- **Purpose:** Os passos do Prospector, sem banco, rodando localmente (`npm run verify` e hooks do git); GitHub Actions fica para depois (AD-013).
+- **Location:** `/package.json` (script `verify`), `.githooks/`.
 
 ---
 

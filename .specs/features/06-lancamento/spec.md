@@ -34,7 +34,7 @@ Antes de abrir o site, é preciso provar que os quatro caminhos do usuário e o 
 1. WHEN a esteira roda as jornadas THEN SHALL usar web e API reais em Docker (`docker-compose.yml`), sem simulação.
 2. WHEN as jornadas rodam THEN SHALL cobrir cada caminho: categoria, busca, kit, "Claude escolhe" e o caminho da comunidade.
 3. WHEN cada jornada roda THEN SHALL rodar no computador (1440) e no celular (375), nos temas claro e escuro (4 combinações).
-4. WHEN as jornadas passam THEN as fotos de tela SHALL ficar anexadas na esteira para a Diglion ver.
+4. WHEN as jornadas passam THEN as fotos de tela SHALL ficar salvas em `docs/lancamento/` para a Diglion ver.
 5. WHEN o site é usado no celular THEN SHALL funcionar bem, já que a maior parte do público vem do Instagram (NAV-07).
 
 **Independent Test:** Os 5 caminhos passam nas 4 combinações e as fotos de tela estão anexadas.

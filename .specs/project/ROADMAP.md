@@ -21,7 +21,7 @@ As 7 etapas do plano viram 6 features (as etapas 6 e 7 ficam juntas em `06-lanca
 
 ## M1 Base (Etapa 1)
 
-**Goal:** Monorepo de pé, com camadas, contrato, marca, specs e esteira. Um `/health` responde e a esteira roda verde.
+**Goal:** Monorepo de pé, com camadas, contrato, marca, specs e esteira. Um `/health` responde e o `npm run verify` roda verde.
 
 **[01] Base** (`01-base`), T1 a T6: PLANNED
 
@@ -29,7 +29,7 @@ As 7 etapas do plano viram 6 features (as etapas 6 e 7 ficam juntas em `06-lanca
 - API Fastify de pé com erros `problem+json`, log, limite de chamadas e `defineUseCase` (T2)
 - Contrato OpenAPI e teste de conformidade (T3)
 - Web Next 16 com a marca, temas claro e escuro e fontes próprias (T4)
-- Testes de arquitetura (T5) e esteira de qualidade (T6)
+- Testes de arquitetura (T5) e esteira local de qualidade (T6)
 
 ---
 
@@ -108,4 +108,4 @@ CAT-07 (revisão mensal por agente), CAT-08 (formulário de sugestão), KIT-03 e
 | 4 | Item com arquivo errado nunca chega ao ar (a API não sobe e a publicação falha) | 02 |
 | 5 | Comunidade e e-mail semanal aparecem sem travar o uso; sem link do grupo, o botão some e nada quebra | 05 |
 | 6 | Nenhuma tela com "cara de IA" e nenhuma fonte de fora da marca | 01, 03 |
-| 7 | A esteira roda verde: lint, tipos, testes, arquitetura, contrato, harness, build e sensores | 01 |
+| 7 | O `npm run verify` roda verde: lint, tipos, testes, arquitetura, contrato, harness, build e sensores | 01 |

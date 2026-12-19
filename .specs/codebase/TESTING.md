@@ -1,6 +1,6 @@
 # Testing: Diglion Skills
 
-**Status:** Convenção definida antes do código. Os comandos passam a existir na feature 01 (tarefas T1, T2, T3, T5 e T6) e são verificados na esteira. Segue as regras do Diglion Prospector, **sem a parte de banco** (não há banco, então não há Testcontainers).
+**Status:** Convenção definida antes do código. Os comandos passam a existir na feature 01 (tarefas T1, T2, T3, T5 e T6) e são verificados pelo `npm run verify`. Segue as regras do Diglion Prospector, **sem a parte de banco** (não há banco, então não há Testcontainers).
 
 ## Ferramentas
 
@@ -54,7 +54,7 @@ Nas tarefas T30 (Web + Base), T31 (Base + conferência no endereço real) e T14 
 - Toda rota de erro do contrato tem um teste que a produz.
 - Partes que exigem teste mesmo se a matriz permitir menos: a conferência dos itens (campo faltando, categoria inexistente, "combina com" quebrado, link sem `https`, item vencido), a busca com e sem acento, a recomendação (10 descrições de projeto com o resultado esperado) e o limite de chamadas.
 - A `recomendar` do conector (T26) passa pelos **mesmos 10 casos** do domínio (T11).
-- O Resend é sempre simulado nos testes; nenhuma chamada real a serviço externo na esteira.
+- O Resend é sempre simulado nos testes; nenhuma chamada real a serviço externo no `verify`.
 - **Proibido apagar ou pular teste para o portão passar.** A contagem de testes é registrada em cada tarefa.
 
 ## Definição de pronto de uma tarefa

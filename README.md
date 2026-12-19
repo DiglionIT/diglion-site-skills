@@ -37,7 +37,7 @@ O controle é por specs, dentro do repositório, em [`.specs/`](./.specs/):
 
 | Feature | Etapa | Tarefas |
 |---|---|---|
-| `01-base` | Monorepo, API, contrato, marca, arquitetura e esteira | T1 a T6 |
+| `01-base` | Monorepo, API, contrato, marca, arquitetura e esteira local | T1 a T6 |
 | `02-catalogo` | Os 73 itens em arquivos, busca, recomendação e rotas | T7 a T14 |
 | `03-site` | As telas | T15 a T23 |
 | `04-conector` | O conector MCP | T24 a T26 |

@@ -113,16 +113,16 @@ Todas as outras features dependem de uma base executável: monorepo com a stack 
 
 ### P1: Esteira de qualidade MVP (BAS-05, MAR-03)
 
-**User Story:** Como dono do produto, quero que todo pedido de alteração passe por lint, tipos, testes e sensores, inclusive o detector de "cara de IA".
+**User Story:** Como dono do produto, quero que toda alteração passe por lint, tipos, testes e sensores, inclusive o detector de "cara de IA", rodando no computador por ora (sem GitHub Actions, AD-013).
 
 **Acceptance Criteria:**
 
-1. WHEN um pedido de alteração é aberto THEN a esteira SHALL rodar lint, tipos, testes unitários, de integração, de arquitetura e ponta a ponta, `contract:check`, `harness:check`, build, Knip, Semgrep, gitleaks e o detector do Impeccable nas telas.
-2. WHEN a esteira roda THEN as versões das ferramentas SHALL estar travadas e o Dependabot SHALL estar ligado.
-3. WHEN alguém faz commit THEN os hooks do git SHALL ser os mesmos do Prospector.
-4. WHEN uma tela tem "cara de IA" (detector do Impeccable) THEN a esteira SHALL falhar; a conferência visual da tela na revisão SHALL fechar o MAR-03.
+1. WHEN `npm run verify` roda THEN o sistema SHALL executar lint, tipos, testes unitários, de integração, de arquitetura e ponta a ponta, `contract:check`, `harness:check`, build, Knip e o detector do Impeccable nas telas, e gitleaks e Semgrep quando instalados.
+2. WHEN a esteira roda THEN as versões das ferramentas SHALL estar travadas. O Dependabot e o GitHub Actions ficam para depois (AD-013).
+3. WHEN alguém faz commit ou push THEN os hooks do git SHALL rodar a verificação rápida (commit) e o `verify` completo (push).
+4. WHEN uma tela tem "cara de IA" (detector do Impeccable) THEN o `verify` SHALL falhar; a conferência visual da tela na revisão SHALL fechar o MAR-03.
 
-**Independent Test:** Abrir um pedido de alteração de teste e ver todos os passos verdes.
+**Independent Test:** Rodar `npm run verify` e ver todos os passos verdes.
 
 ---
 
@@ -130,7 +130,7 @@ Todas as outras features dependem de uma base executável: monorepo com a stack 
 
 - WHEN uma variável obrigatória está ausente THEN a API SHALL falhar na inicialização listando os nomes faltantes, nunca os valores.
 - WHEN o erro lançado não é de aplicação (erro desconhecido) THEN a resposta SHALL ser 500 genérico, sem pilha e sem mensagem interna.
-- WHEN `contract:check` e o contrato divergem THEN a esteira SHALL falhar antes do merge.
+- WHEN `contract:check` e o contrato divergem THEN o `verify` SHALL falhar antes do commit ser enviado.
 
 ---
 

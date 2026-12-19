@@ -36,7 +36,7 @@ Cada um roda no computador (1440) e no celular (375), nos temas claro e escuro.
 **Tools:** MCP: NONE · Skill: NONE
 **Done when:**
 - [ ] Os 5 caminhos passam nas 4 combinações
-- [ ] As fotos de tela ficam anexadas na esteira para a Diglion ver
+- [ ] As fotos de tela ficam salvas em `docs/lancamento/` para a Diglion ver
 - [ ] Nenhuma simulação (Prism) nesta execução
 **Tests:** e2e · **Gate:** Web + Base
 **Commit:** `test(web): jornadas de ponta a ponta com a pilha inteira`

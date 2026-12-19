@@ -77,6 +77,10 @@ Nenhum é tarefa de código. Cada um bloqueia só a tarefa indicada.
 
 **Decision:** o campo `Status` usa os valores do harness do Prospector (`pending`, `in-progress`, `done`, `blocked`). A numeração das tarefas é global (T1 a T32), e uma tarefa pode citar requisito e dependência de outra feature; por isso o harness da T1 (`scripts/harness.mjs`, AD-012) resolve os dois contra todas as features, e não só contra a própria. **Reason:** o Prospector numera as tarefas por feature e as specs são isoladas; aqui o plano já nasceu global.
 
+### AD-013: Sem GitHub Actions por ora (2026-12-19)
+
+**Decision:** a esteira de qualidade roda no computador: `npm run verify` e os hooks do git (`pre-commit` rápido, `pre-push` completo). Não há `.github/workflows` nem Dependabot até nova decisão do dono; no deploy (T31) as conferências rodam à mão antes de publicar. **Reason:** pedido do dono do produto. Quando entrar, o `verify` vira o passo único da Action.
+
 ### AD-012: Harness enxuto (2026-12-19)
 
 **Decision:** o controle por specs usa um único `scripts/harness.mjs` (`next` e `check`), sem `PROGRESS.md`, sem `DECISIONS.md`, sem agentes de revisão por tarefa (exceto uma revisão de segurança nas T6, T24 e T27) e sem subagentes por padrão. `harness:next` imprime só a próxima tarefa, e a meta é cerca de 100 mil tokens por tarefa. Substitui o harness completo do Prospector. **Reason:** pedido do dono do produto: gastar poucos tokens.

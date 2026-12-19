@@ -144,22 +144,22 @@ Na web, uma regra do eslint impede importar a API ou ler `conteudo/`.
 
 ---
 
-### T6: Esteira de qualidade
+### T6: Esteira local de qualidade
 
 **Status:** pending
 
-**What:** GitHub Actions rodando lint, tipos, testes unitários, de integração, de arquitetura e ponta a ponta, `contract:check`, `harness:check`, build, Knip, Semgrep, gitleaks e o detector do Impeccable nas telas; Dependabot ligado; hooks do git iguais aos do Prospector.
-**Where:** `.github/workflows/*`, `.github/dependabot.yml`, `.githooks/*`
+**What:** esteira **local**, sem GitHub Actions por ora (AD-013): o script `npm run verify` roda lint, tipos, testes unitários, de integração, de arquitetura e ponta a ponta, `contract:check`, `harness:check`, build, Knip e o detector do Impeccable nas telas, e também gitleaks e Semgrep quando estiverem instalados (senão avisa e segue); hooks do git (`pre-commit` com lint, tipos e `harness:check`; `pre-push` com o `verify` completo) como os do Prospector. Versões das ferramentas travadas. Sem `.github/workflows` e sem Dependabot por enquanto.
+**Where:** `/package.json` (script `verify`), `.githooks/*`
 **Depends on:** T3, T5
-**Reuses:** `.github/` e `.githooks/` do Prospector
+**Reuses:** `.githooks/` do Prospector
 **Requirement:** BAS-05, MAR-03
 **Tools:** MCP: NONE · Skill: `impeccable`, `security-audit`
 **Done when:**
-- [ ] Um pedido de alteração de teste mostra todos os passos verdes, com as versões das ferramentas travadas
+- [ ] `npm run verify` mostra todos os passos verdes, com as versões das ferramentas travadas
 - [ ] O detector do Impeccable roda nas telas e falha quando acha "cara de IA"
-- [ ] gitleaks e Semgrep sem achados
-**Tests:** none · **Gate:** Base (a própria esteira verde)
-**Commit:** `chore(ci): esteira de qualidade e sensores`
+- [ ] gitleaks e Semgrep sem achados, quando instalados
+**Tests:** none · **Gate:** Base (o `verify` verde)
+**Commit:** `chore(ci): esteira local de qualidade e sensores`
 
 ---
 
