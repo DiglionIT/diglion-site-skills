@@ -37,9 +37,9 @@ Todas as outras features dependem de uma base executável: monorepo com a stack 
 1. WHEN o repositório é clonado e `npm install` roda THEN o sistema SHALL instalar os workspaces `apps/web`, `apps/api`, `packages/contract` (`@skills/contract`) e `packages/config` (`@skills/config`) sem erro.
 2. WHEN os scripts da raiz são executados THEN `typecheck`, `lint`, `test:unit`, `test:int`, `test:e2e`, `test:arch`, `contract:gen`, `contract:check` e `build` SHALL existir e delegar aos workspaces com `--workspaces --if-present`, e `npm run lint` SHALL NOT falhar por falta de workspace.
 3. WHEN `npm run harness:check` roda THEN o sistema SHALL verificar que todo requisito de primeira versão tem tarefa e toda tarefa tem requisito existente, aceitando requisito e dependência de outra feature (AD-010).
-4. WHEN `npm run harness:next` roda THEN o sistema SHALL listar a próxima tarefa liberada (status `pending` com todas as dependências `done`, em qualquer feature).
+4. WHEN `npm run harness:next` roda THEN o sistema SHALL imprimir apenas a próxima tarefa liberada (status `pending` com todas as dependências `done`, em qualquer feature), em menos de 60 linhas.
 5. WHEN o repositório é clonado THEN SHALL existir `.nvmrc` com 24, `.editorconfig` e `.gitignore` cobrindo `.env`, `dist`, `.next`, `coverage` e `playwright-report`.
-6. WHEN a T1 termina THEN SHALL existir `DECISIONS.md`, `PROGRESS.md` e `docs/engineering/` (constituições da API e da web, harness e fluxo de git).
+6. WHEN a T1 termina THEN SHALL existir `scripts/harness.mjs` (um arquivo, sem dependências) e `docs/engineering/` com as constituições da API e da web e o fluxo de git, sem painel de progresso gerado.
 
 **Independent Test:** Clonar em pasta limpa, rodar `npm install` e `npm run harness:check` (sem erro) e `npm run harness:next` (aponta a T2).
 
@@ -143,7 +143,7 @@ Todas as outras features dependem de uma base executável: monorepo com a stack 
 | BAS-03 | Contrato OpenAPI primeiro e teste de conformidade | Pending |
 | BAS-04 | Regras de camada e de módulo verificadas (`test:arch`, eslint da web) | Pending |
 | BAS-05 | Esteira de qualidade e sensores | Pending |
-| BAS-06 | Controle por specs: harness, DECISIONS, PROGRESS e engenharia | Pending |
+| BAS-06 | Controle por specs enxuto: harness de dois comandos e regras de engenharia | Pending |
 | MAR-01 | Identidade da Diglion: logo, Alfabet + Chivo Mono, azul, ciano e fundo | Pending |
 | NAV-08 | Modo claro e escuro, escuro como padrão | Pending |
 | MAR-03 | Sem "cara de IA" na tela (régua do Impeccable) | Pending |

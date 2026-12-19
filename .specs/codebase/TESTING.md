@@ -60,8 +60,8 @@ Nas tarefas T30 (Web + Base), T31 (Base + conferência no endereço real) e T14 
 ## Definição de pronto de uma tarefa
 
 - O portão da tarefa passa;
-- a tarefa fica `done` no `tasks.md`, e os requisitos dela avançam no `spec.md`;
-- `npm run harness:check` sem erro e `PROGRESS.md` atualizado;
+- a tarefa fica `done` no `tasks.md` (os requisitos viram `Verified` no `spec.md` só ao fechar a feature);
+- `npm run harness:check` sem erro;
 - um commit por tarefa, sem comentário desnecessário e sem menção a tarefa ou IA no código;
 - nenhum teste apagado para "passar";
 - endpoint novo entra primeiro no contrato.

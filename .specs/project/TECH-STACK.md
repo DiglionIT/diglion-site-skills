@@ -96,10 +96,10 @@ diglion-site-skills/
 │       ├── .dependency-cruiser.cjs
 │       └── test/
 ├── conteudo/                        # itens/*.md, kits.md, categorias.md, site.md
-├── scripts/{harness,conferir-links.ts}
+├── scripts/{harness.mjs,conferir-links.ts}
 ├── docker/ · deploy/ · docker-compose.yml
 ├── .github/workflows · .githooks
-├── CLAUDE.md · DECISIONS.md · PROGRESS.md · README.md
+├── CLAUDE.md · README.md
 ```
 
 ## 6. Deploy

@@ -61,7 +61,7 @@ flowchart LR
 | Regras de camada (`.dependency-cruiser.cjs`) | Prospector | Mesmas regras, com os três módulos daqui |
 | Contrato OpenAPI, `contract:gen` e teste de conformidade | Prospector `packages/contract` | Mesmo fluxo: primeiro o contrato, depois o código |
 | Web Next 16 com shadcn, Tailwind v4, `openapi-fetch` e `lib/copy/` | Prospector `apps/web` | Mesma base, com a marca do site da Diglion no lugar do design da intranet |
-| Controle por specs: `.specs/`, `CLAUDE.md`, `DECISIONS.md`, `PROGRESS.md`, `docs/engineering/` e `scripts/harness/` | Prospector | O processo que já roda lá: rastreio de requisitos e "próxima tarefa" |
+| Controle por specs: `.specs/`, `CLAUDE.md`, `docs/engineering/` e `scripts/harness.mjs` | Prospector, simplificado | A ideia que já roda lá (rastreio de requisitos e "próxima tarefa"), sem painel e sem agentes de revisão, para gastar poucos tokens |
 | Fontes, logo e paleta | Identidade visual do site da Diglion | MAR-01 |
 | Telas, textos e busca | Protótipo navegável aprovado | Viram o modelo das páginas |
 | Dados iniciais | `dados.js` do protótipo | Convertidos uma vez para os 73 arquivos de item |
@@ -79,9 +79,9 @@ flowchart LR
 | `packages/config` | tsconfig, eslint e prettier compartilhados |
 | `conteudo/` | Um arquivo `.md` por item (`conteudo/itens/`), mais `kits.md`, `categorias.md` e `site.md` (link da comunidade) |
 | `.specs/` | O projeto (visão, roteiro, estado, arquitetura, stack, design) e uma pasta por feature com `spec.md` e `tasks.md` (e `design.md` quando há decisão nova) |
-| `docs/engineering/` | As regras da API e da web (constituições) e como o harness funciona |
-| `scripts/harness/` | `harness:check` (todo requisito tem tarefa e toda tarefa tem requisito) e `harness:next` (próxima tarefa liberada) |
-| `CLAUDE.md`, `DECISIONS.md`, `PROGRESS.md` | O que a IA lê antes de começar, as decisões numeradas e o andamento |
+| `docs/engineering/` | As regras da API e da web (constituições) e o fluxo de git |
+| `scripts/harness.mjs` | `harness:check` (todo requisito tem tarefa e toda tarefa tem requisito) e `harness:next` (imprime só a próxima tarefa liberada) |
+| `CLAUDE.md`, `.specs/HANDOFF.md` | O que a IA lê antes de começar e onde a última sessão parou |
 
 ### Features e etapas
 

@@ -29,20 +29,20 @@ Detalhe: T2 e T4 saem da T1 e podem andar em paralelo; T3 depende só da T2; T5 
 **What:** criar o projeto:
 - `package.json` da raiz com workspaces (`apps/web`, `apps/api`, `packages/contract`, `packages/config`) e os scripts agregados (`typecheck`, `lint`, `test:unit`, `test:int`, `test:e2e`, `test:arch`, `contract:gen`, `contract:check`, `build`, delegando com `--workspaces --if-present`), mais `harness:check` e `harness:next`;
 - `packages/config` (`@skills/config`): tsconfig base strict com `noUncheckedIndexedAccess`, eslint flat config e prettier;
-- `scripts/harness/` copiado do Prospector e adaptado para o plano global: o rastreio aceita requisito e dependência de outra feature (AD-010);
-- `DECISIONS.md`, `PROGRESS.md` e `docs/engineering/` (constituição da API, constituição da web, harness e fluxo de git).
+- `scripts/harness.mjs`, um arquivo só e sem dependências, com dois comandos (AD-012): `next` imprime só a próxima tarefa liberada (status `pending`, dependências `done`, em qualquer feature) com seus campos e códigos de requisito; `check` confere que todo requisito de primeira versão tem tarefa, que toda tarefa aponta para requisito existente (de qualquer feature) e que as dependências existem e não fazem ciclo;
+- `docs/engineering/` com três arquivos curtos: constituição da API, constituição da web e fluxo de git. Sem `PROGRESS.md`, sem `DECISIONS.md` e sem painel gerado.
 
 `.specs/`, `CLAUDE.md`, `README.md`, `.editorconfig`, `.nvmrc` e `.gitignore` já existem desde a escrita das specs; a T1 só confere que continuam coerentes com o que foi montado.
-**Where:** `/package.json`, `/packages/config/*`, `/scripts/harness/*`, `/DECISIONS.md`, `/PROGRESS.md`, `/docs/engineering/*`
+**Where:** `/package.json`, `/packages/config/*`, `/scripts/harness.mjs`, `/docs/engineering/*`
 **Depends on:** None (P1 resolvido)
-**Reuses:** do Prospector: `package.json` da raiz, `packages/config`, `scripts/harness/`, `docs/engineering/` (harness, constituições e fluxo de git)
+**Reuses:** do Prospector: `package.json` da raiz, `packages/config`, `docs/engineering/` (constituições e fluxo de git, resumidos); a lógica de leitura de `tasks.md` de `scripts/harness/lib.mjs`
 **Requirement:** BAS-01, BAS-06
 **Tools:** MCP: NONE · Skill: `tlc-spec-driven`
 **Done when:**
 - [ ] `npm install` roda limpo na raiz
 - [ ] Os scripts agregados existem e `npm run lint` não falha por falta de workspace
 - [ ] `npm run harness:check` passa nas 6 features (sem erro de requisito ou dependência entre features)
-- [ ] `npm run harness:next` aponta a T2
+- [ ] `npm run harness:next` aponta a T2 e imprime menos de 60 linhas
 - [ ] `git check-ignore .env` confirma que o `.env` é ignorado
 **Tests:** none · **Gate:** Base
 **Commit:** `chore(repo): monorepo, config compartilhada e harness de specs`

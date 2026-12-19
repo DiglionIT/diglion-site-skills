@@ -1,18 +1,12 @@
 # CLAUDE.md: Diglion Skills
 
-Guia de **toda** sessão de IA neste repositório. O desenvolvimento é **IA-first**: agentes especificam, implementam, verificam e documentam; humanos decidem nos portões. O produto é o site aberto da Diglion que organiza skills, repositórios, conectores (MCP) e sites por tarefa, mais o conector MCP que deixa o Claude consultar o catálogo (ver `README.md` e `.specs/project/PROJECT.md`).
+Guia de **toda** sessão de IA neste repositório. O desenvolvimento é **IA-first**: agentes especificam, implementam, verificam e documentam; humanos decidem nos portões. O processo é **enxuto de propósito**, para gastar poucos tokens. O produto é o site aberto da Diglion que organiza skills, repositórios, conectores (MCP) e sites por tarefa, mais o conector MCP que deixa o Claude consultar o catálogo (ver `README.md` e `.specs/project/PROJECT.md`).
 
-## 1. Antes de qualquer trabalho (ordem fixa)
+## 1. Antes de qualquer trabalho (poucos tokens)
 
-1. `PROGRESS.md` (visão geral e o que precisa do dono) e `.specs/HANDOFF.md`: onde a última sessão parou.
-2. `.specs/project/STATE.md`: decisões (AD-xxx), pré-requisitos (P1 a P5), perguntas abertas.
-3. `.specs/project/ROADMAP.md`: qual feature está em andamento.
-4. A feature ativa: `.specs/features/<NN-slug>/spec.md` + `tasks.md` (e `design.md` quando existir).
-5. Sob demanda: `TECH-STACK.md`, `ARCHITECTURE.md` e `DESIGN-SYSTEM.md` (em `.specs/project/`), `.specs/codebase/TESTING.md` e as constituições em `docs/engineering/`.
-
-Nunca carregue duas specs de feature ao mesmo tempo.
-
-`npm run harness:next` diz qual é a próxima tarefa executável (a partir da T1).
+1. Rode `npm run harness:next`. Ele imprime só a próxima tarefa liberada: o que fazer, onde, como conferir, o portão e os requisitos. Isso basta para começar.
+2. Ao retomar um trabalho, leia também `.specs/HANDOFF.md` (menos de 20 linhas).
+3. Só abra mais se a tarefa mandar: os requisitos citados no `spec.md` da feature (não o arquivo inteiro), o `design.md`, `ARCHITECTURE.md`, `TESTING.md` ou as constituições em `docs/engineering/`. Nunca leia uma spec inteira "para se situar" e nunca duas features ao mesmo tempo.
 
 ## 2. Processo (não negociável)
 
@@ -27,17 +21,19 @@ Este projeto segue a skill **`tlc-spec-driven`**: Specify → Design → Tasks �
 
 ## 3. Definição de pronto de uma tarefa
 
-Uma tarefa só está pronta quando **todos** os itens forem verdade, com evidência:
+Uma tarefa só está pronta quando **todos** os itens forem verdade:
 
 1. Todos os itens de **Done when** atendidos.
-2. Testes escritos **na mesma tarefa** (matriz em `.specs/codebase/TESTING.md`) e o **portão** da tarefa executado e verde, com a contagem de testes registrada. Nenhum teste apagado nem pulado para "passar".
-3. Documentação sincronizada:
-   - `tasks.md`: `**Status:** done` e os itens marcados;
-   - `spec.md › Requirement Traceability`: `Pending` → `Implementing` → `Verified`;
-   - `PROGRESS.md` atualizado; `STATE.md` só quando houver decisão nova.
-4. `npm run harness:check` sem erro.
-5. **Um commit por tarefa**, com a mensagem do `tasks.md` e o rodapé `Refs: <feature> <Tn>`.
-6. Código **limpo**: sem comentário desnecessário, sem menção a tarefa, requisito ou IA no código e nos testes, sem `Co-Authored-By` de modelo nas mensagens de commit.
+2. Testes escritos **na mesma tarefa** (matriz em `.specs/codebase/TESTING.md`) e o **portão** da tarefa verde, com a contagem de testes dita na resposta. Nenhum teste apagado nem pulado.
+3. `tasks.md` com `**Status:** done`, e `npm run harness:check` sem erro.
+4. **Um commit por tarefa**, com a mensagem do `tasks.md` e o rodapé `Refs: <feature> <Tn>`.
+5. Código **limpo**: sem comentário desnecessário, sem menção a tarefa, requisito ou IA no código e nos testes, sem `Co-Authored-By` de modelo nas mensagens de commit.
+
+**Verificação enxuta:** quem implementa roda o portão e relê o próprio diff. Não há agente de revisão por tarefa. A exceção são as tarefas T6, T24 e T27 (segurança, MCP e e-mail), que ganham **uma** revisão de segurança, só leitura.
+
+**Orçamento:** trabalhe em sequência, sem subagentes, salvo para pesquisar documentação. Meta de cerca de 100 mil tokens por tarefa. Se estourar, pare, registre no `HANDOFF.md` e avise.
+
+**Documentação:** só `tasks.md` (status) e, ao fechar a feature, os requisitos dela como `Verified` no `spec.md`. `STATE.md` só para decisão nova (até 6 linhas); `HANDOFF.md` ao encerrar a sessão.
 
 Portões (detalhe em `TESTING.md`):
 
@@ -92,7 +88,7 @@ npm run test:e2e -w @skills/web  # Playwright contra a API simulada (Prism)
 npm run contract:gen | contract:check
 npm run typecheck && npm run lint
 npm run build
-npm run harness:next             # próxima tarefa executável
+npm run harness:next             # próxima tarefa liberada (só ela)
 npm run harness:check            # consistência spec ↔ tarefas
 ```
 

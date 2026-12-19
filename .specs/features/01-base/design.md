@@ -40,7 +40,7 @@ graph TD
 | Fonte | Como usar |
 |---|---|
 | Prospector: `package.json` da raiz, `packages/config` | Cópia, trocando `@prospector` por `@skills` |
-| Prospector: `scripts/harness/` e `docs/engineering/` | Cópia; os scripts de rastreio passam a resolver requisito e dependência entre features (AD-010) |
+| Prospector: `scripts/harness/` e `docs/engineering/` | Só a ideia: um `scripts/harness.mjs` enxuto, global entre features (AD-010, AD-012); as constituições e o fluxo de git entram resumidos |
 | Prospector: `apps/api/src/http/*` e `shared/` | Borda HTTP, erros `problem+json`, `request-id`, pino com redaction e `defineUseCase`, sem Transaction, Idempotency e o que dependa de banco |
 | Prospector: `packages/contract` e teste de conformidade | Mesmo fluxo de `contract:gen` e `contract:check` |
 | Prospector: `.dependency-cruiser.cjs` | Sem a lista de exceções da POC |
@@ -54,7 +54,7 @@ graph TD
 
 ### C1: Monorepo raiz
 - **Purpose:** Workspaces, scripts agregados e configuração compartilhada.
-- **Location:** `/package.json`, `/packages/config/{tsconfig.base.json,eslint.config.mjs,prettier.config.mjs}`, `/scripts/harness/*`, `/DECISIONS.md`, `/PROGRESS.md`, `/docs/engineering/*`
+- **Location:** `/package.json`, `/packages/config/{tsconfig.base.json,eslint.config.mjs,prettier.config.mjs}`, `/scripts/harness.mjs`, `/docs/engineering/*`
 - **Interfaces:** scripts `build`, `typecheck`, `lint`, `test:unit`, `test:int`, `test:e2e`, `test:arch`, `contract:gen`, `contract:check`, `harness:check`, `harness:next`.
 
 ### C2: API, kernel (`apps/api/src`)

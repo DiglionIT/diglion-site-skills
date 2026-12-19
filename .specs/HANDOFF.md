@@ -11,7 +11,7 @@ Na raiz: `README.md`, `CLAUDE.md`, `.gitignore`, `.nvmrc` (24) e `.editorconfig`
 ## Próximo passo
 
 1. Aprovar o desenho v2 (stack do Prospector, Fastify, sem banco) e as specs.
-2. Executar a **T1** (`01-base`): monorepo, `packages/config`, `scripts/harness/` adaptado (requisito e dependência entre features), `DECISIONS.md`, `PROGRESS.md` e `docs/engineering/`. Ao terminar, `npm run harness:next` deve apontar a T2.
+2. Executar a **T1** (`01-base`): monorepo, `packages/config`, `scripts/harness.mjs` enxuto (próxima tarefa e conferência de requisitos, global entre features) e `docs/engineering/` curto. Ao terminar, `npm run harness:next` deve apontar a T2.
 
 ## Pré-requisitos da Diglion
 
@@ -28,5 +28,5 @@ Detalhes e perguntas abertas em `.specs/project/STATE.md`.
 
 ## Pontos de atenção
 
-- O harness do Prospector valida requisito e dependência dentro de cada feature; aqui as tarefas citam requisitos e dependências de outras features. A T1 precisa adaptar `traceability.mjs` e `next-task.mjs` (AD-010) antes de o `harness:check` poder passar.
+- O harness do Prospector valida requisito e dependência dentro de cada feature; aqui as tarefas citam requisitos e dependências de outras features. A T1 escreve um harness próprio e enxuto (`scripts/harness.mjs`, AD-012) que já resolve isso.
 - Conferir na documentação oficial, antes de codar: SDK do MCP no Fastify (T24) e listas de contatos do Resend (T27).
