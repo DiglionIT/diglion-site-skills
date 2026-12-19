@@ -24,7 +24,7 @@ Detalhe: T2 e T4 saem da T1 e podem andar em paralelo; T3 depende só da T2; T5 
 
 ### T1: Monorepo e controle por specs
 
-**Status:** pending
+**Status:** done
 
 **What:** criar o projeto:
 - `package.json` da raiz com workspaces (`apps/web`, `apps/api`, `packages/contract`, `packages/config`) e os scripts agregados (`typecheck`, `lint`, `test:unit`, `test:int`, `test:e2e`, `test:arch`, `contract:gen`, `contract:check`, `build`, delegando com `--workspaces --if-present`), mais `harness:check` e `harness:next`;

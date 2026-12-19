@@ -1,0 +1,34 @@
+{
+  "name": "diglion-skills",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Diglion Skills: o site aberto que organiza skills, repositórios, conectores e sites por tarefa, mais o conector MCP.",
+  "engines": {
+    "node": ">=24",
+    "npm": ">=11"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "prettier": "@skills/config/prettier",
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test:unit": "npm run test:unit --workspaces --if-present",
+    "test:int": "npm run test:int --workspaces --if-present",
+    "test:e2e": "npm run test:e2e --workspaces --if-present",
+    "test:arch": "npm run test:arch --workspaces --if-present",
+    "contract:gen": "npm run contract:gen --workspaces --if-present",
+    "contract:check": "npm run contract:check --workspaces --if-present",
+    "harness:check": "node scripts/harness.mjs check",
+    "harness:next": "node scripts/harness.mjs next"
+  },
+  "devDependencies": {
+    "eslint": "^10.12.0",
+    "prettier": "^3.9.9",
+    "typescript": "^6.0.3"
+  }
+}
