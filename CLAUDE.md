@@ -93,3 +93,13 @@ npm run harness:check            # consistência spec ↔ tarefas
 ```
 
 (Os scripts passam a existir com a T1 da feature `01-base`; antes dela o repositório só tem as specs.)
+
+## 8. Como executar as tarefas
+
+- **Branch:** trabalhe em `develop` (criada a partir de `main`). Um commit por tarefa e `git push` de `develop` ao fechar cada uma. Nada de merge em `main`, pull request ou force push.
+- **Sem GitHub Actions por ora** (AD-013): a esteira é local, `npm run verify` e os hooks do git.
+- **Contexto sempre atualizado:** ao fechar cada tarefa, `Status` no `tasks.md` e `.specs/HANDOFF.md` reescrito (menos de 20 linhas: pronto, próxima tarefa, bloqueios, decisões novas). Decisão nova entra no `STATE.md`.
+- **Pré-requisitos pendentes** (P2 a P5): tarefa que depende de um fica `blocked` no `tasks.md` com o motivo, entra no `HANDOFF.md`, e a execução segue na próxima tarefa liberada. O Resend é sempre simulado nos testes.
+- **Nunca:** ler ou escrever `.env`, usar credencial real, publicar o site, fazer deploy ou rodar algo contra produção. Quem publica é o dono.
+- **Pare e pergunte** só diante de divergência de produto que a spec não resolve ou de pré-requisito que bloqueie tudo.
+- **Ao terminar:** resumo curto com tarefas feitas, bloqueadas, contagem de testes e o que precisa do dono.
