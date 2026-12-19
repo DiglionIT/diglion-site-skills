@@ -51,7 +51,7 @@ Detalhe: T2 e T4 saem da T1 e podem andar em paralelo; T3 depende só da T2; T5 
 
 ### T2: API de pé
 
-**Status:** pending
+**Status:** done
 
 **What:** Fastify 5 com:
 - `server.ts`, `app.ts` (montagem) e `/health`;

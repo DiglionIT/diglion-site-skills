@@ -1,0 +1,32 @@
+{
+  "name": "@skills/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API do Diglion Skills: catálogo, conector MCP e inscrição no e-mail da semana.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test:unit": "vitest run --config vitest.unit.config.ts",
+    "test:int": "vitest run --config vitest.int.config.ts"
+  },
+  "dependencies": {
+    "@fastify/helmet": "^13.1.1",
+    "@fastify/rate-limit": "^11.2.0",
+    "fastify": "^5.12.5",
+    "pino": "^10.4.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@skills/config": "*",
+    "@types/node": "^24.19.1",
+    "tsx": "^4.23.15",
+    "vitest": "^5.0.3"
+  }
+}
