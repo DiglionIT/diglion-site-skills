@@ -98,7 +98,7 @@ Detalhe: T2 e T4 saem da T1 e podem andar em paralelo; T3 depende só da T2; T5 
 
 ### T4: Web de pé com a marca
 
-**Status:** pending
+**Status:** done
 
 **What:**
 - Next.js 16 com shadcn e Tailwind v4;

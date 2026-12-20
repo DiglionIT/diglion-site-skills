@@ -105,3 +105,7 @@ Nenhum bloqueio ativo. P2 a P5 e o material de origem (extra) só bloqueiam as t
 ### AD-014: Forma do JSON da API (2026-12-19)
 
 **Decision:** campos em `snake_case` (`o_que_faz`, `quando_usar`, `conferido_em`, `por_pagina`, `ja_tenho`, `perguntas_pendentes`, `comunidade_url`); 404 de item e kit traz `parecidos` (ids); inscrição responde `202` com `status: confirmar_no_email`. **Reason:** mesma grafia dos arquivos de conteúdo e das entradas do MCP, sem tradução entre as pontas.
+
+### AD-015: Cor de erro e página de marca (2026-12-19)
+
+**Decision:** o token `destructive` (`#F97066` no escuro, `#B42318` no claro) foi acrescentado à paleta só para estados de erro, sempre com texto ou ícone; `/marca` mostra cores, fontes e logo nos dois temas e responde 404 em produção. **Reason:** a paleta aprovada não tem cor de erro, e a página de conferência não deve ir ao ar.
