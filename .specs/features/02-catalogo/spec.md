@@ -175,13 +175,13 @@ O catálogo é o coração do produto. Precisa transformar 73 itens de curadoria
 
 | ID | Story | Status |
 |---|---|---|
-| CAT-01 | Item com todos os campos (nome, tipo, categorias, o que faz, quando usar, custo, link, comando, combina com, selo, data) | Pending |
-| CAT-02 | Cinco tipos de item | Pending |
-| CAT-03 | Nove categorias por tarefa | Pending |
-| CAT-04 | Item em mais de uma categoria | Pending |
+| CAT-01 | Item com todos os campos (nome, tipo, categorias, o que faz, quando usar, custo, link, comando, combina com, selo, data) | Verified |
+| CAT-02 | Cinco tipos de item | Verified |
+| CAT-03 | Nove categorias por tarefa | Verified |
+| CAT-04 | Item em mais de uma categoria | Verified |
 | CAT-05 | Só entra item conferido (link, licença, atividade, preço com data) | Pending |
-| CAT-06 | Conteúdo em arquivos no repositório, sem painel | Pending |
-| MCP-03 | `/llms.txt` e `/catalogo.json` | Pending |
+| CAT-06 | Conteúdo em arquivos no repositório, sem painel | Verified |
+| MCP-03 | `/llms.txt` e `/catalogo.json` | Verified |
 | CAT-07 | Revisão mensal por agente | Deferred |
 | CAT-08 | Formulário próprio de sugestão | Deferred |
 

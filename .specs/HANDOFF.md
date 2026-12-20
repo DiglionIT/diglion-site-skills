@@ -1,18 +1,20 @@
 # Handoff
 
-**Atualizado:** 2026-12-19 · **Branch:** `develop` (push a cada tarefa) · **Repo:** `DiglionIT/diglion-site-skills`
+**Atualizado:** 2026-12-19 · **Branch:** `develop` (push a cada tarefa)
 
-## Pronto (T1 a T13)
-Feature 01-base fechada (monorepo, API Fastify, contrato OpenAPI, web com a marca, regras de camada, `npm run verify` e hooks). Da 02-catalogo: T7 (domínio) e T8 (`FonteEmArquivos` lê `conteudo/` com gray-matter, a API não sobe com arquivo errado; `CONTEUDO_DIR` na config), T9 (`conteudo/` com 73 itens, 9 categorias, 5 kits e `site.md` sem link; `founder-pack` sem link fica em conferência). T10 (`domain/busca.ts` e caso de uso `criarBuscarItens({ fonte })`; `paraResumo` em `application/use-cases/itens/item-resumo.ts` serve às próximas rotas). Casos de uso entram como fábrica que recebe as portas e devolve `UseCase`. T11 (`domain/recomendacao.ts` e `criarRecomendar`; os 10 casos de exemplo estão em `apps/api/test/support/casos-de-recomendacao.ts` e a T24 deve passá-los pelo conector). A pergunta da linguagem depende do kit de id `sistema`, e as de conteúdo ou código dos kits `conteudo`, `sistema` e `site`; mudar esses ids em `conteudo/kits.md` exige ajustar `recomendacao.ts`. T12 (sete rotas em `modules/catalogo/http/rotas.ts`, casos de uso ligados em `application/casos-do-catalogo.ts` e em `app.ts`; erros 404 com `parecidos`; kit sem item visível some). Dependendo do ambiente, `CONTEUDO_DIR` aponta para `conteudo/` (a imagem da T31 precisa levar essa pasta). T13 (`/llms.txt` com 3.875 palavras e `/catalogo.json`, cache de 5 min; cada item aparece uma vez no texto, na categoria principal). Com `founder-pack` em conferência as rotas mostram 72 dos 73 itens. 133 unitários e 85 de integração (2 `todo`).
+## Pronto
+T1 a T13: base, contrato, web com a marca, regras de camada e esteira local (`npm run verify`); da 02-catalogo, domínio, fonte em arquivos, `conteudo/` (73 itens, 9 categorias, 5 kits), busca, recomendação, sete rotas `/v1`, `/llms.txt` (3.875 palavras) e `/catalogo.json`. 133 unitários e 85 de integração. As rotas mostram 71 dos 73 itens (Founder Pack e Mermaid sem link).
 
 ## Próxima tarefa
-`npm run harness:next`. A T9 já copiou o conteúdo do protótipo. A T14 depende do P5.
+`npm run harness:next` (T15 em diante, feature 03-site). T14 fica `blocked`.
 
 ## Bloqueios do dono
-P2 DNS e proxy (T31), P3 link do grupo (só o botão, T28), P4 Resend (T27), P5 Founder Pack (T14). Nenhum deles bloqueou até aqui.
+- T14: rodar os 21 `npx skills add` numa máquina limpa (os repositórios existem); passar o link certo do Mermaid (o antigo dá 404 e o item volta às rotas ao receber `link:`); abrir manychat.com à mão (recusa robô).
+- P5 Founder Pack (T14), P4 Resend (T27), P3 grupo da comunidade (botão, T28), P2 DNS e proxy (T31).
 
 ## Decisões e convenções
-- Harness ignora códigos P; tarefa que depende deles fica `blocked` no `tasks.md`. Requisito `Deferred` não exige tarefa.
-- JSON da API em `snake_case`; formato dos arquivos de conteúdo: itens com front matter e corpo "O que faz:" e "Quando usar:"; `categorias.md` e `kits.md` com lista no front matter; `site.md` com `comunidade_url`.
-- Ao implementar uma rota, mover de `PENDENTES` para `IMPLEMENTADAS` em `apps/api/test/contrato.int.test.ts` e validar as respostas.
-- Variáveis novas vão em `shared/config.ts` e `.env.example` junto da tarefa que as usa.
+- Caso de uso = fábrica que recebe as portas e devolve `UseCase`; ligação em `application/casos-do-catalogo.ts`.
+- Rota nova: sair de `PENDENTES` para `IMPLEMENTADAS` em `apps/api/test/contrato.int.test.ts` e validar respostas e erros.
+- Os 10 casos de recomendação estão em `apps/api/test/support/casos-de-recomendacao.ts` (a T24 os passa pelo conector); as perguntas dependem dos ids de kit `sistema`, `conteudo` e `site`.
+- `CONTEUDO_DIR` aponta para `conteudo/`; a imagem da T31 precisa levar a pasta.
+- Variável nova entra em `shared/config.ts` e `.env.example`.

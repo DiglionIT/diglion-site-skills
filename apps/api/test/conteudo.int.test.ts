@@ -19,7 +19,7 @@ describe('conteúdo do repositório', () => {
 
   it('mostra só os itens com link https; o que está em conferência fica de fora', async () => {
     const catalogo = await carregar();
-    expect(catalogo.escondidos.map((item) => item.id)).toEqual(['founder-pack']);
+    expect(catalogo.escondidos.map((item) => item.id)).toEqual(['founder-pack', 'mermaid']);
     expect(catalogo.itens.every((item) => item.link?.startsWith('https://'))).toBe(true);
   });
 
@@ -30,12 +30,12 @@ describe('conteúdo do repositório', () => {
     );
     expect(totais).toEqual({
       conteudo: 15,
-      programacao: 14,
+      programacao: 13,
       design: 19,
       seguranca: 11,
       automacao: 12,
       negocios: 9,
-      documentos: 6,
+      documentos: 5,
       noar: 5,
       economia: 7,
     });

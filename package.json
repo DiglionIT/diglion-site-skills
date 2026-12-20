@@ -2,6 +2,7 @@
   "name": "diglion-skills",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "description": "Diglion Skills: o site aberto que organiza skills, repositórios, conectores e sites por tarefa, mais o conector MCP.",
   "engines": {
     "node": ">=24",
@@ -28,7 +29,8 @@
     "harness:next": "node scripts/harness.mjs next",
     "knip": "knip",
     "design:check": "impeccable detect apps/web/app apps/web/components",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "conteudo:conferir": "node scripts/conferir-links.ts"
   },
   "devDependencies": {
     "eslint": "^10.12.0",

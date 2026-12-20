@@ -8,7 +8,7 @@ instalar: "npx skills add vercel-labs/agent-skills"
 usamos: true
 combina: [impeccable]
 apelidos: [acessibilidade, "revisão", ui]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Revisa o código da interface contra as diretrizes da Vercel e devolve os achados por arquivo e linha.
 

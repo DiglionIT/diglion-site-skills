@@ -6,7 +6,7 @@ custo: gratis
 link: https://github.com/ctresb/leis
 combina: [book-to-skill]
 apelidos: [lei, "jurídico", lgpd, norma]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Constituição e normas federais, estaduais e municipais em Markdown, com link da fonte oficial em cada arquivo.
 

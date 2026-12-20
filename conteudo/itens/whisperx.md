@@ -6,7 +6,7 @@ custo: gratis
 link: https://github.com/m-bain/whisperX
 combina: [kit-video]
 apelidos: ["transcrição", "áudio", "reunião", podcast]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Transcreve áudio no seu computador com o tempo de cada palavra e separa quem falou.
 

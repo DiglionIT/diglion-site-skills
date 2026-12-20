@@ -6,7 +6,7 @@ custo: gratis
 link: https://github.com/danielgatis/rembg
 combina: [comfyui]
 apelidos: [imagem, foto, fundo, recorte]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Tira o fundo de uma foto ou de mil, num comando.
 

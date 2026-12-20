@@ -7,7 +7,7 @@ link: https://github.com/heygen-com/hyperframes
 usamos: true
 combina: [kit-video, gsap-skills]
 apelidos: ["vídeo", motion, "animação", mp4]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Transforma HTML, CSS e animação em vídeo MP4, quadro a quadro, com uns 450 blocos prontos de título, legenda e gráfico.
 

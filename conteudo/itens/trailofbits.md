@@ -6,7 +6,7 @@ custo: gratis
 link: https://github.com/trailofbits/skills
 combina: [tlc-spec-driven]
 apelidos: [auditoria, spec, conformidade, "revisão"]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Confere o código contra a especificação, requisito por requisito, com dois agentes tentando derrubar cada divergência.
 

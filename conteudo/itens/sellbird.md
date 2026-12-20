@@ -6,7 +6,7 @@ custo: gratis
 link: https://github.com/ethanplusai/sellbird
 combina: [apollo]
 apelidos: ["prospecção", vendas, email, outbound, leads]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Agente aberto de prospecção por e-mail: acha empresas, lê sinais de compra, acha quem decide, escreve e cuida das respostas.
 

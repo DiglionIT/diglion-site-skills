@@ -7,7 +7,7 @@ link: https://github.com/tech-leads-club/agent-skills
 usamos: true
 combina: [spec-kit, superpowers, trailofbits]
 apelidos: [spec, "especificação", planejamento, requisitos, tarefas]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Planeja e executa em quatro fases (especificar, desenhar, quebrar em tarefas, executar), com o tamanho do plano ajustado à complexidade.
 

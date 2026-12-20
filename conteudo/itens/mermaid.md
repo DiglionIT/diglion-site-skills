@@ -3,7 +3,6 @@ nome: "Mermaid (diagramas)"
 tipo: skill
 categorias: [programacao, documentos]
 custo: gratis
-link: https://github.com/Agents365-ai/creating-mermaid-diagrams
 usamos: true
 combina: [anthropic-skills]
 apelidos: [diagrama, fluxograma, arquitetura]

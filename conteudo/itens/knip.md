@@ -6,7 +6,7 @@ custo: gratis
 link: https://github.com/webpro-nl/knip
 combina: [biome]
 apelidos: ["código", morto, limpeza, "dependência"]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Acha arquivo, dependência e exportação sem uso em projetos JavaScript e TypeScript.
 

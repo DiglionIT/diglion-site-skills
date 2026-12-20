@@ -56,11 +56,11 @@ describe('rotas do catálogo com o conteúdo do repositório', () => {
     expect(achado.itens.map((i: { id: string }) => i.id)).toEqual(['strix']);
 
     const pagina = (await ler('buscarItens', '/v1/itens?por_pagina=100')).json();
-    expect(pagina).toMatchObject({ pagina: 1, por_pagina: 100, total: 72 });
-    expect(pagina.itens).toHaveLength(72);
+    expect(pagina).toMatchObject({ pagina: 1, por_pagina: 100, total: 71 });
+    expect(pagina.itens).toHaveLength(71);
 
     const segunda = (await ler('buscarItens', '/v1/itens?por_pagina=50&pagina=2')).json();
-    expect(segunda.itens).toHaveLength(22);
+    expect(segunda.itens).toHaveLength(21);
   });
 
   it('devolve sugestões quando nada é achado', async () => {
@@ -76,7 +76,7 @@ describe('rotas do catálogo com o conteúdo do repositório', () => {
       'web-design-guidelines',
     ]);
     expect(item.kits).toEqual([{ id: 'site', nome: 'Vou criar um site' }]);
-    expect(item.conferido_em).toBe('2026-11-14');
+    expect(item.conferido_em).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
   it('não mostra o item em conferência: 404 com os parecidos', async () => {

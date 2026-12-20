@@ -8,7 +8,7 @@ instalar: "npx skills add kylezantos/design-motion-principles"
 usamos: true
 combina: [animate, motion-lottie]
 apelidos: ["animação", micro, "interação", "transição"]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Constrói animação de interface com propósito ou audita as que já existem, a partir do trabalho de três designers de referência.
 

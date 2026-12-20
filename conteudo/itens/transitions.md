@@ -6,7 +6,7 @@ custo: freemium
 link: https://transitions.dev
 combina: [motion-principles]
 apelidos: ["transição", "animação"]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Biblioteca de transições de interface para copiar e colar, com uma skill que ensina o Claude a usá-las.
 

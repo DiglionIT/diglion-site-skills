@@ -6,7 +6,7 @@ custo: freemium
 link: https://posthog.com/pricing
 combina: [sentry]
 apelidos: [analytics, "métricas", "usuário"]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Mostra o que o usuário faz no sistema, grava sessões e liga e desliga funcionalidades, numa conta só.
 

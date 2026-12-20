@@ -37,7 +37,7 @@ describe('catálogo para a IA ler, com o conteúdo do repositório', () => {
     expect(validar('lerCatalogoJson', response)).toEqual([]);
     expect(response.headers['cache-control']).toBe('public, max-age=300');
     const corpo = response.json();
-    expect(corpo.itens).toHaveLength(72);
+    expect(corpo.itens).toHaveLength(71);
     expect(corpo.categorias).toHaveLength(9);
     expect(corpo.kits).toHaveLength(5);
     expect(corpo.kits[0]).toMatchObject({

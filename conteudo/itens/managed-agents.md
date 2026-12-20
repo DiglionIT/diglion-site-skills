@@ -6,7 +6,7 @@ custo: pago
 link: https://platform.claude.com/docs/en/managed-agents/overview
 combina: [rotinas]
 apelidos: [agente, nuvem, anthropic]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Agentes que a própria Anthropic hospeda, com ambiente isolado, agenda, cofre de senhas e avaliador separado.
 

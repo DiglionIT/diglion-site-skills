@@ -6,7 +6,7 @@ custo: pago
 link: https://github.com/openai/codex
 combina: [superpowers]
 apelidos: [agente, "código", openai, "revisão"]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: O agente de código da OpenAI, no terminal, na IDE e na nuvem. Lê as mesmas skills.
 

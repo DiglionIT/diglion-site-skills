@@ -6,7 +6,7 @@ custo: gratis
 link: https://github.com/vercel-labs/agent-browser
 combina: [playwright]
 apelidos: [navegador, "automação", clique]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Deixa o agente abrir páginas, ler a página como lista de elementos e clicar ou preencher, até sem janela.
 

@@ -6,7 +6,7 @@ custo: gratis
 link: https://github.com/PaddlePaddle/PaddleOCR
 combina: [whisperx]
 apelidos: [ocr, pdf, escaneado, nota, fiscal]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Lê PDF ou imagem escaneada e devolve texto, tabela e layout, rodando no seu computador.
 

@@ -8,7 +8,7 @@ instalar: "npx skills add anthropics/skills"
 usamos: true
 combina: [find-skills, mermaid]
 apelidos: [word, pptx, excel, pdf, documento, criar, skill]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: As skills de Word, PowerPoint, Excel e PDF que movem a criação de arquivos do Claude, e o skill-creator, que cria e testa skills.
 

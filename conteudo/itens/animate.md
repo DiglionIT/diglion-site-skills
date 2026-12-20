@@ -8,7 +8,7 @@ instalar: "npx skills add delphi-ai/animate-skill"
 usamos: true
 combina: [motion-principles]
 apelidos: ["animação", react, next]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Padrões de animação para Next.js e React: transição de página, modal, hover e entrada de elementos.
 

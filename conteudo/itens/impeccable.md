@@ -8,7 +8,7 @@ instalar: "npx skills add pbakaus/impeccable"
 usamos: true
 combina: [taste-skill, web-design-guidelines]
 apelidos: [design, ui, ux, "revisão", cara, ia, auditoria]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Comandos de design (polish, critique, audit) e um detector de "cara de IA" com 62 regras que roda sem gastar token.
 

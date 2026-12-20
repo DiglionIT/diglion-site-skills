@@ -6,7 +6,7 @@ custo: gratis
 link: https://github.com/Graphify-Labs/graphify
 combina: [headroom]
 apelidos: [contexto, "código", grande, mapa]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Transforma o código (e documentos, banco e PDFs) num mapa que o Claude consulta, sem usar modelo e sem sair da máquina.
 

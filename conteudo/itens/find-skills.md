@@ -8,7 +8,7 @@ instalar: "npx skills add vercel-labs/skills"
 usamos: true
 combina: [anthropic-skills]
 apelidos: [instalar, skills, buscar, gerenciar]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: O instalador de skills (npx skills add) com trava de versão, e uma skill que procura outras skills e sugere quais instalar.
 

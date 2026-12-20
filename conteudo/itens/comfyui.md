@@ -6,7 +6,7 @@ custo: freemium
 link: https://github.com/Comfy-Org/ComfyUI
 combina: [rembg]
 apelidos: [imagem, gerar, ia, "vídeo"]
-conferido_em: 2026-11-14
+conferido_em: 2026-12-19
 ---
 O que faz: Gera imagem e vídeo na sua própria placa de vídeo, montando o fluxo em blocos que dá para compartilhar.
 
