@@ -78,7 +78,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T18: Página do item
 
-**Status:** pending
+**Status:** done
 
 **What:** o que faz, quando usar, comando com Copiar, link, ficha, "combina com" e "está nos kits".
 **Where:** `apps/web/app/item/[id]/page.tsx`

@@ -1,0 +1,58 @@
+'use client';
+
+import { Check, Copy } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { itemPagina } from '@/lib/copy/catalogo';
+
+const MS_DA_CONFIRMACAO = 2000;
+
+export function CopiarBotao({
+  texto,
+  rotulo = itemPagina.copy,
+  variante = 'outline',
+}: {
+  texto: string;
+  rotulo?: string;
+  variante?: 'default' | 'outline' | 'ghost';
+}) {
+  const [estado, setEstado] = useState<'parado' | 'copiado' | 'falhou'>('parado');
+  const relogio = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (relogio.current !== null) clearTimeout(relogio.current);
+    },
+    [],
+  );
+
+  async function copiar() {
+    try {
+      await navigator.clipboard.writeText(texto);
+      setEstado('copiado');
+    } catch {
+      setEstado('falhou');
+    }
+    if (relogio.current !== null) clearTimeout(relogio.current);
+    relogio.current = setTimeout(() => setEstado('parado'), MS_DA_CONFIRMACAO);
+  }
+
+  return (
+    <>
+      <Button type="button" variant={variante} onClick={copiar}>
+        {estado === 'copiado' ? <Check aria-hidden /> : <Copy aria-hidden />}
+        {estado === 'copiado' ? itemPagina.copied : rotulo}
+      </Button>
+      <span role="status" className="sr-only">
+        {estado === 'copiado'
+          ? itemPagina.copied
+          : estado === 'falhou'
+            ? itemPagina.copyFailed
+            : ''}
+      </span>
+      {estado === 'falhou' ? (
+        <span className="text-sm text-destructive">{itemPagina.copyFailed}</span>
+      ) : null}
+    </>
+  );
+}

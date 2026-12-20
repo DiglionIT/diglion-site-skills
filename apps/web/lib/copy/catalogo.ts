@@ -37,3 +37,31 @@ export const categoriaCopy = {
     text: 'Tire um filtro para ver mais.',
   },
 } as const;
+
+export const itemPagina = {
+  breadcrumb: 'Você está em',
+  home: 'Início',
+  what: 'O que faz',
+  when: 'Quando usar',
+  install: 'Instalar',
+  installHint: 'Copie e cole no terminal.',
+  copy: 'Copiar',
+  copied: 'Copiado',
+  copyFailed: 'Não deu para copiar. Selecione o texto e copie.',
+  open: {
+    skill: 'Abrir repositório',
+    repositorio: 'Abrir repositório',
+    mcp: 'Abrir a página',
+    site: 'Abrir o site',
+    ferramenta: 'Abrir a página',
+  },
+  noCommand:
+    'Este item não se instala por comando. Abra a página para seguir o passo a passo do autor.',
+  fact: 'Ficha',
+  type: 'Tipo',
+  cost: 'Custo',
+  categories: 'Categorias',
+  checkedAt: 'Conferido em',
+  combines: 'Combina com',
+  inKits: 'Está nos kits',
+} as const;

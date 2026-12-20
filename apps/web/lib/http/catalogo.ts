@@ -31,3 +31,11 @@ export interface FiltrosDeItens {
 export async function buscarItens(filtros: FiltrosDeItens) {
   return lerOuFalhar(await api.GET('/v1/itens', { params: { query: filtros } }));
 }
+
+export type ItemDetalhado = components['schemas']['Item'];
+
+export async function detalharItem(id: string): Promise<ItemDetalhado | null> {
+  const resposta = await api.GET('/v1/itens/{id}', { params: { path: { id } } });
+  if (resposta.response.status === 404) return null;
+  return lerOuFalhar(resposta);
+}
