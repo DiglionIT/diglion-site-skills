@@ -60,7 +60,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T17: Página da categoria
 
-**Status:** pending
+**Status:** done
 
 **What:** a lista da categoria com os filtros de tipo, custo e "Usamos na Diglion".
 **Where:** `apps/web/app/categoria/[id]/page.tsx`

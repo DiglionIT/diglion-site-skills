@@ -12,3 +12,22 @@ export async function listarCategorias(): Promise<Categoria[]> {
 export async function listarKits(): Promise<KitResumo[]> {
   return lerOuFalhar(await api.GET('/v1/kits')).kits;
 }
+
+export type ItemResumo = components['schemas']['ItemResumo'];
+export type Tipo = components['schemas']['Tipo'];
+export type Custo = components['schemas']['Custo'];
+export type CategoriaId = components['schemas']['CategoriaId'];
+
+export interface FiltrosDeItens {
+  busca?: string;
+  tipo?: Tipo;
+  custo?: Custo;
+  usamos?: boolean;
+  categoria?: CategoriaId;
+  pagina?: number;
+  por_pagina?: number;
+}
+
+export async function buscarItens(filtros: FiltrosDeItens) {
+  return lerOuFalhar(await api.GET('/v1/itens', { params: { query: filtros } }));
+}
