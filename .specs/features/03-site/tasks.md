@@ -152,7 +152,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T22: Conectar ao Claude
 
-**Status:** pending
+**Status:** done
 
 **What:** a página com o prompt pronto, o comando do conector, o passo a passo do Claude Desktop e do claude.ai e a conversa de exemplo.
 **Where:** `apps/web/app/conectar/page.tsx`
