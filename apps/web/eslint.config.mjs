@@ -77,6 +77,10 @@ export default [
     },
   },
   {
+    files: ['lib/imagem-de-compartilhamento.tsx'],
+    rules: { 'no-restricted-syntax': ['error', ...conteudoSyntax], 'no-restricted-imports': 'off' },
+  },
+  {
     files: ['e2e/**/*.ts', 'playwright.config.ts'],
     rules: { 'no-restricted-syntax': ['error', ...restrictedSyntax] },
   },

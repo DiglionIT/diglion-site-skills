@@ -41,6 +41,7 @@ export default defineConfig({
       url: `http://127.0.0.1:${PORTA_DA_WEB}`,
       env: {
         API_BASE_URL: `http://127.0.0.1:${PORTA_DA_API}`,
+        SITE_URL: 'http://localhost:3100',
         NEXT_TELEMETRY_DISABLED: '1',
       },
       reuseExistingServer: reutilizar,

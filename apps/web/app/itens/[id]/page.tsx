@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CopiarBotao } from '@/components/copiar-botao';
@@ -6,8 +7,25 @@ import { FichaDoItem } from '@/components/item/ficha-do-item';
 import { ListaDeItens } from '@/components/item/lista-de-itens';
 import { itemCopy, itemPagina, tipos } from '@/lib/copy/catalogo';
 import { detalharItem, listarCategorias } from '@/lib/http/catalogo';
+import { metadadosDaPagina } from '@/lib/metadata';
 
 export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const item = await detalharItem(id);
+  if (item === null) return {};
+  return metadadosDaPagina({
+    titulo: item.nome,
+    descricao: item.o_que_faz,
+    caminho: `/itens/${id}`,
+    imagem: `/itens/${id}/opengraph-image`,
+  });
+}
 
 export default async function PaginaDoItem({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

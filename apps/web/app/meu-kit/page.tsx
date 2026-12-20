@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import { MeuKitConteudo } from '@/components/meu-kit/meu-kit-conteudo';
 import { meuKitCopy } from '@/lib/copy/catalogo';
 
-export const metadata: Metadata = { title: meuKitCopy.title };
+export const metadata: Metadata = {
+  title: meuKitCopy.title,
+  robots: { index: false, follow: false },
+};
 
 export default function MeuKit() {
   return (

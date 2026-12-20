@@ -6,6 +6,7 @@ import { Cabecalho } from '@/components/moldura/cabecalho';
 import { Rodape } from '@/components/moldura/rodape';
 import { ThemeProvider } from '@/components/theme-provider';
 import { appCopy } from '@/lib/copy/app';
+import { enderecoDoSite } from '@/lib/config/site';
 import { moldura } from '@/lib/copy/moldura';
 import './globals.css';
 
@@ -30,8 +31,19 @@ const chivoMono = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: enderecoDoSite,
   title: { default: appCopy.name, template: `%s · ${appCopy.name}` },
   description: appCopy.description,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'pt_BR',
+    siteName: appCopy.name,
+    title: appCopy.name,
+    description: appCopy.description,
+    url: '/',
+  },
+  twitter: { card: 'summary_large_image', title: appCopy.name, description: appCopy.description },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

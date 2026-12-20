@@ -170,7 +170,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T23: Link bonito no WhatsApp e no Google
 
-**Status:** pending
+**Status:** done
 
 **What:** título, descrição e imagem de compartilhamento de cada página, mais o mapa do site para o Google.
 **Where:** `apps/web/app/sitemap.ts`, `apps/web/app/opengraph-image.tsx`, `apps/web/app/**/page.tsx`

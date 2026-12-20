@@ -2,9 +2,14 @@ import type { Metadata } from 'next';
 import { BlocoDeCodigo } from '@/components/conectar/bloco-de-codigo';
 import { ConversaDeExemplo } from '@/components/conectar/conversa-de-exemplo';
 import { conectarCopy } from '@/lib/copy/conectar';
+import { metadadosDaPagina } from '@/lib/metadata';
 import { comandoDoConector, enderecoDoConector, promptPronto } from '@/lib/copy/prompts';
 
-export const metadata: Metadata = { title: conectarCopy.title };
+export const metadata: Metadata = metadadosDaPagina({
+  titulo: conectarCopy.title,
+  descricao: conectarCopy.lead,
+  caminho: '/conectar',
+});
 
 const plataformas = ['code', 'desktop', 'web'] as const;
 

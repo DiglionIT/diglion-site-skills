@@ -1,6 +1,15 @@
+import type { Metadata } from 'next';
 import { ListaDeKits } from '@/components/inicio/lista-de-kits';
 import { kitsCopy } from '@/lib/copy/catalogo';
 import { listarKits } from '@/lib/http/catalogo';
+
+import { metadadosDaPagina } from '@/lib/metadata';
+
+export const metadata: Metadata = metadadosDaPagina({
+  titulo: kitsCopy.title,
+  descricao: kitsCopy.lead,
+  caminho: '/kits',
+});
 
 export const dynamic = 'force-dynamic';
 

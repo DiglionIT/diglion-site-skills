@@ -1,9 +1,11 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Filtros, type FiltrosAtivos } from '@/components/categoria/filtros';
 import { ListaDeItens } from '@/components/item/lista-de-itens';
 import { categoriaCopy, custos, itemCopy, tipos } from '@/lib/copy/catalogo';
 import { buscarItens, listarCategorias, type Custo, type Tipo } from '@/lib/http/catalogo';
+import { metadadosDaPagina } from '@/lib/metadata';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,6 +24,21 @@ function filtrosDaConsulta(consulta: Consulta): FiltrosAtivos {
     ...(custo !== undefined && custo in custos && { custo: custo as Custo }),
     ...(um(consulta['usamos']) === 'true' && { usamos: true }),
   };
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Parametros>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const categoria = (await listarCategorias()).find((c) => c.id === id);
+  if (categoria === undefined) return {};
+  return metadadosDaPagina({
+    titulo: categoria.nome,
+    descricao: categoria.descricao,
+    caminho: `/categorias/${id}`,
+  });
 }
 
 export default async function Categoria({

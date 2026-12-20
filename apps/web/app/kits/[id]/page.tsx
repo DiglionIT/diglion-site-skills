@@ -1,11 +1,24 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ListaDeItens } from '@/components/item/lista-de-itens';
 import { AcoesDoKit } from '@/components/kit/acoes-do-kit';
 import { itemCopy, kitsCopy } from '@/lib/copy/catalogo';
 import { abrirKit } from '@/lib/http/catalogo';
+import { metadadosDaPagina } from '@/lib/metadata';
 
 export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const kit = await abrirKit(id);
+  if (kit === null) return {};
+  return metadadosDaPagina({ titulo: kit.nome, descricao: kit.descricao, caminho: `/kits/${id}` });
+}
 
 export default async function PaginaDoKit({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

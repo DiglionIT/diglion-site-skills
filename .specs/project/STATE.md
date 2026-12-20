@@ -125,3 +125,7 @@ Nenhum bloqueio ativo. P2 a P5 e o material de origem (extra) só bloqueiam as t
 ### AD-019: Telas testadas contra a API real com conteúdo de teste (2026-12-19)
 
 **Decision:** o Playwright (`apps/web/playwright.config.ts`) sobe a API real com a pasta `apps/web/e2e/fixtures/catalogo` (20 itens, 9 categorias, 3 kits, comunidade de teste) e a web em produção (`next build` e `next start`), no Chrome instalado (`channel: 'chrome'`, sem baixar navegador); o Prism não é usado. **Reason:** a API já existe e devolve respostas que o teste de contrato valida; com o Prism os filtros, a busca e os erros não seriam exercitados. `E2E_REUTILIZAR=1` reaproveita servidores já no ar. O link do site e da Squad IA fica em `lib/config/links.ts` (os dois apontam para o site da Diglion até existir a página da Squad IA).
+
+### AD-020: Busca e Meu kit pela própria web, imagem de prévia com a fonte da marca (2026-12-19)
+
+**Decision:** a janela de busca e o Meu kit chamam `/api/busca` e `/api/itens` da web (route handlers que usam o cliente do contrato), em vez de baixar a lista completa no navegador; a busca é por pedido, com 120 ms de espera e cancelamento. O endereço público vem de `SITE_URL` (padrão `https://skills.diglion.com.br`). As imagens de prévia leem `app/fonts/Alfabet-Bold.otf` por `process.cwd()`; `next.config.ts` inclui o arquivo no `standalone`, e a T31 precisa conferir que a imagem de produção o carrega. **Reason:** o contrato já faz a busca no servidor (pesos, apelidos e sugestões), e duplicar isso no navegador divergiria.
