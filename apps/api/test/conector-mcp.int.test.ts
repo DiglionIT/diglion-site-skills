@@ -51,6 +51,7 @@ describe('conector MCP', () => {
       'detalhar',
       'listar_categorias',
       'listar_kits',
+      'recomendar',
     ]);
     await cliente.close();
   });

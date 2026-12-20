@@ -5,6 +5,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildApp } from '../src/app.js';
 import { FonteEmArquivos } from '../src/modules/catalogo/infrastructure/fonte-em-arquivos.js';
 import { depsDeTeste } from './support/app.js';
+import { CASOS_DE_RECOMENDACAO } from './support/casos-de-recomendacao.js';
 
 const pasta = fileURLToPath(new URL('../../../conteudo', import.meta.url));
 const HOJE = new Date('2026-12-19T12:00:00Z');
@@ -159,6 +160,68 @@ describe('ferramentas do conector com o catálogo de exemplo', () => {
 
   it('buscar sem resultado traz o link da comunidade', async () => {
     const resposta = await chamar(cliente, 'buscar', { texto: 'zzzzqq' });
+    expect(resposta.structuredContent?.['comunidade_url']).toBe(
+      'https://chat.whatsapp.com/exemplo',
+    );
+  });
+});
+
+describe('recomendar pelo conector', () => {
+  let app: FastifyInstance;
+  let cliente: Client;
+
+  beforeAll(async () => {
+    ({ app, cliente } = await subir(true));
+  });
+
+  afterAll(async () => {
+    await cliente.close();
+    await app.close();
+  });
+
+  it.each(CASOS_DE_RECOMENDACAO)('$nome', async ({ projeto, jaTenho, itens, perguntas }) => {
+    const resposta = await chamar(cliente, 'recomendar', {
+      projeto,
+      ...(jaTenho && { ja_tenho: jaTenho }),
+    });
+    expect(resposta.isError).toBeFalsy();
+    const recomendados = resposta.structuredContent?.['itens'] as {
+      item: { id: string };
+      motivo: string;
+    }[];
+    expect(recomendados.map((r) => r.item.id)).toEqual(itens);
+    expect(resposta.structuredContent?.['perguntas_pendentes']).toEqual(perguntas);
+    expect(recomendados.every((r) => r.motivo.length > 0)).toBe(true);
+  });
+
+  it('descrição vaga devolve perguntas pendentes', async () => {
+    const resposta = await chamar(cliente, 'recomendar', { projeto: 'um app' });
+    expect(
+      (resposta.structuredContent?.['perguntas_pendentes'] as string[]).length,
+    ).toBeGreaterThan(0);
+  });
+
+  it('o servidor explica ao Claude como usar as ferramentas', () => {
+    expect(cliente.getInstructions()).toContain('recomendar');
+  });
+});
+
+describe('recomendar sem resultado', () => {
+  let app: FastifyInstance;
+  let cliente: Client;
+
+  beforeAll(async () => {
+    ({ app, cliente } = await subir(false));
+  });
+
+  afterAll(async () => {
+    await cliente.close();
+    await app.close();
+  });
+
+  it('traz o link da comunidade para a pessoa sugerir o item', async () => {
+    const resposta = await chamar(cliente, 'recomendar', { projeto: 'Quero um plano de dieta' });
+    expect(resposta.structuredContent?.['itens']).toEqual([]);
     expect(resposta.structuredContent?.['comunidade_url']).toBe(
       'https://chat.whatsapp.com/exemplo',
     );

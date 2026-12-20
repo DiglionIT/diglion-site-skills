@@ -60,7 +60,7 @@ T12 → T24 → T25 → T26
 
 ### T26: Ferramenta de recomendação
 
-**Status:** pending
+**Status:** done
 
 **What:** `recomendar`, que devolve a lista, os motivos e as perguntas pendentes. Sem resultado, devolve o link da comunidade (de `ler-site`) para a pessoa sugerir o item.
 **Where:** `apps/api/src/modules/mcp/application/ferramentas/recomendar.ts`
