@@ -13,6 +13,8 @@
 
 - T6: `npm run verify` (`scripts/verify.mjs`: lint, tipos, unit, integração, arquitetura, e2e, contrato, specs, build, Knip, Impeccable, e gitleaks e Semgrep quando instalados; hoje nenhum dos dois está na máquina) e hooks em `.githooks/` (ligados pelo `prepare`). Sensores com versão exata (`knip`, `impeccable`) e `.npmrc` com `save-exact`. Revisão de segurança (só leitura) feita: spawn sem shell, hooks barram `.env`, chaves e tokens. Fecha a feature 01-base.
 
+- T7: domínio do catálogo em `apps/api/src/modules/catalogo/domain` (Item, Kit, Categoria, ConfigDoSite e o agregado `Catalogo.montar`, que junta todos os problemas num `CatalogoInvalido` dizendo arquivo, campo e motivo; item sem link https fica `emConferencia`; vencido só gera aviso). Exemplos de teste em `apps/api/test/support/catalogo-exemplo.ts`. 85 unitários.
+
 ## Próxima tarefa
 Rode `npm run harness:next`. Sem GitHub Actions: a esteira local é a T6.
 

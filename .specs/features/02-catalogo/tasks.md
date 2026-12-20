@@ -25,7 +25,7 @@ T2 → T7 → T8 ──┬→ T9 → T14
 
 ### T7: Domínio do catálogo
 
-**Status:** pending
+**Status:** done
 
 **What:** `Item`, `Kit`, `Categoria` e `ConfigDoSite`, com as regras de conferência:
 - campos obrigatórios;
