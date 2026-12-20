@@ -36,7 +36,7 @@ for (const tema of ['dark', 'light'] as const) {
         await page.getByRole('button', { name: 'Fechar o menu' }).click();
         await expect(menu).toBeHidden();
       }
-      await expect(page.getByRole('button', { name: 'Buscar' })).toBeVisible();
+      await expect(page.getByRole('banner').getByRole('button', { name: 'Buscar' })).toBeVisible();
     });
 
     test('o rodapé leva à Diglion e tem o bloco da Squad IA', async ({ page }) => {

@@ -34,6 +34,8 @@
   --navy: #0b1b32;
   --deep: #002970;
   --subtitle: #bed7ff;
+  --on-navy: #f5f7f7;
+  --cyan-on-navy: #82e0f9;
 
   --destructive: #f97066;
   --destructive-foreground: #08090a;
@@ -93,6 +95,8 @@
   --color-navy: var(--navy);
   --color-deep: var(--deep);
   --color-subtitle: var(--subtitle);
+  --color-on-navy: var(--on-navy);
+  --color-cyan-on-navy: var(--cyan-on-navy);
 
   --radius-sm: 5px;
   --radius-md: 10px;

@@ -42,7 +42,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T16: Página inicial
 
-**Status:** pending
+**Status:** done
 
 **What:** a pergunta "O que você vai fazer?", a busca, as 9 categorias, os kits e o bloco "Deixe o seu Claude escolher". O espaço da comunidade fica reservado para a T28.
 **Where:** `apps/web/app/page.tsx`

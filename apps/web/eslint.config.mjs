@@ -76,4 +76,8 @@ export default [
       'no-restricted-imports': ['error', forbiddenImports],
     },
   },
+  {
+    files: ['e2e/**/*.ts', 'playwright.config.ts'],
+    rules: { 'no-restricted-syntax': ['error', ...restrictedSyntax] },
+  },
 ];

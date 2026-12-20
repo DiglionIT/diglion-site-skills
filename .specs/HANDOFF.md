@@ -3,10 +3,10 @@
 **Atualizado:** 2026-12-19 · **Branch:** `develop` (push a cada tarefa)
 
 ## Pronto
-T1 a T13 e T15: base, contrato, web com a marca, regras de camada e esteira local (`npm run verify`); da 02-catalogo, domínio, fonte em arquivos, `conteudo/` (73 itens, 9 categorias, 5 kits), busca, recomendação, sete rotas `/v1`, `/llms.txt` (3.875 palavras) e `/catalogo.json`. 133 unitários e 85 de integração. As rotas mostram 71 dos 73 itens (Founder Pack e Mermaid sem link).
+T1 a T13, T15 e T16: base, contrato, web com a marca, regras de camada e esteira local (`npm run verify`); da 02-catalogo, domínio, fonte em arquivos, `conteudo/` (73 itens, 9 categorias, 5 kits), busca, recomendação, sete rotas `/v1`, `/llms.txt` (3.875 palavras) e `/catalogo.json`. 133 unitários e 85 de integração. As rotas mostram 71 dos 73 itens (Founder Pack e Mermaid sem link).
 
 ## Próxima tarefa
-T15 pronta (moldura, 20 testes no navegador). `npm run harness:next` leva à T16. T14 fica `blocked`. O teste ponta a ponta leva ~1,5 min (compila a web); `E2E_REUTILIZAR=1` com API na 4010 e web na 3100 acelera a iteração. Menu: `/#categorias`, `/kits`, `/conectar`, `/#comunidade`, `/meu-kit`; o botão Buscar dispara `abrirBusca()` (a T20 escuta).
+T16 pronta (início, `not-found`, `loading`, `error`; dados em `lib/http/catalogo.ts`, páginas `force-dynamic` com cache de 5 min no `fetch`; a casa da comunidade é a seção `#comunidade`, falta o botão na T28). `npm run harness:next` leva à T16. T14 fica `blocked`. O teste ponta a ponta leva ~1,5 min (compila a web); `E2E_REUTILIZAR=1` com API na 4010 e web na 3100 acelera a iteração. Menu: `/#categorias`, `/kits`, `/conectar`, `/#comunidade`, `/meu-kit`; o botão Buscar dispara `abrirBusca()` (a T20 escuta).
 
 ## Bloqueios do dono
 - T14: rodar os 21 `npx skills add` numa máquina limpa (os repositórios existem); passar o link certo do Mermaid (o antigo dá 404 e o item volta às rotas ao receber `link:`); abrir manychat.com à mão (recusa robô).
