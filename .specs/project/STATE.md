@@ -113,3 +113,7 @@ Nenhum bloqueio ativo. P2 a P5 e o material de origem (extra) só bloqueiam as t
 ### AD-016: Conteúdo inicial e datas (2026-12-19)
 
 **Decision:** os 73 itens vieram do protótipo aprovado; `conferido_em` de todos é `2026-11-14` (data nominal: as fichas são de nov/2026) até a conferência da T14; os sinais dos 5 kits em `conteudo/kits.md` foram escritos aqui (o protótipo não os tinha) e a T11 pode ajustá-los; `founder-pack` está sem link, portanto em conferência e fora das rotas (P5). **Reason:** o catálogo precisa subir completo sem inventar link nem data de conferência real.
+
+### AD-017: Recomendação por regra, ligada aos ids dos kits (2026-12-19)
+
+**Decision:** `recomendar` casa palavras do projeto com os `sinais` de cada kit (igual ou começo da palavra) e com nome e apelidos dos itens; item específico (fora dos sinais) vem primeiro, depois o kit na ordem de uso, no máximo 12. As perguntas usam os ids de kit `sistema`, `conteudo` e `site`. **Reason:** sem IA no servidor e com resultado previsível nos 10 casos de teste.

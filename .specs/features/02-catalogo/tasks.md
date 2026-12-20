@@ -109,7 +109,7 @@ T2 → T7 → T8 ──┬→ T9 → T14
 
 ### T11: Recomendação [P]
 
-**Status:** pending
+**Status:** done
 
 **What:** o serviço de recomendação no domínio e a consulta `recomendar`. Usa os sinais por kit, dá o motivo de cada item, tira o que a pessoa já tem e devolve `perguntas_pendentes` quando a descrição é vaga.
 **Where:** `apps/api/src/modules/catalogo/domain/recomendacao.ts`, `apps/api/src/modules/catalogo/application/use-cases/recomendar/*`
