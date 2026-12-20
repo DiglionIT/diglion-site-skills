@@ -90,7 +90,7 @@ T2 → T7 → T8 ──┬→ T9 → T14
 
 ### T10: Busca [P]
 
-**Status:** pending
+**Status:** done
 
 **What:** o serviço de busca no domínio e a consulta `buscar-itens`. Ignora acento; o nome pesa mais, os apelidos depois, e "Usamos na Diglion" desempata. Tem filtros de tipo, custo, "usamos" e categoria, e é paginada.
 **Where:** `apps/api/src/modules/catalogo/domain/busca.ts`, `apps/api/src/modules/catalogo/application/use-cases/itens/buscar/*`
