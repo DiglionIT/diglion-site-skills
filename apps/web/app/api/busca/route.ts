@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { listarCategorias } from '@/lib/http/catalogo';
+import { lerLinkDaComunidade, listarCategorias } from '@/lib/http/catalogo';
 import { api } from '@/lib/http/client';
 
 export const dynamic = 'force-dynamic';
@@ -19,10 +19,14 @@ export async function GET(request: Request) {
   const { itens, total, sugestoes } = resposta.data;
   if (sugestoes === undefined) return NextResponse.json({ itens, total, sugestoes: null });
 
-  const categorias = await listarCategorias().catch(() => []);
+  const [categorias, comunidade] = await Promise.all([
+    listarCategorias().catch(() => []),
+    lerLinkDaComunidade(),
+  ]);
   return NextResponse.json({
     itens,
     total,
+    comunidade,
     sugestoes: {
       termos: sugestoes.termos,
       categorias: sugestoes.categorias.map((id) => ({

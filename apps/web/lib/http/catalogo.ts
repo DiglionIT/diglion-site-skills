@@ -47,3 +47,12 @@ export async function abrirKit(id: string): Promise<KitAberto | null> {
   if (resposta.response.status === 404) return null;
   return lerOuFalhar(resposta);
 }
+
+export async function lerLinkDaComunidade(): Promise<string | null> {
+  try {
+    const resposta = await api.GET('/v1/site');
+    return resposta.data?.comunidade_url ?? null;
+  } catch {
+    return null;
+  }
+}

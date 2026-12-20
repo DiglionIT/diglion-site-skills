@@ -21,11 +21,6 @@ export const inicioCopy = {
     text: 'Conte o seu projeto ao Claude. Ele consulta o catálogo, pergunta o que falta e devolve a lista com o motivo de cada item.',
     action: 'Conectar ao Claude',
   },
-  community: {
-    label: 'Comunidade',
-    title: 'Dúvidas e sugestões na Comunidade Diglion',
-    text: 'Instalou e travou, ou conhece algo que deveria estar aqui? A conversa acontece no grupo da Diglion.',
-  },
   error: {
     title: 'Não conseguimos carregar o catálogo agora',
     text: 'Tente de novo em instantes.',

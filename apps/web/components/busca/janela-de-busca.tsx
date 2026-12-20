@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { EVENTO_ABRIR_BUSCA } from '@/components/moldura/abrir-busca';
 import { tipos } from '@/lib/copy/catalogo';
+import { comunidadeCopy } from '@/lib/copy/comunidade';
 import { moldura } from '@/lib/copy/moldura';
 import type { ItemResumo } from '@/lib/http/catalogo';
 
@@ -15,6 +16,7 @@ const copy = moldura.searchDialog;
 interface Resposta {
   itens: ItemResumo[];
   total: number;
+  comunidade?: string | null;
   sugestoes?: { categorias: { id: string; nome: string }[]; termos: string[] } | null;
 }
 
@@ -173,6 +175,18 @@ export function JanelaDeBusca() {
               </Command.Item>
             ))}
           </>
+        ) : null}
+        {pronto?.resposta.total === 0 && pronto.resposta.comunidade ? (
+          <Command.Item
+            value="comunidade"
+            onSelect={() =>
+              window.open(pronto.resposta.comunidade ?? '', '_blank', 'noopener,noreferrer')
+            }
+            className="mt-3 flex cursor-pointer flex-col gap-0.5 rounded-md border border-border px-3 py-2.5 data-[selected=true]:bg-primary data-[selected=true]:text-primary-foreground"
+          >
+            <span className="font-medium">{comunidadeCopy.busca.title}</span>
+            <span className="text-sm opacity-80">{comunidadeCopy.busca.text}</span>
+          </Command.Item>
         ) : null}
       </Command.List>
       <span role="status" className="sr-only">

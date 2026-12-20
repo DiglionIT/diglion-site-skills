@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { CaixaDaComunidade } from '@/components/comunidade/caixa-da-comunidade';
 import { CopiarBotao } from '@/components/copiar-botao';
 import { GuardarBotao } from '@/components/meu-kit/guardar-botao';
 import { FichaDoItem } from '@/components/item/ficha-do-item';
 import { ListaDeItens } from '@/components/item/lista-de-itens';
 import { itemCopy, itemPagina, tipos } from '@/lib/copy/catalogo';
-import { detalharItem, listarCategorias } from '@/lib/http/catalogo';
+import { comunidadeCopy } from '@/lib/copy/comunidade';
+import { detalharItem, lerLinkDaComunidade, listarCategorias } from '@/lib/http/catalogo';
 import { metadadosDaPagina } from '@/lib/metadata';
 
 export const dynamic = 'force-dynamic';
@@ -29,7 +31,11 @@ export async function generateMetadata({
 
 export default async function PaginaDoItem({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const [item, categorias] = await Promise.all([detalharItem(id), listarCategorias()]);
+  const [item, categorias, comunidade] = await Promise.all([
+    detalharItem(id),
+    listarCategorias(),
+    lerLinkDaComunidade(),
+  ]);
   if (item === null) notFound();
   const principal = categorias.find((c) => c.id === item.categorias[0]);
 
@@ -126,6 +132,11 @@ export default async function PaginaDoItem({ params }: { params: Promise<{ id: s
           </ul>
         </section>
       ) : null}
+      <CaixaDaComunidade
+        url={comunidade}
+        titulo={comunidadeCopy.item.title}
+        texto={comunidadeCopy.item.text}
+      />
     </div>
   );
 }

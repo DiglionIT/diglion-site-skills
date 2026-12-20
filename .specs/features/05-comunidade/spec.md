@@ -101,11 +101,11 @@ O site é aberto, sem login. No lugar do login, duas formas de a pessoa continua
 | ID | Story | Status |
 |---|---|---|
 | COM-01 | Bloco "A curadoria não para" na página inicial com as duas opções | Pending |
-| COM-02 | "Comunidade" no menu e no rodapé, com `#comunidade` | Pending |
-| COM-03 | Caixa "Ficou com dúvida? Pergunte no grupo" na página do item | Pending |
-| COM-04 | Caixa "Instalou? Mostre no grupo" no Meu kit | Pending |
-| COM-05 | "Sugira na comunidade" na busca sem resultado | Pending |
-| COM-06 | Link do grupo vindo de um lugar só | Pending |
+| COM-02 | "Comunidade" no menu e no rodapé, com `#comunidade` | Verified |
+| COM-03 | Caixa "Ficou com dúvida? Pergunte no grupo" na página do item | Verified |
+| COM-04 | Caixa "Instalou? Mostre no grupo" no Meu kit | Verified |
+| COM-05 | "Sugira na comunidade" na busca sem resultado | Verified |
+| COM-06 | Link do grupo vindo de um lugar só | Verified |
 | NEWS-01 | Cadastro só com e-mail, com confirmação e texto de para que serve | Pending |
 | NEWS-02 | Sair da lista com um clique, em todo e-mail | Pending |
 | NEWS-03 | E-mail da semana montado por agente, aprovado antes de sair | Deferred |

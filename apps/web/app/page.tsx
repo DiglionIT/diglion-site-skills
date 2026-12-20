@@ -4,13 +4,19 @@ import { BuscaGrande } from '@/components/busca-grande';
 import { GradeDeCategorias } from '@/components/inicio/grade-de-categorias';
 import { ListaDeKits } from '@/components/inicio/lista-de-kits';
 import { buttonVariants } from '@/components/ui/button';
+import { BotaoComunidade } from '@/components/comunidade/botao-comunidade';
+import { comunidadeCopy } from '@/lib/copy/comunidade';
 import { inicioCopy } from '@/lib/copy/inicio';
-import { listarCategorias, listarKits } from '@/lib/http/catalogo';
+import { lerLinkDaComunidade, listarCategorias, listarKits } from '@/lib/http/catalogo';
 
 export const dynamic = 'force-dynamic';
 
 export default async function Inicio() {
-  const [categorias, kits] = await Promise.all([listarCategorias(), listarKits()]);
+  const [categorias, kits, comunidade] = await Promise.all([
+    listarCategorias(),
+    listarKits(),
+    lerLinkDaComunidade(),
+  ]);
 
   return (
     <>
@@ -60,11 +66,14 @@ export default async function Inicio() {
 
       <section id="comunidade" aria-labelledby="comunidade-titulo" className="scroll-mt-16">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-5 py-14 md:px-8 md:py-20">
-          <p className="label-mono text-xs text-accent-cyan">{inicioCopy.community.label}</p>
+          <p className="label-mono text-xs text-accent-cyan">{comunidadeCopy.home.label}</p>
           <h2 id="comunidade-titulo" className="max-w-2xl text-3xl font-semibold tracking-tight">
-            {inicioCopy.community.title}
+            {comunidadeCopy.home.title}
           </h2>
-          <p className="max-w-xl text-muted-foreground">{inicioCopy.community.text}</p>
+          <p className="max-w-xl text-muted-foreground">{comunidadeCopy.home.text}</p>
+          <div className="mt-2">
+            <BotaoComunidade url={comunidade} />
+          </div>
         </div>
       </section>
     </>

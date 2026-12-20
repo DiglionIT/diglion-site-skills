@@ -23,7 +23,8 @@ T22 → T28 → T29 ←──────┘   (T29 também depende da T27)
 
 ### T27: Inscrição no e-mail da semana [P]
 
-**Status:** pending
+**Status:** blocked
+**Blocked:** faltam a lista e a chave do Resend (P4) e uma decisão do dono. A documentação oficial do Resend (conferida em 2026-12-19) trata as listas como Segments (`POST /contacts` com `segments`), não documenta o comportamento de e-mail repetido e não tem confirmação por e-mail nativa, então o "clique para confirmar" do spec exige um e-mail de confirmação nosso com link assinado (uma rota a mais e um segredo). Sem conta, não dá para conferir o plano nem o limite de contatos (Q-11).
 
 **What:** o módulo `comunidade`, com:
 - o comando `inscrever-email`;
@@ -49,7 +50,7 @@ Guarda só o e-mail e a data do aceite, tem limite contra robô e responde igual
 
 ### T28: Botão da comunidade nos cinco lugares
 
-**Status:** pending
+**Status:** done
 
 **What:** um único botão "Comunidade", que lê o link de `GET /v1/site`. Ele aparece em cinco lugares: o bloco da página inicial, a página do item, o Meu kit, a busca sem resultado e o rodapé. Sem link preenchido, o botão não aparece.
 **Where:** `apps/web/components/comunidade/BotaoComunidade.tsx`, `apps/web/app/page.tsx`, `apps/web/app/item/[id]/page.tsx`, `apps/web/app/meu-kit/page.tsx`, `apps/web/components/busca/*`, `apps/web/components/moldura/*`
@@ -68,7 +69,8 @@ Guarda só o e-mail e a data do aceite, tem limite contra robô e responde igual
 
 ### T29: Formulário do e-mail
 
-**Status:** pending
+**Status:** blocked
+**Blocked:** depende da T27.
 
 **What:** o formulário da página inicial, com uma Server Action que chama `POST /v1/inscricoes`, o aviso "confirme no e-mail" e uma frase dizendo para que o e-mail serve.
 **Where:** `apps/web/components/comunidade/FormularioEmail.tsx`, `apps/web/app/acoes/inscrever.ts`

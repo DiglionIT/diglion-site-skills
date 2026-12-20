@@ -93,7 +93,8 @@ test('sem resultado, mostra a mensagem e sugestões', async ({ page }) => {
   await expect(
     janela(page).locator('p', { hasText: 'Nada encontrado para "zzzzqq".' }),
   ).toBeVisible();
-  await expect(janela(page).getByRole('option')).toHaveCount(0);
+  await expect(janela(page).getByRole('option')).toHaveCount(1);
+  await expect(janela(page).getByRole('option')).toContainText('Sugira na comunidade');
 });
 
 test('o botão da página inicial abre a mesma janela', async ({ page }) => {

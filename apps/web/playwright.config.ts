@@ -4,7 +4,12 @@ import { defineConfig, devices } from '@playwright/test';
 const reutilizar = process.env['E2E_REUTILIZAR'] === '1';
 const PORTA_DA_API = 4010;
 const PORTA_DA_WEB = 3100;
+const PORTA_DA_API_SEM_COMUNIDADE = 4011;
+const PORTA_DA_WEB_SEM_COMUNIDADE = 3101;
 const catalogoDeTeste = fileURLToPath(new URL('./e2e/fixtures/catalogo', import.meta.url));
+const catalogoSemComunidade = fileURLToPath(
+  new URL('./e2e/fixtures/catalogo-sem-comunidade', import.meta.url),
+);
 const pastaDaApi = fileURLToPath(new URL('../api', import.meta.url));
 
 export default defineConfig({
@@ -46,6 +51,31 @@ export default defineConfig({
       },
       reuseExistingServer: reutilizar,
       timeout: 240_000,
+    },
+    {
+      command: 'node --import tsx src/server.ts',
+      cwd: pastaDaApi,
+      url: `http://127.0.0.1:${PORTA_DA_API_SEM_COMUNIDADE}/health`,
+      env: {
+        NODE_ENV: 'test',
+        PORT: String(PORTA_DA_API_SEM_COMUNIDADE),
+        LOG_LEVEL: 'warn',
+        CONTEUDO_DIR: catalogoSemComunidade,
+        RATE_LIMIT_MAX: '100000',
+      },
+      reuseExistingServer: reutilizar,
+      timeout: 60_000,
+    },
+    {
+      command: `npx next start --port ${PORTA_DA_WEB_SEM_COMUNIDADE}`,
+      url: `http://127.0.0.1:${PORTA_DA_WEB_SEM_COMUNIDADE}`,
+      env: {
+        API_BASE_URL: `http://127.0.0.1:${PORTA_DA_API_SEM_COMUNIDADE}`,
+        SITE_URL: 'http://localhost:3101',
+        NEXT_TELEMETRY_DISABLED: '1',
+      },
+      reuseExistingServer: reutilizar,
+      timeout: 60_000,
     },
   ],
 });

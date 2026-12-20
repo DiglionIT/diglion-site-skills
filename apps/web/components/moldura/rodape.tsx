@@ -1,10 +1,14 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Logo } from '@/components/brand/logo';
+import { BotaoComunidade } from '@/components/comunidade/botao-comunidade';
 import { links } from '@/lib/config/links';
+import { comunidadeCopy } from '@/lib/copy/comunidade';
+import { lerLinkDaComunidade } from '@/lib/http/catalogo';
 import { moldura } from '@/lib/copy/moldura';
 
-export function Rodape() {
+export async function Rodape() {
   const { footer } = moldura;
+  const comunidade = await lerLinkDaComunidade();
   return (
     <footer aria-label={moldura.footerNav} className="mt-auto border-t border-border">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 py-12 md:grid-cols-2 md:px-8">
@@ -21,6 +25,12 @@ export function Rodape() {
             </a>
             .
           </p>
+          {comunidade === null ? null : (
+            <div className="mt-2 flex flex-col items-start gap-2">
+              <p className="text-sm text-muted-foreground">{comunidadeCopy.footer}</p>
+              <BotaoComunidade url={comunidade} variante="outline" />
+            </div>
+          )}
         </div>
         <aside className="flex flex-col gap-2 self-start rounded-lg border border-border bg-card p-5">
           <p className="text-base font-medium text-foreground">{footer.squadTitle}</p>
