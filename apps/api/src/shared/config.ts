@@ -43,6 +43,7 @@ const configSchema = z.object({
     z.string().trim().min(1).default(DEFAULT_CONTEUDO_DIR),
   ),
   RATE_LIMIT_MAX: z.preprocess(emptyToUndefined, z.coerce.number().int().min(1).default(120)),
+  MCP_RATE_LIMIT_MAX: z.preprocess(emptyToUndefined, z.coerce.number().int().min(1).default(60)),
 });
 
 export type Config = z.infer<typeof configSchema>;

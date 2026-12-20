@@ -232,10 +232,12 @@ paths:
             schema: { type: object, additionalProperties: true }
       responses:
         '200':
-          description: Resposta JSON-RPC
+          description: Resposta JSON-RPC, em JSON ou em um único evento `text/event-stream`, conforme o cliente
           content:
             application/json:
               schema: { type: object, additionalProperties: true }
+            text/event-stream:
+              schema: { type: string }
         '422': { $ref: '#/components/responses/ValidationFailed' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
         '500': { $ref: '#/components/responses/InternalError' }

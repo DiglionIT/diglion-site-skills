@@ -22,6 +22,7 @@ export function depsDeTeste(overrides: Partial<AppDeps> = {}, sink = logSink()):
     fonte: { carregar: async () => catalogo },
     trustProxy: false,
     rateLimit: { max: 100, windowMs: 60_000 },
+    mcpRateLimit: { max: 100, windowMs: 60_000 },
     ...overrides,
   };
 }

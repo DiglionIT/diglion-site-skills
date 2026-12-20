@@ -11,6 +11,7 @@ describe('loadConfig', () => {
       TRUST_PROXY: DEFAULT_TRUST_PROXY,
       CONTEUDO_DIR: DEFAULT_CONTEUDO_DIR,
       RATE_LIMIT_MAX: 120,
+      MCP_RATE_LIMIT_MAX: 60,
     });
   });
 

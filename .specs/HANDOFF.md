@@ -3,10 +3,10 @@
 **Atualizado:** 2026-12-19 · **Branch:** `develop` (push a cada tarefa)
 
 ## Pronto
-T1 a T13 e T15 a T23 (feature 03-site fechada, requisitos Verified). API com 7 rotas `/v1`, `/llms.txt`, `/catalogo.json` (71 dos 73 itens visíveis); web com início, categoria, item, kits, Meu kit, Conectar, busca `cmdk`, prévia de compartilhamento, sitemap e robots.
+T1 a T13 e T15 a T24 (03-site fechada; `POST /mcp` no ar com `listar_categorias`, SDK 2.6.0, AD-021). API com 7 rotas `/v1`, `/llms.txt`, `/catalogo.json` (71 dos 73 itens visíveis); web com início, categoria, item, kits, Meu kit, Conectar, busca `cmdk`, prévia de compartilhamento, sitemap e robots.
 
 ## Próxima tarefa
-`npm run harness:next` leva à T24 (conector MCP): ler a documentação oficial do SDK MCP antes de codar e citar a versão no STATE.md; passar os 10 casos de `apps/api/test/support/casos-de-recomendacao.ts` pelo conector; uma revisão de segurança só de leitura.
+`npm run harness:next` leva à T25: ferramentas `buscar`, `detalhar`, `listar_kits`, `abrir_kit` em `modules/mcp/application/ferramentas/` (padrão de `listar-categorias.ts`, `executarFerramenta`); depois T26 `recomendar` com os 10 casos de `apps/api/test/support/casos-de-recomendacao.ts`. Teste de conector: `apps/api/test/conector-mcp.int.test.ts` (cliente MCP real sobre HTTP).
 
 ## Bloqueios do dono
 - T14 `blocked`: rodar os 21 `npx skills add` numa máquina limpa; link certo do Mermaid; abrir manychat.com à mão (recusa robô).

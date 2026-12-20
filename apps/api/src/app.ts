@@ -13,6 +13,7 @@ import { installRequestHooks } from './http/request-hooks.js';
 import type { RegisteredRoute } from './http/types.js';
 import type { FonteDoCatalogo } from './modules/catalogo/application/portas/fonte-do-catalogo.js';
 import { criarCasosDoCatalogo } from './modules/catalogo/application/casos-do-catalogo.js';
+import { registrarRotaDoConector } from './modules/mcp/http/rota.js';
 import { registrarRotasDoCatalogo } from './modules/catalogo/http/rotas.js';
 import { FonteEmArquivos } from './modules/catalogo/infrastructure/fonte-em-arquivos.js';
 import type { Config } from './shared/config.js';
@@ -27,6 +28,7 @@ export interface AppDeps {
   readonly fonte: FonteDoCatalogo;
   readonly trustProxy: boolean | string;
   readonly rateLimit: { readonly max: number; readonly windowMs: number };
+  readonly mcpRateLimit: { readonly max: number; readonly windowMs: number };
 }
 
 export function depsFromConfig(config: Config, logger: PinoLogger): AppDeps {
@@ -35,6 +37,7 @@ export function depsFromConfig(config: Config, logger: PinoLogger): AppDeps {
     fonte: new FonteEmArquivos({ pasta: config.CONTEUDO_DIR }),
     trustProxy: config.TRUST_PROXY === 'false' ? false : config.TRUST_PROXY,
     rateLimit: { max: config.RATE_LIMIT_MAX, windowMs: RATE_LIMIT_WINDOW_MS },
+    mcpRateLimit: { max: config.MCP_RATE_LIMIT_MAX, windowMs: RATE_LIMIT_WINDOW_MS },
   };
 }
 
@@ -80,10 +83,12 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
 
   app.setNotFoundHandler({ preHandler: app.rateLimit() }, notFoundHandler);
   registerHealthRoutes(app);
-  registrarRotasDoCatalogo(
-    app,
-    criarCasosDoCatalogo({ fonte: deps.fonte, pipeline: { logger: deps.logger } }),
-  );
+  const casosDoCatalogo = criarCasosDoCatalogo({
+    fonte: deps.fonte,
+    pipeline: { logger: deps.logger },
+  });
+  registrarRotasDoCatalogo(app, casosDoCatalogo);
+  registrarRotaDoConector(app, casosDoCatalogo, deps.mcpRateLimit);
 
   return app;
 }

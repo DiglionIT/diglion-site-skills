@@ -22,7 +22,7 @@ T12 → T24 → T25 → T26
 
 ### T24: Endereço do conector
 
-**Status:** pending
+**Status:** done
 
 **What:** a rota `/mcp` com o SDK oficial em TypeScript pelo transporte HTTP. Não guarda estado e tem um limite de chamadas próprio.
 **Where:** `apps/api/src/modules/mcp/http/*`, `apps/api/src/modules/mcp/application/servidor.ts`

@@ -25,7 +25,7 @@ module.exports = {
     {
       name: 'application-only-domain-and-shared',
       comment:
-        'application importa só o próprio domain e application e o shared, falando com o mundo por portas. Exceções: o pacote zod (validators) e a application do catálogo (o conector usa os casos de uso dele).',
+        'application importa só o próprio domain e application e o shared, falando com o mundo por portas. Exceções: os pacotes zod (validators) e o SDK do MCP (servidor do conector) e a application do catálogo (o conector usa os casos de uso dele).',
       severity: 'error',
       from: { path: '^src/modules/([^/]+)/application/', pathNot: TEST_FILE },
       to: {
@@ -34,6 +34,7 @@ module.exports = {
           '^src/modules/catalogo/application/',
           '^src/shared/',
           '(^|/)node_modules/zod/',
+          '(^|/)node_modules/@modelcontextprotocol/server/',
         ],
       },
     },

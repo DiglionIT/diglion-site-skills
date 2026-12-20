@@ -137,7 +137,7 @@ export function loadContract(): Contract {
       );
       return problems;
     }
-    if (mediaType === 'text/plain') return problems;
+    if (mediaType === 'text/plain' || mediaType === 'text/event-stream') return problems;
     let payload: unknown;
     try {
       payload = JSON.parse(input.body);

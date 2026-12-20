@@ -16,10 +16,10 @@ const IMPLEMENTADAS = [
   'lerSite',
   'lerLlmsTxt',
   'lerCatalogoJson',
+  'conectarMcp',
 ] as const;
 
 const PENDENTES: Readonly<Record<string, readonly string[]>> = {
-  'T24 (endereço do conector)': ['conectarMcp'],
   'T27 (inscrição no e-mail)': ['inscreverEmail'],
 };
 const IDS_PENDENTES = Object.values(PENDENTES).flat();

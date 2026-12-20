@@ -30,7 +30,7 @@ Nenhum é tarefa de código. Cada um bloqueia só a tarefa indicada.
 | Q-09 | Quem modera o grupo | Sugestão: alguém da casa responde dúvidas uma vez por dia; regras fixadas (sem spam, sem venda) | Fora do código |
 | Q-10 | Licença de uso web da Alfabet e da Chivo Mono | O site da Diglion já usa as duas; provavelmente está coberto | T4 |
 | Q-11 | O plano do Resend da Diglion inclui Audiences? Quantos contatos cabem? | Conferir na documentação oficial antes da T27 | T27 |
-| Q-12 | O transporte HTTP do SDK do MCP em TypeScript se pluga numa rota do Fastify só com as requisições cruas do Node? | Conferir na documentação oficial antes da T24 | T24 |
+| Q-12 | O transporte HTTP do SDK do MCP em TypeScript se pluga numa rota do Fastify só com as requisições cruas do Node? | Respondida na T24: sim, pelo `createMcpHandler` do SDK 2.x, sem as requisições cruas (AD-021) | T24 |
 | Q-13 | Qual proxy a VPS Oracle usa (Caddy ou nginx)? | Resolvido junto com P2 | T31 |
 
 ---
@@ -129,3 +129,7 @@ Nenhum bloqueio ativo. P2 a P5 e o material de origem (extra) só bloqueiam as t
 ### AD-020: Busca e Meu kit pela própria web, imagem de prévia com a fonte da marca (2026-12-19)
 
 **Decision:** a janela de busca e o Meu kit chamam `/api/busca` e `/api/itens` da web (route handlers que usam o cliente do contrato), em vez de baixar a lista completa no navegador; a busca é por pedido, com 120 ms de espera e cancelamento. O endereço público vem de `SITE_URL` (padrão `https://skills.diglion.com.br`). As imagens de prévia leem `app/fonts/Alfabet-Bold.otf` por `process.cwd()`; `next.config.ts` inclui o arquivo no `standalone`, e a T31 precisa conferir que a imagem de produção o carrega. **Reason:** o contrato já faz a busca no servidor (pesos, apelidos e sugestões), e duplicar isso no navegador divergiria.
+
+### AD-021: Conector com o SDK oficial 2.x, sem estado (2026-12-19)
+
+**Decision:** `@modelcontextprotocol/server` 2.6.0 (conferido em ts.sdk.modelcontextprotocol.io/v2, que é a linha estável; o pacote `@modelcontextprotocol/sdk` 1.x só recebe correções) e `@modelcontextprotocol/client` 2.6.0 só nos testes. `createMcpHandler` cria um `McpServer` novo a cada chamada, e a rota `POST /mcp` converte a requisição do Fastify em `Request` web e devolve a resposta do `handler.fetch`, então helmet, id de requisição e erros padrão continuam valendo. Sem sessão, sem login, limite próprio (`MCP_RATE_LIMIT_MAX`, 60 por minuto por endereço). O SDK não valida Host nem Origin: não há cookie nem credencial a roubar, e a rota só lê. **Reason:** o desenho de 1.x com `StreamableHTTPServerTransport` exigia `reply.hijack()` e perdia os cabeçalhos do Fastify. **Atenção:** o limite é por IP, então `TRUST_PROXY` precisa estar certo atrás do proxy (T31). Revisão de segurança da T24: entrada validada pelo SDK com zod, texto da pessoa fora dos logs, erros 5xx sem detalhe, corpo limitado a 64 KB.

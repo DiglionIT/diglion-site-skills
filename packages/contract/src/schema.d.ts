@@ -790,7 +790,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Resposta JSON-RPC */
+            /** @description Resposta JSON-RPC, em JSON ou em um único evento `text/event-stream`, conforme o cliente */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -799,6 +799,7 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                    "text/event-stream": string;
                 };
             };
             422: components["responses"]["ValidationFailed"];
