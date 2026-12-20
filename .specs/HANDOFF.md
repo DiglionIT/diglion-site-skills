@@ -9,6 +9,8 @@
 
 - T4: `apps/web` (Next 16.5, Tailwind v4, shadcn Button): tokens da marca em `app/globals.css`, escuro padrão e claro, Alfabet e Chivo Mono locais, logo e símbolo em `components/brand`, cliente `openapi-fetch` em `lib/http/client.ts`, textos em `lib/copy/`, página `/marca` (só fora de produção). Portão Base verde (`npm run build` e `harness:check`); conferido no navegador nos dois temas.
 
+- T5: regras de camada em `apps/api/.dependency-cruiser.cjs` (`npm run test:arch`) e regra de importação da web em `apps/web/eslint.config.mjs`. Cada regra da API tem um cenário que a quebra em `apps/api/test/arquitetura.int.test.ts`. Portão API verde: 34 unitários e 36 de integração (4 `todo`).
+
 ## Próxima tarefa
 Rode `npm run harness:next`. Sem GitHub Actions: a esteira local é a T6.
 

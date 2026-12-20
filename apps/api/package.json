@@ -14,7 +14,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "test:unit": "vitest run --config vitest.unit.config.ts",
-    "test:int": "vitest run --config vitest.int.config.ts"
+    "test:int": "vitest run --config vitest.int.config.ts",
+    "test:arch": "depcruise src --config .dependency-cruiser.cjs"
   },
   "dependencies": {
     "@fastify/helmet": "^13.1.1",
@@ -28,6 +29,7 @@
     "@types/node": "^24.19.1",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
+    "dependency-cruiser": "^18.5.0",
     "tsx": "^4.23.15",
     "vitest": "^5.0.3",
     "yaml": "^2.9.1"

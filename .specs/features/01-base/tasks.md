@@ -122,7 +122,7 @@ Detalhe: T2 e T4 saem da T1 e podem andar em paralelo; T3 depende só da T2; T5 
 
 ### T5: Testes de arquitetura
 
-**Status:** pending
+**Status:** done
 
 **What:** o `dependency-cruiser` da API checa três coisas:
 - as camadas de cada módulo;

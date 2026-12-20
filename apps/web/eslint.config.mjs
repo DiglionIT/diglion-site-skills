@@ -29,6 +29,33 @@ const restrictedSyntax = [
     })),
   );
 
+const FORBIDDEN_IMPORT_MESSAGE =
+  'A web só fala com a API pelo cliente gerado do contrato (lib/http/client.ts) e nunca lê conteudo/.';
+
+const conteudoPath = '(?:^|[\\\\/.])conteudo(?:[\\\\/]|$)';
+
+const forbiddenImports = {
+  paths: [
+    { name: 'fs', message: FORBIDDEN_IMPORT_MESSAGE },
+    { name: 'node:fs', message: FORBIDDEN_IMPORT_MESSAGE },
+    { name: 'fs/promises', message: FORBIDDEN_IMPORT_MESSAGE },
+    { name: 'node:fs/promises', message: FORBIDDEN_IMPORT_MESSAGE },
+  ],
+  patterns: [
+    { group: ['@skills/api', '@skills/api/*'], message: FORBIDDEN_IMPORT_MESSAGE },
+    {
+      group: ['**/apps/api', '**/apps/api/**', '**/api/src/**'],
+      message: FORBIDDEN_IMPORT_MESSAGE,
+    },
+    { group: ['**/conteudo', '**/conteudo/**'], message: FORBIDDEN_IMPORT_MESSAGE },
+  ],
+};
+
+const conteudoSyntax = [
+  { selector: `Literal[value=/${conteudoPath}/]`, message: FORBIDDEN_IMPORT_MESSAGE },
+  { selector: `TemplateElement[value.raw=/${conteudoPath}/]`, message: FORBIDDEN_IMPORT_MESSAGE },
+];
+
 export default [
   ...base,
   jsxA11y.flatConfigs.recommended,
@@ -44,6 +71,9 @@ export default [
   { languageOptions: { globals: { ...globals.browser } } },
   {
     files: ['**/*.{ts,tsx}'],
-    rules: { 'no-restricted-syntax': ['error', ...restrictedSyntax] },
+    rules: {
+      'no-restricted-syntax': ['error', ...restrictedSyntax, ...conteudoSyntax],
+      'no-restricted-imports': ['error', forbiddenImports],
+    },
   },
 ];

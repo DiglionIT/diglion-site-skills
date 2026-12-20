@@ -2,3 +2,4 @@ packages/contract/src/schema.d.ts
 packages/contract/openapi.yaml
 .next
 node_modules
+next-env.d.ts
