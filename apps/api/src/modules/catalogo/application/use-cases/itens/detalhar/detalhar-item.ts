@@ -3,14 +3,7 @@ import { defineUseCase, type UseCase } from '../../../../../../shared/use-case/p
 import { parecidos } from '../../../../domain/parecidos.js';
 import { ItemNaoEncontrado } from '../../../erros.js';
 import type { FonteDoCatalogo } from '../../../portas/fonte-do-catalogo.js';
-import { paraResumo, type ItemResumo } from '../item-resumo.js';
-
-export interface ItemDetalhado extends ItemResumo {
-  readonly quando_usar: string;
-  readonly conferido_em: string;
-  readonly combina: readonly ItemResumo[];
-  readonly kits: readonly { readonly id: string; readonly nome: string }[];
-}
+import { paraDetalhe, type ItemDetalhado } from '../item-detalhado.js';
 
 export function criarDetalharItem(deps: { fonte: FonteDoCatalogo }): UseCase<ItemDetalhado> {
   return defineUseCase({
@@ -28,13 +21,7 @@ export function criarDetalharItem(deps: { fonte: FonteDoCatalogo }): UseCase<Ite
           ),
         );
       }
-      return {
-        ...paraResumo(item),
-        quando_usar: item.quandoUsar,
-        conferido_em: item.conferidoEm,
-        combina: catalogo.combinaCom(item).map(paraResumo),
-        kits: catalogo.kitsDoItem(item.id).map((kit) => ({ id: kit.id, nome: kit.nome })),
-      };
+      return paraDetalhe(catalogo, item);
     },
   });
 }

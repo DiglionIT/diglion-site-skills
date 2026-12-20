@@ -1,6 +1,8 @@
 import type { FastifyInstance } from 'fastify';
 import type { CasosDoCatalogo } from '../application/casos-do-catalogo.js';
 
+const CACHE_DO_CATALOGO = 'public, max-age=300';
+
 interface ComId {
   readonly id: string;
 }
@@ -25,4 +27,17 @@ export function registrarRotasDoCatalogo(app: FastifyInstance, casos: CasosDoCat
   );
 
   app.get('/v1/site', async (request) => casos.lerSite.execute({}, request.ctx));
+
+  app.get('/llms.txt', async (request, reply) => {
+    const texto = await casos.exportarLlms.execute({}, request.ctx);
+    return reply
+      .header('cache-control', CACHE_DO_CATALOGO)
+      .type('text/plain; charset=utf-8')
+      .send(texto);
+  });
+
+  app.get('/catalogo.json', async (request, reply) => {
+    const catalogo = await casos.exportarJson.execute({}, request.ctx);
+    return reply.header('cache-control', CACHE_DO_CATALOGO).send(catalogo);
+  });
 }

@@ -145,7 +145,7 @@ T2 → T7 → T8 ──┬→ T9 → T14
 
 ### T13: Catálogo para a IA ler
 
-**Status:** pending
+**Status:** done
 
 **What:** as consultas `exportar-llms` e `exportar-json`, com as rotas `/llms.txt` e `/catalogo.json`.
 **Where:** `apps/api/src/modules/catalogo/application/use-cases/exportar/*`, `apps/api/src/modules/catalogo/http/*`

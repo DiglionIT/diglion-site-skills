@@ -14,10 +14,11 @@ const IMPLEMENTADAS = [
   'abrirKit',
   'recomendar',
   'lerSite',
+  'lerLlmsTxt',
+  'lerCatalogoJson',
 ] as const;
 
 const PENDENTES: Readonly<Record<string, readonly string[]>> = {
-  'T13 (catálogo para a IA ler)': ['lerLlmsTxt', 'lerCatalogoJson'],
   'T24 (endereço do conector)': ['conectarMcp'],
   'T27 (inscrição no e-mail)': ['inscreverEmail'],
 };
@@ -306,6 +307,8 @@ describe('rotas do catálogo: cada resposta e cada erro validam contra o contrat
     ],
     ['recomendar', 'POST', '/v1/recomendar', { projeto: 'preciso de ajuda' }],
     ['lerSite', 'GET', '/v1/site', undefined],
+    ['lerLlmsTxt', 'GET', '/llms.txt', undefined],
+    ['lerCatalogoJson', 'GET', '/catalogo.json', undefined],
   ];
 
   it.each(sucessos)('%s (200): %s %s', async (operationId, method, url, payload) => {
@@ -381,6 +384,8 @@ describe('rotas do catálogo: cada resposta e cada erro validam contra o contrat
     ['listarKits', '/v1/kits'],
     ['abrirKit', '/v1/kits/site'],
     ['lerSite', '/v1/site'],
+    ['lerLlmsTxt', '/llms.txt'],
+    ['lerCatalogoJson', '/catalogo.json'],
   ])('%s (429) com retry-after', async (operationId, url) => {
     const headers = { 'x-forwarded-for': `198.51.100.${contador++}` };
     for (let i = 0; i < 2; i++) await app.inject({ method: 'GET', url, headers });
@@ -416,6 +421,8 @@ describe('rotas do catálogo: cada resposta e cada erro validam contra o contrat
     ['listarKits', 'GET', '/v1/kits'],
     ['abrirKit', 'GET', '/v1/kits/site'],
     ['lerSite', 'GET', '/v1/site'],
+    ['lerLlmsTxt', 'GET', '/llms.txt'],
+    ['lerCatalogoJson', 'GET', '/catalogo.json'],
   ] as const)('%s (500) sem vazar o motivo', async (operationId, method, url) => {
     fonteQuebrada = true;
     try {
