@@ -2,11 +2,11 @@
 
 **Atualizado:** 2026-12-19 · **Branch:** `develop` (push a cada tarefa) · **Repo:** `DiglionIT/diglion-site-skills`
 
-## Pronto (T1 a T8)
-Feature 01-base fechada (monorepo, API Fastify, contrato OpenAPI, web com a marca, regras de camada, `npm run verify` e hooks). Da 02-catalogo: T7 (domínio) e T8 (`FonteEmArquivos` lê `conteudo/` com gray-matter, a API não sobe com arquivo errado; `CONTEUDO_DIR` na config). 86 unitários e 51 de integração (4 `todo`).
+## Pronto (T1 a T9)
+Feature 01-base fechada (monorepo, API Fastify, contrato OpenAPI, web com a marca, regras de camada, `npm run verify` e hooks). Da 02-catalogo: T7 (domínio) e T8 (`FonteEmArquivos` lê `conteudo/` com gray-matter, a API não sobe com arquivo errado; `CONTEUDO_DIR` na config), T9 (`conteudo/` com 73 itens, 9 categorias, 5 kits e `site.md` sem link; `founder-pack` sem link fica em conferência). 86 unitários e 56 de integração (4 `todo`).
 
 ## Próxima tarefa
-`npm run harness:next`. A T9 precisa do `dados.js` do protótipo (fora do repo; copiar só o conteúdo, sem citar o caminho).
+`npm run harness:next`. A T9 já copiou o conteúdo do protótipo. A T14 depende do P5.
 
 ## Bloqueios do dono
 P2 DNS e proxy (T31), P3 link do grupo (só o botão, T28), P4 Resend (T27), P5 Founder Pack (T14). Nenhum deles bloqueou até aqui.

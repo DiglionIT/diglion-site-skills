@@ -72,7 +72,7 @@ T2 → T7 → T8 ──┬→ T9 → T14
 
 ### T9: Passar o catálogo do protótipo para arquivos
 
-**Status:** pending
+**Status:** done
 
 **What:** os 73 itens viram 73 arquivos `conteudo/itens/*.md`, mais `kits.md` (com os sinais de cada kit), `categorias.md` e `site.md`.
 **Where:** `conteudo/*`

@@ -109,3 +109,7 @@ Nenhum bloqueio ativo. P2 a P5 e o material de origem (extra) só bloqueiam as t
 ### AD-015: Cor de erro e página de marca (2026-12-19)
 
 **Decision:** o token `destructive` (`#F97066` no escuro, `#B42318` no claro) foi acrescentado à paleta só para estados de erro, sempre com texto ou ícone; `/marca` mostra cores, fontes e logo nos dois temas e responde 404 em produção. **Reason:** a paleta aprovada não tem cor de erro, e a página de conferência não deve ir ao ar.
+
+### AD-016: Conteúdo inicial e datas (2026-12-19)
+
+**Decision:** os 73 itens vieram do protótipo aprovado; `conferido_em` de todos é `2026-11-14` (data nominal: as fichas são de nov/2026) até a conferência da T14; os sinais dos 5 kits em `conteudo/kits.md` foram escritos aqui (o protótipo não os tinha) e a T11 pode ajustá-los; `founder-pack` está sem link, portanto em conferência e fora das rotas (P5). **Reason:** o catálogo precisa subir completo sem inventar link nem data de conferência real.
