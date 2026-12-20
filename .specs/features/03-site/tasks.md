@@ -24,7 +24,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T15: Moldura do site
 
-**Status:** pending
+**Status:** done
 
 **What:** cabeçalho com logo e menu (Categorias, Kits, Conectar ao Claude, Comunidade, Meu kit, Buscar) e rodapé com o link da Diglion.
 **Where:** `apps/web/app/layout.tsx`, `apps/web/components/moldura/*`

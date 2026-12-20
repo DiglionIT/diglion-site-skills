@@ -31,7 +31,7 @@ const SWATCH_CLASS: Record<string, string> = {
 export default function MarcaPage() {
   if (process.env.NODE_ENV === 'production') notFound();
   return (
-    <main className="mx-auto flex max-w-5xl flex-col gap-12 px-6 py-10">
+    <div className="mx-auto flex max-w-5xl flex-col gap-12 px-6 py-10">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
         <Logo />
         <ThemeToggle />
@@ -84,6 +84,6 @@ export default function MarcaPage() {
           <Logo />
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -121,3 +121,7 @@ Nenhum bloqueio ativo. P2 a P5 e o material de origem (extra) só bloqueiam as t
 ### AD-018: Contrato com schemas compostos (2026-12-19)
 
 **Decision:** `ItemResumo`, `KitResumo`, `Item` e `Kit` usam `unevaluatedProperties: false` sobre `ItemCampos` e `KitCampos`, em vez de `additionalProperties: false` dentro de `allOf`. **Reason:** o `allOf` com `additionalProperties: false` rejeitava os campos do outro ramo e o teste de conformidade falhou na ficha do item; os campos a mais continuam recusados.
+
+### AD-019: Telas testadas contra a API real com conteúdo de teste (2026-12-19)
+
+**Decision:** o Playwright (`apps/web/playwright.config.ts`) sobe a API real com a pasta `apps/web/e2e/fixtures/catalogo` (20 itens, 9 categorias, 3 kits, comunidade de teste) e a web em produção (`next build` e `next start`), no Chrome instalado (`channel: 'chrome'`, sem baixar navegador); o Prism não é usado. **Reason:** a API já existe e devolve respostas que o teste de contrato valida; com o Prism os filtros, a busca e os erros não seriam exercitados. `E2E_REUTILIZAR=1` reaproveita servidores já no ar. O link do site e da Squad IA fica em `lib/config/links.ts` (os dois apontam para o site da Diglion até existir a página da Squad IA).

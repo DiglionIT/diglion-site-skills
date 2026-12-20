@@ -12,13 +12,15 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@skills/contract": "*",
     "@tailwindcss/postcss": "^4.3.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "lucide-react": "1.94.0",
     "next": "^16.4.0",
     "next-themes": "^0.4.6",
     "openapi-fetch": "^0.17.0",
@@ -31,6 +33,7 @@
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "^16.4.0",
+    "@playwright/test": "1.66.1",
     "@skills/config": "*",
     "@types/node": "^24.19.1",
     "@types/react": "^19.3.0",

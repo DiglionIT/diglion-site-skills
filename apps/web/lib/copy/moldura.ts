@@ -1,0 +1,26 @@
+export const moldura = {
+  skipToContent: 'Ir para o conteúdo',
+  mainNav: 'Menu principal',
+  footerNav: 'Rodapé',
+  menu: [
+    { label: 'Categorias', href: '/#categorias' },
+    { label: 'Kits', href: '/kits' },
+    { label: 'Conectar ao Claude', href: '/conectar' },
+    { label: 'Comunidade', href: '/#comunidade' },
+    { label: 'Meu kit', href: '/meu-kit' },
+  ],
+  search: 'Buscar',
+  openMenu: 'Abrir o menu',
+  closeMenu: 'Fechar o menu',
+  switchToLight: 'Mudar para o tema claro',
+  switchToDark: 'Mudar para o tema escuro',
+  footer: {
+    madeBy: 'Feito pela',
+    diglion: 'Diglion',
+    tagline: 'Curadoria aberta de skills, repositórios, conectores e sites para usar com o Claude.',
+    squadTitle: 'Quer a IA trabalhando junto com o seu time?',
+    squadText: 'A Diglion monta a Squad IA para empresas. Conheça.',
+    squadLink: 'Conhecer a Squad IA',
+    rights: 'Diglion. Todos os direitos reservados.',
+  },
+} as const;

@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import type * as React from 'react';
+import { Cabecalho } from '@/components/moldura/cabecalho';
+import { Rodape } from '@/components/moldura/rodape';
 import { ThemeProvider } from '@/components/theme-provider';
 import { appCopy } from '@/lib/copy/app';
+import { moldura } from '@/lib/copy/moldura';
 import './globals.css';
 
 const alfabet = localFont({
@@ -38,8 +41,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${alfabet.variable} ${chivoMono.variable}`}
       suppressHydrationWarning
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="flex min-h-dvh flex-col">
+        <ThemeProvider>
+          <a
+            href="#principal"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+          >
+            {moldura.skipToContent}
+          </a>
+          <Cabecalho />
+          <main id="principal" className="flex-1">
+            {children}
+          </main>
+          <Rodape />
+        </ThemeProvider>
       </body>
     </html>
   );
