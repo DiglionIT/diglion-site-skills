@@ -6,7 +6,7 @@
 T1 a T13, T15 a T26 e T28 (features 02, 03 e 04 fechadas; botão da comunidade nos cinco lugares). API com `/v1`, `/llms.txt`, `/catalogo.json` e `POST /mcp` (SDK 2.6.0, seis ferramentas, AD-021); web completa (início, categoria, item, kits, Meu kit, Conectar, busca, prévia de compartilhamento, sitemap).
 
 ## Próxima tarefa
-`npm run harness:next` leva à feature 06-lançamento (T30 em diante; T31 só prepara, nunca publica; a imagem leva `conteudo/` e a fonte `Alfabet-Bold.otf`).
+Nenhuma liberada: `harness:next` diz que T14, T27 e T29 estão `blocked` e T30 a T32 esperam por elas (T30 depende da T29; T31 da T14 e de P2, e só prepara, nunca publica; T32 é o aceite manual do dono). Ao destravar: T27 (Resend), depois T29, T30, T14 (conferência manual), T31, T32.
 
 ## Bloqueios do dono
 - T27 e T29 `blocked`: faltam a lista e a chave do Resend (P4) e a decisão de como confirmar o e-mail (o Resend não tem confirmação nativa; ver o motivo na tasks.md da 05). COM-01 fica Pending até o formulário.
