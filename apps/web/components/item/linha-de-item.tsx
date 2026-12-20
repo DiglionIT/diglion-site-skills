@@ -3,10 +3,23 @@ import type { ReactNode } from 'react';
 import { custos, itemCopy, tipos } from '@/lib/copy/catalogo';
 import type { ItemResumo } from '@/lib/http/catalogo';
 
-export function LinhaDeItem({ item, acao }: { item: ItemResumo; acao?: ReactNode }) {
+export function LinhaDeItem({
+  item,
+  acao,
+  numero,
+}: {
+  item: ItemResumo;
+  acao?: ReactNode;
+  numero?: number;
+}) {
   return (
     <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-1.5 border-b border-border px-1 py-5 transition-colors hover:bg-card/70">
       <div className="min-w-0">
+        {numero === undefined ? null : (
+          <span className="label-mono mb-1 block text-xs text-muted-foreground">
+            {String(numero).padStart(2, '0')}
+          </span>
+        )}
         <h3 className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5 text-lg font-semibold">
           <Link
             href={`/itens/${item.id}`}

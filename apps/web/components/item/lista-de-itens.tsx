@@ -1,12 +1,21 @@
 import type { ItemResumo } from '@/lib/http/catalogo';
 import { LinhaDeItem } from './linha-de-item';
 
-export function ListaDeItens({ itens, rotulo }: { itens: ItemResumo[]; rotulo: string }) {
+export function ListaDeItens({
+  itens,
+  rotulo,
+  ordenada = false,
+}: {
+  itens: ItemResumo[];
+  rotulo: string;
+  ordenada?: boolean;
+}) {
+  const Lista = ordenada ? 'ol' : 'ul';
   return (
-    <ul aria-label={rotulo} className="mt-4 border-t border-border">
-      {itens.map((item) => (
-        <LinhaDeItem key={item.id} item={item} />
+    <Lista aria-label={rotulo} className="mt-4 border-t border-border">
+      {itens.map((item, indice) => (
+        <LinhaDeItem key={item.id} item={item} numero={ordenada ? indice + 1 : undefined} />
       ))}
-    </ul>
+    </Lista>
   );
 }

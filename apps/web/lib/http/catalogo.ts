@@ -39,3 +39,11 @@ export async function detalharItem(id: string): Promise<ItemDetalhado | null> {
   if (resposta.response.status === 404) return null;
   return lerOuFalhar(resposta);
 }
+
+export type KitAberto = components['schemas']['Kit'];
+
+export async function abrirKit(id: string): Promise<KitAberto | null> {
+  const resposta = await api.GET('/v1/kits/{id}', { params: { path: { id } } });
+  if (resposta.response.status === 404) return null;
+  return lerOuFalhar(resposta);
+}

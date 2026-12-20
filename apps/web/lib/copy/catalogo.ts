@@ -65,3 +65,22 @@ export const itemPagina = {
   combines: 'Combina com',
   inKits: 'Está nos kits',
 } as const;
+
+export const kitsCopy = {
+  title: 'Kits prontos',
+  lead: 'Pacotes em ordem de uso para o que você vai fazer agora.',
+  breadcrumb: 'Você está em',
+  home: 'Início',
+  kits: 'Kits',
+  stepsLabel: 'Itens do kit, em ordem de uso',
+  saveAll: 'Guardar todos',
+  savedAll: 'Guardado no Meu kit',
+  copyInstall: 'Copiar a instalação',
+  copiedInstall: 'Instalação copiada',
+  semComando: (total: number) =>
+    total === 1
+      ? '1 item não se instala por comando. Abra a página dele.'
+      : `${total} itens não se instalam por comando. Abra a página de cada um.`,
+  openMyKit: 'Abrir o Meu kit',
+  empty: 'Este kit ainda não tem itens.',
+} as const;

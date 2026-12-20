@@ -97,7 +97,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T19: Kits
 
-**Status:** pending
+**Status:** done
 
 **What:** a lista de kits e a página de cada kit, com os itens em ordem, "Guardar todos" e "Copiar a instalação".
 **Where:** `apps/web/app/kits/page.tsx`, `apps/web/app/kit/[id]/page.tsx`
