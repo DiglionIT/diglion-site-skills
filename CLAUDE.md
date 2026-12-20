@@ -90,9 +90,11 @@ npm run typecheck && npm run lint
 npm run build
 npm run harness:next             # próxima tarefa liberada (só ela)
 npm run harness:check            # consistência spec ↔ tarefas
+npm run verify                   # esteira local completa (roda no pre-push)
+npm run knip && npm run design:check
 ```
 
-(Os scripts passam a existir com a T1 da feature `01-base`; antes dela o repositório só tem as specs.)
+Os hooks do git (`.githooks/`) ligam sozinhos no `npm install`: `commit-msg` confere o formato, `pre-commit` barra segredo e roda lint, tipos e `harness:check`, `pre-push` bloqueia `main` e roda o `verify`.
 
 ## 8. Como executar as tarefas
 

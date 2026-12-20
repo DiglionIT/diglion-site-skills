@@ -1,0 +1,11 @@
+#!/bin/sh
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main)
+      echo "x Push direto para main é proibido: só o dono do produto faz merge (docs/engineering/git-workflow.md)."
+      exit 1
+      ;;
+  esac
+done
+
+npm run verify --silent

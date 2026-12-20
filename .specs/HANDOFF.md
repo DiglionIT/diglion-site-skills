@@ -11,6 +11,8 @@
 
 - T5: regras de camada em `apps/api/.dependency-cruiser.cjs` (`npm run test:arch`) e regra de importação da web em `apps/web/eslint.config.mjs`. Cada regra da API tem um cenário que a quebra em `apps/api/test/arquitetura.int.test.ts`. Portão API verde: 34 unitários e 36 de integração (4 `todo`).
 
+- T6: `npm run verify` (`scripts/verify.mjs`: lint, tipos, unit, integração, arquitetura, e2e, contrato, specs, build, Knip, Impeccable, e gitleaks e Semgrep quando instalados; hoje nenhum dos dois está na máquina) e hooks em `.githooks/` (ligados pelo `prepare`). Sensores com versão exata (`knip`, `impeccable`) e `.npmrc` com `save-exact`. Revisão de segurança (só leitura) feita: spawn sem shell, hooks barram `.env`, chaves e tokens. Fecha a feature 01-base.
+
 ## Próxima tarefa
 Rode `npm run harness:next`. Sem GitHub Actions: a esteira local é a T6.
 

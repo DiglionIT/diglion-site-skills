@@ -1,0 +1,26 @@
+#!/bin/sh
+msg_file="$1"
+first_line=$(head -n1 "$msg_file")
+case "$first_line" in Merge*|Revert*|fixup!*|squash!*) exit 0 ;; esac
+
+types='feat|fix|refactor|perf|test|docs|build|ci|chore|style|revert'
+scopes='repo|api|web|contract|catalogo|mcp|comunidade|conteudo|arch|ci|deploy|specs'
+
+if ! printf '%s' "$first_line" | grep -Eq "^($types)(\(($scopes)\))?!?: .{3,}$"; then
+  echo "x Commit fora do padrão (docs/engineering/git-workflow.md):"
+  echo "  $first_line"
+  echo "  Formato: tipo(escopo): descrição"
+  echo "  Tipos:   $types"
+  echo "  Escopos: $scopes"
+  exit 1
+fi
+
+if [ ${#first_line} -gt 72 ]; then
+  echo "x A primeira linha tem mais de 72 caracteres."
+  exit 1
+fi
+
+if grep -Eiq '^co-authored-by:' "$msg_file"; then
+  echo "x Commit sem Co-Authored-By (CLAUDE.md)."
+  exit 1
+fi

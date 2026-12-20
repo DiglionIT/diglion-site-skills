@@ -146,7 +146,7 @@ Na web, uma regra do eslint impede importar a API ou ler `conteudo/`.
 
 ### T6: Esteira local de qualidade
 
-**Status:** pending
+**Status:** done
 
 **What:** esteira **local**, sem GitHub Actions por ora (AD-013): o script `npm run verify` roda lint, tipos, testes unitários, de integração, de arquitetura e ponta a ponta, `contract:check`, `harness:check`, build, Knip e o detector do Impeccable nas telas, e também gitleaks e Semgrep quando estiverem instalados (senão avisa e segue); hooks do git (`pre-commit` com lint, tipos e `harness:check`; `pre-push` com o `verify` completo) como os do Prospector. Versões das ferramentas travadas. Sem `.github/workflows` e sem Dependabot por enquanto.
 **Where:** `/package.json` (script `verify`), `.githooks/*`
