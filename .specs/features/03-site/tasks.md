@@ -133,7 +133,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T21: Meu kit
 
-**Status:** pending
+**Status:** done
 
 **What:** guardar e tirar itens no navegador (sem conta), a página Meu kit, "Instalar tudo" e o prompt para o Claude.
 **Where:** `apps/web/components/meu-kit/*`, `apps/web/app/meu-kit/page.tsx`

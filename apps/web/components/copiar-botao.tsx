@@ -10,10 +10,12 @@ const MS_DA_CONFIRMACAO = 2000;
 export function CopiarBotao({
   texto,
   rotulo = itemPagina.copy,
+  copiado = itemPagina.copied,
   variante = 'outline',
 }: {
   texto: string;
   rotulo?: string;
+  copiado?: string;
   variante?: 'default' | 'outline' | 'ghost';
 }) {
   const [estado, setEstado] = useState<'parado' | 'copiado' | 'falhou'>('parado');
@@ -41,7 +43,7 @@ export function CopiarBotao({
     <>
       <Button type="button" variant={variante} onClick={copiar}>
         {estado === 'copiado' ? <Check aria-hidden /> : <Copy aria-hidden />}
-        {estado === 'copiado' ? itemPagina.copied : rotulo}
+        {estado === 'copiado' ? copiado : rotulo}
       </Button>
       <span role="status" className="sr-only">
         {estado === 'copiado'

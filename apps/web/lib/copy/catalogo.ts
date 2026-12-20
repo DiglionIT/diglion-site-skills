@@ -84,3 +84,29 @@ export const kitsCopy = {
   openMyKit: 'Abrir o Meu kit',
   empty: 'Este kit ainda não tem itens.',
 } as const;
+
+export const meuKitCopy = {
+  title: 'Meu kit',
+  lead: 'O que você guardou fica neste navegador. Sem conta, sem cadastro.',
+  save: 'Guardar',
+  saved: 'Guardado',
+  remove: 'Tirar',
+  removeNamed: (nome: string) => `Tirar ${nome} do Meu kit`,
+  list: 'Itens guardados',
+  installAll: 'Instalar tudo',
+  copiedAll: 'Comandos copiados',
+  copyPrompt: 'Copiar o prompt para o Claude',
+  clear: 'Esvaziar o Meu kit',
+  count: (total: number) => (total === 1 ? '1 item guardado' : `${total} itens guardados`),
+  loading: 'Carregando o seu kit',
+  error: 'Não deu para carregar o seu kit agora. Tente de novo em instantes.',
+  retry: 'Tentar de novo',
+  empty: {
+    title: 'Você ainda não guardou nada',
+    text: 'Guarde itens nas categorias ou leve um kit pronto inteiro.',
+    categories: 'Ver as categorias',
+    kits: 'Ver os kits prontos',
+  },
+  noCommand: 'Itens sem comando ficam de fora do "Instalar tudo". Abra a página de cada um.',
+  promptHint: 'O prompt leva a lista inteira para o Claude instalar um item de cada vez.',
+} as const;

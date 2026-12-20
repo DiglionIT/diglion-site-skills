@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CopiarBotao } from '@/components/copiar-botao';
+import { GuardarBotao } from '@/components/meu-kit/guardar-botao';
 import { FichaDoItem } from '@/components/item/ficha-do-item';
 import { ListaDeItens } from '@/components/item/lista-de-itens';
 import { itemCopy, itemPagina, tipos } from '@/lib/copy/catalogo';
@@ -73,7 +74,8 @@ export default async function PaginaDoItem({ params }: { params: Promise<{ id: s
           </div>
         </article>
 
-        <aside className="flex flex-col gap-6">
+        <aside className="flex flex-col gap-4">
+          <GuardarBotao id={item.id} nome={item.nome} />
           <FichaDoItem item={item} categorias={categorias} />
         </aside>
       </div>
