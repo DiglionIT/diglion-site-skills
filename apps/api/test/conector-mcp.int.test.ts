@@ -45,7 +45,13 @@ describe('conector MCP', () => {
     const cliente = new Client({ name: 'teste', version: '1.0.0' });
     await cliente.connect(new StreamableHTTPClientTransport(new URL(url)));
     const { tools } = await cliente.listTools();
-    expect(tools.map((t) => t.name)).toContain('listar_categorias');
+    expect(tools.map((t) => t.name).sort()).toEqual([
+      'abrir_kit',
+      'buscar',
+      'detalhar',
+      'listar_categorias',
+      'listar_kits',
+    ]);
     await cliente.close();
   });
 

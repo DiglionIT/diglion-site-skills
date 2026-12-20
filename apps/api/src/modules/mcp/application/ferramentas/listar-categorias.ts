@@ -1,5 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/server';
-import * as z from 'zod/v4';
+import * as z from 'zod';
 import type { RequestContext } from '../../../../shared/context.js';
 import type { CasosDoCatalogo } from '../../../catalogo/application/casos-do-catalogo.js';
 import { executarFerramenta } from './resposta.js';

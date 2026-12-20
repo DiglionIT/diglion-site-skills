@@ -41,7 +41,7 @@ T12 → T24 → T25 → T26
 
 ### T25: Ferramentas de consulta
 
-**Status:** pending
+**Status:** done
 
 **What:** `listar_categorias`, `buscar`, `detalhar`, `listar_kits` e `abrir_kit`, cada uma chamando só o caso de uso do catálogo.
 **Where:** `apps/api/src/modules/mcp/application/ferramentas/*`
