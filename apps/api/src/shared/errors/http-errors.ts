@@ -6,6 +6,7 @@ export interface AppErrorOptions {
   title?: string;
   detail?: string;
   cause?: unknown;
+  extensions?: Readonly<Record<string, unknown>>;
 }
 
 export interface ServiceUnavailableOptions extends AppErrorOptions {
@@ -20,6 +21,7 @@ export class NotFound extends AppError {
       title: options.title ?? 'Recurso não encontrado',
       detail: options.detail,
       cause: options.cause,
+      ...(options.extensions !== undefined && { extensions: options.extensions }),
     });
   }
 }

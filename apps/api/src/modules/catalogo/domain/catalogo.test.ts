@@ -70,6 +70,20 @@ describe('Catalogo.montar', () => {
     expect(catalogo.escondidos.map((i) => i.id)).toEqual(['sem-link']);
   });
 
+  it('não lista o kit cujos itens estão todos escondidos', () => {
+    const dados = dadosValidos();
+    const catalogo = Catalogo.montar(
+      {
+        ...dados,
+        itens: [...dados.itens, item('oculto', { link: undefined })],
+        kits: [...dados.kits, kit('so-oculto', ['oculto'])],
+      },
+      HOJE,
+    );
+    expect(catalogo.kits.map((k) => k.id)).toEqual(['site']);
+    expect(catalogo.kit('so-oculto')).toBeUndefined();
+  });
+
   it('não mostra o item escondido em kits nem em "combina com"', () => {
     const dados = dadosValidos();
     const catalogo = Catalogo.montar(

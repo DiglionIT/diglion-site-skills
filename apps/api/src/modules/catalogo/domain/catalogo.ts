@@ -80,13 +80,13 @@ export class Catalogo {
     avisos: readonly ItemVencido[];
   }) {
     this.categorias = partes.categorias;
-    this.kits = partes.kits;
     this.site = partes.site;
     this.avisosDeVencimento = partes.avisos;
     this.itens = partes.itens.filter((item) => !item.emConferencia);
     this.escondidos = partes.itens.filter((item) => item.emConferencia);
     this.itensPorId = new Map(this.itens.map((item) => [item.id, item]));
-    this.kitsPorId = new Map(partes.kits.map((kit) => [kit.id, kit]));
+    this.kits = partes.kits.filter((kit) => kit.itens.some((id) => this.itensPorId.has(id)));
+    this.kitsPorId = new Map(this.kits.map((kit) => [kit.id, kit]));
   }
 
   static montar(dados: DadosBrutos, hoje: Date): Catalogo {

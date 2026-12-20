@@ -11,6 +11,7 @@ export interface ProblemDetails {
   code: string;
   fields?: FieldErrors;
   requestId: string;
+  [extension: string]: unknown;
 }
 
 export const PROBLEM_CONTENT_TYPE = 'application/problem+json';
@@ -23,6 +24,7 @@ export function toProblemDetails(
   const base =
     err instanceof AppError
       ? {
+          ...(err.status < 500 && err.extensions),
           type: `/errors/${err.code}`,
           title: err.title,
           status: err.status,

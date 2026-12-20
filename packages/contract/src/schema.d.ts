@@ -286,7 +286,9 @@ export interface components {
         CategoriasResponse: {
             categorias: components["schemas"]["Categoria"][];
         };
-        ItemResumo: {
+        /** @description Os campos do item que aparecem em listas. */
+        ItemResumo: components["schemas"]["ItemCampos"];
+        ItemCampos: {
             id: components["schemas"]["Id"];
             nome: string;
             tipo: components["schemas"]["Tipo"];
@@ -308,7 +310,7 @@ export interface components {
             nome: string;
         };
         /** @description O item completo da página do item. */
-        Item: components["schemas"]["ItemResumo"] & {
+        Item: components["schemas"]["ItemCampos"] & {
             quando_usar: string;
             /**
              * Format: date
@@ -331,7 +333,8 @@ export interface components {
             /** @description Presente só quando nada foi achado. */
             sugestoes?: components["schemas"]["Sugestoes"];
         };
-        KitResumo: {
+        KitResumo: components["schemas"]["KitCampos"];
+        KitCampos: {
             id: components["schemas"]["Id"];
             /** @example Vou criar um site */
             nome: string;
@@ -342,7 +345,7 @@ export interface components {
             kits: components["schemas"]["KitResumo"][];
         };
         /** @description Um kit com os itens em ordem de uso. */
-        Kit: components["schemas"]["KitResumo"] & {
+        Kit: components["schemas"]["KitCampos"] & {
             itens: components["schemas"]["ItemResumo"][];
         };
         RecomendarRequest: {
@@ -383,7 +386,7 @@ export interface components {
         };
         CatalogoCompleto: {
             categorias: components["schemas"]["Categoria"][];
-            kits: (components["schemas"]["KitResumo"] & {
+            kits: (components["schemas"]["KitCampos"] & {
                 itens: components["schemas"]["Id"][];
             })[];
             itens: components["schemas"]["Item"][];

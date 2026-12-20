@@ -117,3 +117,7 @@ Nenhum bloqueio ativo. P2 a P5 e o material de origem (extra) só bloqueiam as t
 ### AD-017: Recomendação por regra, ligada aos ids dos kits (2026-12-19)
 
 **Decision:** `recomendar` casa palavras do projeto com os `sinais` de cada kit (igual ou começo da palavra) e com nome e apelidos dos itens; item específico (fora dos sinais) vem primeiro, depois o kit na ordem de uso, no máximo 12. As perguntas usam os ids de kit `sistema`, `conteudo` e `site`. **Reason:** sem IA no servidor e com resultado previsível nos 10 casos de teste.
+
+### AD-018: Contrato com schemas compostos (2026-12-19)
+
+**Decision:** `ItemResumo`, `KitResumo`, `Item` e `Kit` usam `unevaluatedProperties: false` sobre `ItemCampos` e `KitCampos`, em vez de `additionalProperties: false` dentro de `allOf`. **Reason:** o `allOf` com `additionalProperties: false` rejeitava os campos do outro ramo e o teste de conformidade falhou na ficha do item; os campos a mais continuam recusados.

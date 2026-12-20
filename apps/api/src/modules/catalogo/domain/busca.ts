@@ -98,14 +98,17 @@ export function sugerir(catalogo: Catalogo, texto: string | undefined): Sugestoe
   const apelidosParecidos = new Set<string>();
   for (const item of catalogo.itens) {
     const indexado = indexar(catalogo, item);
-    if (palavras.some((palavra) => indexado.tudo.includes(palavra))) {
-      for (const categoria of item.categorias)
-        contagem.set(categoria, (contagem.get(categoria) ?? 0) + 1);
-    }
+    let parecido = false;
     for (const apelido of item.apelidos) {
       const normal = normalizar(apelido);
-      if (palavras.some((palavra) => compartilhaPrefixo(normal, palavra)))
+      if (palavras.some((palavra) => compartilhaPrefixo(normal, palavra))) {
         apelidosParecidos.add(apelido);
+        parecido = true;
+      }
+    }
+    if (parecido || palavras.some((palavra) => indexado.tudo.includes(palavra))) {
+      for (const categoria of item.categorias)
+        contagem.set(categoria, (contagem.get(categoria) ?? 0) + 1);
     }
   }
 

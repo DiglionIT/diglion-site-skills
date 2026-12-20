@@ -5,18 +5,18 @@ import type { RegisteredRoute } from '../src/http/types.js';
 import { depsDeTeste } from './support/app.js';
 import { loadContract, routeKey, toOpenApiPath, type Contract } from './support/contract.js';
 
-const IMPLEMENTADAS = ['getHealth'] as const;
+const IMPLEMENTADAS = [
+  'getHealth',
+  'listarCategorias',
+  'buscarItens',
+  'detalharItem',
+  'listarKits',
+  'abrirKit',
+  'recomendar',
+  'lerSite',
+] as const;
 
 const PENDENTES: Readonly<Record<string, readonly string[]>> = {
-  'T12 (rotas de leitura)': [
-    'listarCategorias',
-    'buscarItens',
-    'detalharItem',
-    'listarKits',
-    'abrirKit',
-    'recomendar',
-    'lerSite',
-  ],
   'T13 (catálogo para a IA ler)': ['lerLlmsTxt', 'lerCatalogoJson'],
   'T24 (endereço do conector)': ['conectarMcp'],
   'T27 (inscrição no e-mail)': ['inscreverEmail'],
@@ -235,5 +235,207 @@ describe('respostas reais validam contra o contrato', () => {
       body: response.body,
     });
     expect(problems).toEqual([]);
+  });
+});
+
+describe('rotas do catálogo: cada resposta e cada erro validam contra o contrato', () => {
+  let app: FastifyInstance;
+  let fonteQuebrada = false;
+
+  beforeAll(async () => {
+    const base = depsDeTeste({ trustProxy: true, rateLimit: { max: 2, windowMs: 60_000 } });
+    app = await buildApp({
+      ...base,
+      fonte: {
+        carregar: async () => {
+          if (fonteQuebrada) throw new Error('falha ao ler o catálogo');
+          return base.fonte.carregar();
+        },
+      },
+    });
+    await app.ready();
+  });
+
+  afterAll(async () => {
+    await app.close();
+  });
+
+  let contador = 10;
+  const chamar = async (
+    method: 'GET' | 'POST',
+    url: string,
+    payload?: unknown,
+    headers: Record<string, string> = {},
+  ) =>
+    app.inject({
+      method,
+      url,
+      headers: { 'x-forwarded-for': `203.0.113.${contador++}`, ...headers },
+      ...(payload !== undefined && { payload: payload as object }),
+    });
+
+  const validar = (
+    operationId: string,
+    response: { statusCode: number; headers: Record<string, unknown>; body: string },
+  ) =>
+    contract.validateResponse({
+      operationId,
+      status: response.statusCode,
+      headers: response.headers,
+      body: response.body,
+    });
+
+  const sucessos: readonly [string, 'GET' | 'POST', string, unknown][] = [
+    ['listarCategorias', 'GET', '/v1/categorias', undefined],
+    ['buscarItens', 'GET', '/v1/itens', undefined],
+    [
+      'buscarItens',
+      'GET',
+      '/v1/itens?busca=design&tipo=skill&custo=gratis&usamos=true&categoria=design&pagina=1&por_pagina=100',
+      undefined,
+    ],
+    ['buscarItens', 'GET', '/v1/itens?busca=nadaquebata', undefined],
+    ['detalharItem', 'GET', '/v1/itens/alfa', undefined],
+    ['listarKits', 'GET', '/v1/kits', undefined],
+    ['abrirKit', 'GET', '/v1/kits/site', undefined],
+    [
+      'recomendar',
+      'POST',
+      '/v1/recomendar',
+      { projeto: 'um sistema em Python', ja_tenho: ['alfa'] },
+    ],
+    ['recomendar', 'POST', '/v1/recomendar', { projeto: 'preciso de ajuda' }],
+    ['lerSite', 'GET', '/v1/site', undefined],
+  ];
+
+  it.each(sucessos)('%s (200): %s %s', async (operationId, method, url, payload) => {
+    const response = await chamar(method, url, payload);
+    expect(response.statusCode).toBe(200);
+    expect(validar(operationId, response)).toEqual([]);
+  });
+
+  it('recusa campo a mais no item, inclusive dentro de "combina", e no kit', async () => {
+    const item = (await chamar('GET', '/v1/itens/alfa')).json();
+    const comExtra = (corpo: unknown) =>
+      contract.validateResponse({
+        operationId: 'detalharItem',
+        status: 200,
+        headers: { 'content-type': 'application/json; charset=utf-8' },
+        body: JSON.stringify(corpo),
+      });
+    expect(comExtra(item)).toEqual([]);
+    expect(comExtra({ ...item, extra: 1 })).not.toEqual([]);
+    expect(comExtra({ ...item, combina: [{ ...item.combina[0], extra: 1 }] })).not.toEqual([]);
+
+    const kit = (await chamar('GET', '/v1/kits/site')).json();
+    const kitComExtra = contract.validateResponse({
+      operationId: 'abrirKit',
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ ...kit, extra: 1 }),
+    });
+    expect(kitComExtra).not.toEqual([]);
+  });
+
+  it('detalharItem e abrirKit (404) trazem os parecidos', async () => {
+    const item = await chamar('GET', '/v1/itens/alfaa');
+    expect(item.statusCode).toBe(404);
+    expect(validar('detalharItem', item)).toEqual([]);
+    expect(item.json()).toMatchObject({
+      code: 'catalogo.item_nao_encontrado',
+      parecidos: ['alfa'],
+    });
+
+    const kit = await chamar('GET', '/v1/kits/sit');
+    expect(kit.statusCode).toBe(404);
+    expect(validar('abrirKit', kit)).toEqual([]);
+    expect(kit.json()).toMatchObject({ code: 'catalogo.kit_nao_encontrado', parecidos: ['site'] });
+  });
+
+  it.each([
+    ['buscarItens', 'GET', '/v1/itens?por_pagina=101', undefined],
+    ['buscarItens', 'GET', '/v1/itens?tipo=plugin', undefined],
+    ['recomendar', 'POST', '/v1/recomendar', {}],
+    ['recomendar', 'POST', '/v1/recomendar', { projeto: 'a'.repeat(2001) }],
+  ] as const)('%s (422): %s %s', async (operationId, method, url, payload) => {
+    const response = await chamar(method, url, payload);
+    expect(response.statusCode).toBe(422);
+    expect(validar(operationId, response)).toEqual([]);
+  });
+
+  it('recomendar (422) com JSON malformado e sem corpo', async () => {
+    const malformado = await chamar('POST', '/v1/recomendar', '{"projeto":', {
+      'content-type': 'application/json',
+    });
+    expect(malformado.statusCode).toBe(422);
+    expect(validar('recomendar', malformado)).toEqual([]);
+    const semCorpo = await chamar('POST', '/v1/recomendar');
+    expect(semCorpo.statusCode).toBe(422);
+    expect(validar('recomendar', semCorpo)).toEqual([]);
+  });
+
+  it.each([
+    ['listarCategorias', '/v1/categorias'],
+    ['buscarItens', '/v1/itens'],
+    ['detalharItem', '/v1/itens/alfa'],
+    ['listarKits', '/v1/kits'],
+    ['abrirKit', '/v1/kits/site'],
+    ['lerSite', '/v1/site'],
+  ])('%s (429) com retry-after', async (operationId, url) => {
+    const headers = { 'x-forwarded-for': `198.51.100.${contador++}` };
+    for (let i = 0; i < 2; i++) await app.inject({ method: 'GET', url, headers });
+    const response = await app.inject({ method: 'GET', url, headers });
+    expect(response.statusCode).toBe(429);
+    expect(validar(operationId, response)).toEqual([]);
+  });
+
+  it('recomendar (429) com retry-after', async () => {
+    const headers = { 'x-forwarded-for': `198.51.100.${contador++}` };
+    for (let i = 0; i < 2; i++) {
+      await app.inject({
+        method: 'POST',
+        url: '/v1/recomendar',
+        headers,
+        payload: { projeto: 'x' },
+      });
+    }
+    const response = await app.inject({
+      method: 'POST',
+      url: '/v1/recomendar',
+      headers,
+      payload: { projeto: 'x' },
+    });
+    expect(response.statusCode).toBe(429);
+    expect(validar('recomendar', response)).toEqual([]);
+  });
+
+  it.each([
+    ['listarCategorias', 'GET', '/v1/categorias'],
+    ['buscarItens', 'GET', '/v1/itens'],
+    ['detalharItem', 'GET', '/v1/itens/alfa'],
+    ['listarKits', 'GET', '/v1/kits'],
+    ['abrirKit', 'GET', '/v1/kits/site'],
+    ['lerSite', 'GET', '/v1/site'],
+  ] as const)('%s (500) sem vazar o motivo', async (operationId, method, url) => {
+    fonteQuebrada = true;
+    try {
+      const response = await chamar(method, url);
+      expect(response.statusCode).toBe(500);
+      expect(validar(operationId, response)).toEqual([]);
+      expect(response.body).not.toContain('falha ao ler');
+    } finally {
+      fonteQuebrada = false;
+    }
+  });
+
+  it('recomendar (500) sem vazar o motivo', async () => {
+    fonteQuebrada = true;
+    try {
+      const response = await chamar('POST', '/v1/recomendar', { projeto: 'um sistema' });
+      expect(response.statusCode).toBe(500);
+      expect(validar('recomendar', response)).toEqual([]);
+    } finally {
+      fonteQuebrada = false;
+    }
   });
 });

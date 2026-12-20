@@ -402,8 +402,13 @@ components:
           items: { $ref: '#/components/schemas/Categoria' }
 
     ItemResumo:
+      description: Os campos do item que aparecem em listas.
+      allOf:
+        - { $ref: '#/components/schemas/ItemCampos' }
+      unevaluatedProperties: false
+
+    ItemCampos:
       type: object
-      additionalProperties: false
       required: [id, nome, tipo, categorias, custo, usamos, o_que_faz, link, instalar]
       properties:
         id: { $ref: '#/components/schemas/Id' }
@@ -438,7 +443,7 @@ components:
     Item:
       description: O item completo da página do item.
       allOf:
-        - { $ref: '#/components/schemas/ItemResumo' }
+        - { $ref: '#/components/schemas/ItemCampos' }
         - type: object
           required: [quando_usar, conferido_em, combina, kits]
           properties:
@@ -454,6 +459,7 @@ components:
               type: array
               description: Os kits em que o item está.
               items: { $ref: '#/components/schemas/KitRef' }
+      unevaluatedProperties: false
 
     Sugestoes:
       type: object
@@ -484,8 +490,12 @@ components:
           $ref: '#/components/schemas/Sugestoes'
 
     KitResumo:
+      allOf:
+        - { $ref: '#/components/schemas/KitCampos' }
+      unevaluatedProperties: false
+
+    KitCampos:
       type: object
-      additionalProperties: false
       required: [id, nome, descricao, total]
       properties:
         id: { $ref: '#/components/schemas/Id' }
@@ -505,13 +515,14 @@ components:
     Kit:
       description: Um kit com os itens em ordem de uso.
       allOf:
-        - { $ref: '#/components/schemas/KitResumo' }
+        - { $ref: '#/components/schemas/KitCampos' }
         - type: object
           required: [itens]
           properties:
             itens:
               type: array
               items: { $ref: '#/components/schemas/ItemResumo' }
+      unevaluatedProperties: false
 
     RecomendarRequest:
       type: object
@@ -591,13 +602,14 @@ components:
           type: array
           items:
             allOf:
-              - { $ref: '#/components/schemas/KitResumo' }
+              - { $ref: '#/components/schemas/KitCampos' }
               - type: object
                 required: [itens]
                 properties:
                   itens:
                     type: array
                     items: { $ref: '#/components/schemas/Id' }
+            unevaluatedProperties: false
         itens:
           type: array
           items: { $ref: '#/components/schemas/Item' }

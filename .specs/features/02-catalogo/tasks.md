@@ -127,7 +127,7 @@ T2 → T7 → T8 ──┬→ T9 → T14
 
 ### T12: Rotas de leitura
 
-**Status:** pending
+**Status:** done
 
 **What:** as rotas `GET /v1/categorias`, `/v1/itens`, `/v1/itens/{id}`, `/v1/kits`, `/v1/kits/{id}` e `/v1/site`, mais `POST /v1/recomendar`. Cada uma chama o seu caso de uso (`listar-categorias`, `detalhar-item`, `listar-kits`, `abrir-kit`, `ler-site` e os da T10 e T11). Id que não existe devolve `404` com os ids parecidos.
 **Where:** `apps/api/src/modules/catalogo/application/use-cases/*`, `apps/api/src/modules/catalogo/http/rotas.ts`

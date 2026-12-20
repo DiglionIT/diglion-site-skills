@@ -168,6 +168,10 @@ describe('sugerir', () => {
     expect(sugerir(catalogo, 'video inexistente').categorias).toEqual(['conteudo']);
   });
 
+  it('sugere a categoria do item cujo apelido se parece com a busca', () => {
+    expect(sugerir(catalogo, 'pentesting').categorias).toEqual(['seguranca']);
+  });
+
   it('devolve vazio quando nada se parece', () => {
     expect(sugerir(catalogo, 'zzzz')).toEqual({ categorias: [], termos: [] });
   });

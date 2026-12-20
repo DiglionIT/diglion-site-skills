@@ -12,6 +12,8 @@ import { generateRequestId } from './http/request-id.js';
 import { installRequestHooks } from './http/request-hooks.js';
 import type { RegisteredRoute } from './http/types.js';
 import type { FonteDoCatalogo } from './modules/catalogo/application/portas/fonte-do-catalogo.js';
+import { criarCasosDoCatalogo } from './modules/catalogo/application/casos-do-catalogo.js';
+import { registrarRotasDoCatalogo } from './modules/catalogo/http/rotas.js';
 import { FonteEmArquivos } from './modules/catalogo/infrastructure/fonte-em-arquivos.js';
 import type { Config } from './shared/config.js';
 import { TooManyRequests } from './shared/errors/index.js';
@@ -78,6 +80,10 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
 
   app.setNotFoundHandler({ preHandler: app.rateLimit() }, notFoundHandler);
   registerHealthRoutes(app);
+  registrarRotasDoCatalogo(
+    app,
+    criarCasosDoCatalogo({ fonte: deps.fonte, pipeline: { logger: deps.logger } }),
+  );
 
   return app;
 }

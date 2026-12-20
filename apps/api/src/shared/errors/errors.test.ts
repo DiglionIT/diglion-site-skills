@@ -13,6 +13,21 @@ import {
 import { ROOT_FIELD, fromZodError } from './zod.js';
 
 describe('toProblemDetails', () => {
+  it('leva os campos de extensão do erro, sem deixar que sobrescrevam os padrões', () => {
+    const problem = toProblemDetails(
+      new NotFound({
+        code: 'catalogo.item_nao_encontrado',
+        extensions: { parecidos: ['impeccable'], status: 200, code: 'outro' },
+      }),
+      'req-1',
+    );
+    expect(problem).toMatchObject({
+      parecidos: ['impeccable'],
+      status: 404,
+      code: 'catalogo.item_nao_encontrado',
+    });
+  });
+
   it('traduz um erro do catálogo com código, título e requestId', () => {
     const problem = toProblemDetails(
       new NotFound({ detail: 'Item inexistente' }),

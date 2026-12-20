@@ -8,6 +8,7 @@ export interface AppErrorInit {
   fields?: FieldErrors;
   cause?: unknown;
   retryAfter?: number;
+  extensions?: Readonly<Record<string, unknown>>;
 }
 
 export class AppError extends Error {
@@ -17,6 +18,7 @@ export class AppError extends Error {
   readonly detail: string | undefined;
   readonly fields: FieldErrors | undefined;
   readonly retryAfter: number | undefined;
+  readonly extensions: Readonly<Record<string, unknown>> | undefined;
 
   constructor(init: AppErrorInit) {
     super(init.detail ?? init.title, init.cause === undefined ? undefined : { cause: init.cause });
@@ -26,6 +28,7 @@ export class AppError extends Error {
     this.title = init.title;
     this.detail = init.detail;
     this.fields = init.fields;
+    this.extensions = init.extensions;
     this.retryAfter =
       init.retryAfter === undefined ? undefined : Math.max(0, Math.ceil(init.retryAfter));
   }
