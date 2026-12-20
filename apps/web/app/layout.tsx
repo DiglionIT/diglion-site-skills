@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import type * as React from 'react';
+import { JanelaDeBusca } from '@/components/busca/janela-de-busca';
 import { Cabecalho } from '@/components/moldura/cabecalho';
 import { Rodape } from '@/components/moldura/rodape';
 import { ThemeProvider } from '@/components/theme-provider';
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Rodape />
+          <JanelaDeBusca />
         </ThemeProvider>
       </body>
     </html>

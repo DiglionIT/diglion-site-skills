@@ -115,7 +115,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T20: Busca na tela
 
-**Status:** pending
+**Status:** done
 
 **What:** a janela de busca (`cmdk`), com o atalho `/`, as setas do teclado, Enter e o resultado aparecendo enquanto a pessoa digita.
 **Where:** `apps/web/components/busca/*`
