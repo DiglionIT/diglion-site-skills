@@ -1,9 +1,11 @@
 import { isIP } from 'node:net';
+import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 
 const emptyToUndefined = (value: unknown): unknown => (value === '' ? undefined : value);
 const required = <T extends z.ZodType>(schema: T) => z.preprocess(emptyToUndefined, schema);
 
+export const DEFAULT_CONTEUDO_DIR = fileURLToPath(new URL('../../../../conteudo', import.meta.url));
 export const DEFAULT_TRUST_PROXY = 'loopback,linklocal,uniquelocal';
 const TRUST_PROXY_NAMES = new Set(['loopback', 'linklocal', 'uniquelocal']);
 
@@ -35,6 +37,10 @@ const configSchema = z.object({
   TRUST_PROXY: z.preprocess(
     emptyToUndefined,
     z.string().trim().default(DEFAULT_TRUST_PROXY).refine(isValidTrustProxy),
+  ),
+  CONTEUDO_DIR: z.preprocess(
+    emptyToUndefined,
+    z.string().trim().min(1).default(DEFAULT_CONTEUDO_DIR),
   ),
   RATE_LIMIT_MAX: z.preprocess(emptyToUndefined, z.coerce.number().int().min(1).default(120)),
 });

@@ -11,6 +11,8 @@ import { registerHealthRoutes } from './http/health-routes.js';
 import { generateRequestId } from './http/request-id.js';
 import { installRequestHooks } from './http/request-hooks.js';
 import type { RegisteredRoute } from './http/types.js';
+import type { FonteDoCatalogo } from './modules/catalogo/application/portas/fonte-do-catalogo.js';
+import { FonteEmArquivos } from './modules/catalogo/infrastructure/fonte-em-arquivos.js';
 import type { Config } from './shared/config.js';
 import { TooManyRequests } from './shared/errors/index.js';
 
@@ -20,6 +22,7 @@ const RATE_LIMIT_WINDOW_MS = 60_000;
 
 export interface AppDeps {
   readonly logger: PinoLogger;
+  readonly fonte: FonteDoCatalogo;
   readonly trustProxy: boolean | string;
   readonly rateLimit: { readonly max: number; readonly windowMs: number };
 }
@@ -27,12 +30,15 @@ export interface AppDeps {
 export function depsFromConfig(config: Config, logger: PinoLogger): AppDeps {
   return {
     logger,
+    fonte: new FonteEmArquivos({ pasta: config.CONTEUDO_DIR }),
     trustProxy: config.TRUST_PROXY === 'false' ? false : config.TRUST_PROXY,
     rateLimit: { max: config.RATE_LIMIT_MAX, windowMs: RATE_LIMIT_WINDOW_MS },
   };
 }
 
 export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
+  await deps.fonte.carregar();
+
   const baseLogger: FastifyBaseLogger = deps.logger;
   const app = Fastify({
     loggerInstance: baseLogger,

@@ -1,33 +1,16 @@
-import { Writable } from 'node:stream';
 import type { FastifyInstance } from 'fastify';
 import { afterEach, describe, expect, it } from 'vitest';
 import { buildApp, type AppDeps } from '../src/app.js';
-import { createLogger } from '../src/infrastructure/logger/create-logger.js';
 import { Forbidden } from '../src/shared/errors/index.js';
+import { depsDeTeste, logSink } from './support/app.js';
 
 const apps: FastifyInstance[] = [];
-
-function logSink(): { stream: Writable; text: () => string } {
-  const chunks: string[] = [];
-  const stream = new Writable({
-    write(chunk: Buffer, _encoding, callback) {
-      chunks.push(chunk.toString());
-      callback();
-    },
-  });
-  return { stream, text: () => chunks.join('') };
-}
 
 async function criarApp(
   overrides: Partial<AppDeps> = {},
   sink = logSink(),
 ): Promise<FastifyInstance> {
-  const app = await buildApp({
-    logger: createLogger({ LOG_LEVEL: 'info' }, sink.stream),
-    trustProxy: false,
-    rateLimit: { max: 100, windowMs: 60_000 },
-    ...overrides,
-  });
+  const app = await buildApp(depsDeTeste(overrides, sink));
   apps.push(app);
   return app;
 }

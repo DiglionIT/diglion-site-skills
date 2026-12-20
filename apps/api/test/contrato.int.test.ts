@@ -1,9 +1,8 @@
-import { Writable } from 'node:stream';
 import type { FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildApp } from '../src/app.js';
 import type { RegisteredRoute } from '../src/http/types.js';
-import { createLogger } from '../src/infrastructure/logger/create-logger.js';
+import { depsDeTeste } from './support/app.js';
 import { loadContract, routeKey, toOpenApiPath, type Contract } from './support/contract.js';
 
 const IMPLEMENTADAS = ['getHealth'] as const;
@@ -139,11 +138,7 @@ describe('contrato e rotas registradas', () => {
   let app: FastifyInstance;
 
   beforeAll(async () => {
-    app = await buildApp({
-      logger: createLogger({ LOG_LEVEL: 'fatal' }, new Writable({ write: (_c, _e, cb) => cb() })),
-      trustProxy: false,
-      rateLimit: { max: 100_000, windowMs: 60_000 },
-    });
+    app = await buildApp(depsDeTeste({ rateLimit: { max: 100_000, windowMs: 60_000 } }));
     await app.ready();
   });
 
@@ -184,11 +179,9 @@ describe('respostas reais validam contra o contrato', () => {
   let app: FastifyInstance;
 
   beforeAll(async () => {
-    app = await buildApp({
-      logger: createLogger({ LOG_LEVEL: 'fatal' }, new Writable({ write: (_c, _e, cb) => cb() })),
-      trustProxy: true,
-      rateLimit: { max: 3, windowMs: 60_000 },
-    });
+    app = await buildApp(
+      depsDeTeste({ trustProxy: true, rateLimit: { max: 3, windowMs: 60_000 } }),
+    );
     app.get('/explode', async () => {
       throw new Error('falha');
     });

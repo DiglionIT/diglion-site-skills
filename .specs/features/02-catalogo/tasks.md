@@ -50,7 +50,7 @@ T2 → T7 → T8 ──┬→ T9 → T14
 
 ### T8: Fonte em arquivos
 
-**Status:** pending
+**Status:** done
 
 **What:** a porta `FonteDoCatalogo` e a implementação `FonteEmArquivos`, que:
 - lê `conteudo/` com `gray-matter`;
