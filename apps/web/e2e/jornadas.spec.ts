@@ -138,7 +138,7 @@ for (const tema of TEMAS) {
 
       const bloco = page.locator('#comunidade');
       await expect(bloco).toBeInViewport();
-      await expect(bloco.getByRole('heading', { name: 'A curadoria não para' })).toBeVisible();
+      await expect(bloco.getByRole('heading', { name: 'We are Shapers. We are Diglion.' })).toBeVisible();
       await expect(bloco.getByRole('link', { name: /Entrar na Comunidade/ })).toHaveAttribute(
         'href',
         GRUPO,

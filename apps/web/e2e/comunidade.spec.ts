@@ -19,10 +19,10 @@ async function abrirBuscaSemResultado(page: Page) {
 }
 
 test.describe('com o link do grupo preenchido', () => {
-  test('a página inicial mostra "A curadoria não para" com o botão', async ({ page }) => {
+  test('a página inicial mostra "We are Shapers. We are Diglion." com o botão', async ({ page }) => {
     await abrir(page, '/');
     const bloco = page.locator('#comunidade');
-    await expect(bloco.getByRole('heading', { name: 'A curadoria não para' })).toBeVisible();
+    await expect(bloco.getByRole('heading', { name: 'We are Shapers. We are Diglion.' })).toBeVisible();
     await expect(bloco.getByRole('link', { name: /Entrar na Comunidade/ })).toHaveAttribute(
       'href',
       GRUPO,

@@ -2,9 +2,14 @@ export const comunidadeCopy = {
   button: 'Entrar na Comunidade',
   photo: 'Equipe da Diglion',
   home: {
-    label: 'Comunidade',
-    title: 'A curadoria não para',
-    text: 'Instalou, travou ou conhece algo que deveria estar aqui? A conversa acontece no grupo do WhatsApp da Comunidade Diglion.',
+    label: 'Shapers · Shaping the Present',
+    title: 'We are Shapers. We are Diglion.',
+    text: 'Shapers é a comunidade da Diglion: quem usa IA para construir o presente. A conversa acontece no grupo do WhatsApp.',
+    acoes: [
+      { nome: 'Perguntar', texto: 'Tire dúvidas de instalação com quem já instalou.' },
+      { nome: 'Mostrar', texto: 'Mostre o que montou. O que ficar bom vira post e entra nos kits.' },
+      { nome: 'Sugerir', texto: 'Indique a skill boa que ainda não está no catálogo.' },
+    ],
   },
   item: {
     title: 'Ficou com dúvida? Pergunte no grupo',

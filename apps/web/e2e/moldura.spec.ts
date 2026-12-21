@@ -48,7 +48,7 @@ for (const tema of ['dark', 'light'] as const) {
         'https://diglion.com.br',
       );
       await expect(
-        rodape.getByRole('heading', { name: 'A curadoria não para' }),
+        rodape.getByRole('heading', { name: 'We are Shapers. We are Diglion.' }),
       ).toBeVisible();
     });
 

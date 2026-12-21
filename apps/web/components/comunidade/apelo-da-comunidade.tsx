@@ -21,10 +21,21 @@ export function ApeloDaComunidade({ url }: { url: string | null }) {
       />
       <div className="flex flex-col items-start gap-4 p-6 md:p-10">
         <RotuloDeSecao>{home.label}</RotuloDeSecao>
-        <h2 id="comunidade-titulo" className="titulo-display mt-2 text-4xl md:text-5xl">
+        <h2 id="comunidade-titulo" className="titulo-display mt-2 text-4xl text-balance md:text-5xl">
           {home.title}
         </h2>
         <p className="max-w-md text-lg text-lead">{home.text}</p>
+        <dl className="w-full max-w-md border-t border-border">
+          {home.acoes.map((acao) => (
+            <div
+              key={acao.nome}
+              className="grid grid-cols-[6rem_minmax(0,1fr)] items-baseline gap-4 border-b border-border py-3"
+            >
+              <dt className="label-marca text-xs text-accent-cyan">{acao.nome}</dt>
+              <dd className="text-muted-foreground">{acao.texto}</dd>
+            </div>
+          ))}
+        </dl>
         <div className="mt-2">
           <BotaoComunidade url={url} variante="marca" />
         </div>
