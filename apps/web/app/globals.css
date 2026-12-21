@@ -39,6 +39,17 @@
 
   --destructive: #f97066;
   --destructive-foreground: #08090a;
+
+  --lampada-corda: #b98a5c;
+  --lampada-corda-escura: #7d5634;
+  --lampada-metal: #1d2228;
+  --lampada-luz: #ffe3a3;
+  --lampada-luz-quente: #ffc96b;
+  --lampada-vidro-centro: #fffdf2;
+  --lampada-vidro-meio: #ffe6a6;
+  --lampada-vidro-borda: #f2ad4e;
+  --lampada-filamento: #fff8e0;
+  --lampada-filamento-apagado: #8a7a5a;
 }
 
 :root[data-theme='light'] {
@@ -128,4 +139,60 @@
   font-family: var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.08em;
+}
+
+@keyframes balanco {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+@keyframes acender {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.8;
+  }
+  20% {
+    opacity: 0.15;
+  }
+  34% {
+    opacity: 1;
+  }
+  44% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@utility animate-balanco {
+  transform-origin: 50% 0;
+  animation: balanco 7s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@layer components {
+  :root[data-theme='light'] .lampada-acende {
+    animation: acender 700ms ease-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root[data-theme='light'] .lampada-acende {
+      animation: none;
+    }
+  }
+}
+
+@utility bg-brilho-deep {
+  background-image: radial-gradient(60% 80% at 0% 100%, var(--deep), transparent);
 }

@@ -1,10 +1,13 @@
 import { conectarCopy } from '@/lib/copy/conectar';
 import { cn } from '@/lib/utils';
 
-export function ConversaDeExemplo() {
+export function ConversaDeExemplo({ className }: { className?: string }) {
   const { example } = conectarCopy;
   return (
-    <section aria-label={example.label} className="rounded-xl bg-navy p-5 text-on-navy md:p-8">
+    <section
+      aria-label={example.label}
+      className={cn('rounded-xl bg-navy p-5 text-on-navy md:p-8', className)}
+    >
       <p className="label-mono mb-5 text-xs text-cyan-on-navy">{example.label}</p>
       <ol className="flex flex-col gap-4">
         {example.lines.map((linha, indice) => (

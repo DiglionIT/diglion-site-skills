@@ -26,8 +26,7 @@ export const moldura = {
   },
   openMenu: 'Abrir o menu',
   closeMenu: 'Fechar o menu',
-  switchToLight: 'Mudar para o tema claro',
-  switchToDark: 'Mudar para o tema escuro',
+  lamp: 'Trocar o tema: puxe ou clique na lâmpada',
   footer: {
     madeBy: 'Feito pela',
     diglion: 'Diglion',

@@ -20,6 +20,11 @@ export const inicioCopy = {
     title: 'Deixe o seu Claude escolher',
     text: 'Conte o seu projeto ao Claude. Ele consulta o catálogo, pergunta o que falta e devolve a lista com o motivo de cada item.',
     action: 'Conectar ao Claude',
+    steps: [
+      { title: 'Conecte uma vez', text: 'Um comando ou um clique. Sem conta e sem chave.' },
+      { title: 'Conte o projeto', text: 'Fale do que vai fazer, como falaria com um colega.' },
+      { title: 'Receba a lista', text: 'Cada item com o motivo e o comando para instalar.' },
+    ],
   },
   error: {
     title: 'Não conseguimos carregar o catálogo agora',

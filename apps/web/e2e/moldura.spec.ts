@@ -60,15 +60,30 @@ for (const tema of ['dark', 'light'] as const) {
   });
 }
 
-test('o botão de tema troca entre escuro e claro e lembra a escolha', async ({ page }) => {
+test('a lâmpada troca entre escuro e claro e lembra a escolha', async ({ page }) => {
   await abrir(page, 'dark');
+  const lampada = page.getByRole('button', { name: /Trocar o tema/ });
   await expect(async () => {
-    await page.getByRole('button', { name: 'Mudar para o tema claro' }).click();
+    await lampada.press('Enter');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light', { timeout: 500 });
   }).toPass();
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(page.getByRole('button', { name: 'Mudar para o tema escuro' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Trocar o tema/ })).toBeVisible();
+});
+
+test('puxar a lâmpada para baixo troca o tema', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await abrir(page, 'dark');
+  const caixa = await page.getByRole('button', { name: /Trocar o tema/ }).boundingBox();
+  if (!caixa) throw new Error('lâmpada sem posição na tela');
+  const x = caixa.x + caixa.width / 2;
+  const y = caixa.y + caixa.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y + 30, { steps: 6 });
+  await page.mouse.up();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
 test('o link de pular para o conteúdo leva ao principal', async ({ page }) => {

@@ -1,7 +1,7 @@
 import { Logo } from '@/components/brand/logo';
 import { moldura } from '@/lib/copy/moldura';
 import { BotaoBuscar } from './botao-buscar';
-import { BotaoTema } from './botao-tema';
+import { LampadaTema } from './lampada-tema';
 import { LinkComAncora } from './link-com-ancora';
 import { MenuCelular } from './menu-celular';
 
@@ -26,7 +26,7 @@ export function Cabecalho() {
         </nav>
         <div className="ml-auto flex items-center gap-2 md:ml-0">
           <BotaoBuscar />
-          <BotaoTema />
+          <LampadaTema />
           <MenuCelular />
         </div>
       </div>
