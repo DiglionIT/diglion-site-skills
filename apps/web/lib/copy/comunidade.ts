@@ -1,5 +1,6 @@
 export const comunidadeCopy = {
   button: 'Entrar na Comunidade',
+  photo: 'Equipe da Diglion',
   home: {
     label: 'Comunidade',
     title: 'A curadoria não para',
@@ -17,5 +18,4 @@ export const comunidadeCopy = {
     title: 'Conhece uma skill boa que não está aqui?',
     text: 'Sugira na comunidade.',
   },
-  footer: 'Converse com quem usa',
 } as const;

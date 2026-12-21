@@ -31,9 +31,6 @@ export const moldura = {
     madeBy: 'Feito pela',
     diglion: 'Diglion',
     tagline: 'Curadoria aberta de skills, repositórios, conectores e sites para usar com o Claude.',
-    squadTitle: 'Quer a IA trabalhando junto com o seu time?',
-    squadText: 'A Diglion monta a Squad IA para empresas. Conheça.',
-    squadLink: 'Conhecer a Squad IA',
     rights: 'Diglion. Todos os direitos reservados.',
   },
 } as const;

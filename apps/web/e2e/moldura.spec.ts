@@ -39,7 +39,7 @@ for (const tema of ['dark', 'light'] as const) {
       await expect(page.getByRole('banner').getByRole('button', { name: 'Buscar' })).toBeVisible();
     });
 
-    test('o rodapé leva à Diglion e tem o bloco da Squad IA', async ({ page }) => {
+    test('o rodapé leva à Diglion e tem o convite da comunidade', async ({ page }) => {
       await abrir(page, tema);
       const rodape = page.getByRole('contentinfo');
       await rodape.scrollIntoViewIfNeeded();
@@ -47,7 +47,9 @@ for (const tema of ['dark', 'light'] as const) {
         'href',
         'https://diglion.com.br',
       );
-      await expect(rodape.getByRole('link', { name: /Conhecer a Squad IA/ })).toBeVisible();
+      await expect(
+        rodape.getByRole('heading', { name: 'A curadoria não para' }),
+      ).toBeVisible();
     });
 
     test('não rola para o lado', async ({ page }) => {

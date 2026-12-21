@@ -7,7 +7,7 @@ export function BotaoComunidade({
   variante = 'default',
 }: {
   url: string | null;
-  variante?: 'default' | 'outline';
+  variante?: 'default' | 'outline' | 'marca';
 }) {
   if (url === null) return null;
   return (
