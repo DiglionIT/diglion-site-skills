@@ -12,7 +12,7 @@
       "ignoreDependencies": ["prettier"]
     },
     "apps/web": {
-      "entry": ["lib/http/client.ts"]
+      "entry": ["lib/http/client.ts", "playwright.jornadas.config.ts"]
     }
   }
 }

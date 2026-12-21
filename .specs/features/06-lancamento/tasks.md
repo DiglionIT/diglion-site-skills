@@ -23,7 +23,7 @@ T23, T26, T28, T9 → T30 ─┐
 
 ### T30: Os caminhos de ponta a ponta com a pilha inteira
 
-**Status:** pending
+**Status:** done
 
 **What:** um teste no navegador, com web e API de verdade em Docker (sem simulação), para:
 - cada caminho do usuário: categoria, busca, kit e "Claude escolhe";
@@ -46,6 +46,7 @@ Cada um roda no computador (1440) e no celular (375), nos temas claro e escuro.
 ### T31: Publicar na VPS Oracle
 
 **Status:** pending
+**Preparado:** imagens (`docker/*`), `docker-compose.yml`, `deploy/publicar.sh` (confere o conteúdo antes de trocar a versão), exemplos de proxy e o roteiro em `deploy/LEIAME.md`. Falta só o que é do dono: T14, P2 (DNS e proxy) e publicar.
 
 **What:** uma imagem Docker para a web e outra para a API, publicadas na VPS ao lado do site da Diglion. O proxy manda `/mcp`, `/llms.txt`, `/catalogo.json` e `/v1` para a API e o resto para a web, com HTTPS em `skills.diglion.com.br`.
 **Where:** `docker/*`, `docker-compose.yml`, `deploy/*`

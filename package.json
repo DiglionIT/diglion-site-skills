@@ -31,7 +31,8 @@
     "design:check": "impeccable detect apps/web/app apps/web/components",
     "verify": "node scripts/verify.mjs",
     "conteudo:conferir": "node scripts/conferir-links.ts",
-    "conteudo:comandos": "node scripts/conferir-comandos.ts"
+    "conteudo:comandos": "node scripts/conferir-comandos.ts",
+    "test:jornadas": "node scripts/jornadas.mjs"
   },
   "devDependencies": {
     "eslint": "^10.12.0",

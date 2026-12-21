@@ -14,6 +14,7 @@ const pastaDaApi = fileURLToPath(new URL('../api', import.meta.url));
 
 export default defineConfig({
   testDir: './e2e',
+  testIgnore: 'jornadas.spec.ts',
   fullyParallel: false,
   workers: 1,
   retries: 0,

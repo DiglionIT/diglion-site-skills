@@ -92,6 +92,8 @@ npm run harness:next             # próxima tarefa liberada (só ela)
 npm run harness:check            # consistência spec ↔ tarefas
 npm run verify                   # esteira local completa (roda no pre-push)
 npm run knip && npm run design:check
+npm run test:jornadas           # pilha inteira em Docker + jornadas no navegador (fotos em docs/lancamento/)
+npm run conteudo:comandos       # confere os comandos npx skills add (rodar numa máquina limpa)
 ```
 
 Os hooks do git (`.githooks/`) ligam sozinhos no `npm install`: `commit-msg` confere o formato, `pre-commit` barra segredo e roda lint, tipos e `harness:check`, `pre-push` bloqueia `main` e roda o `verify`.
