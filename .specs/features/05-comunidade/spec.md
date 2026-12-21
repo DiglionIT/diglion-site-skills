@@ -1,7 +1,9 @@
 # 05 Comunidade e e-mail da semana: Specification
 
-**Escopo:** Medium · **Etapa:** 5 (Comunidade e e-mail) · **Tarefas:** T27 a T29
-**Módulo:** `comunidade` (API) e componentes de comunidade na web · **Fonte:** [ARCHITECTURE.md](../../project/ARCHITECTURE.md) §5.3 · **Decisões:** AD-003, AD-008 · **Pré-requisitos:** P3 (link do grupo) e P4 (Audience no Resend)
+**Escopo:** Medium · **Etapa:** 5 (Comunidade e e-mail) · **Tarefas:** T28 (T27 e T29, o e-mail da semana, adiadas para a versão 2: AD-022)
+**Módulo:** `comunidade` (API) e componentes de comunidade na web · **Fonte:** [ARCHITECTURE.md](../../project/ARCHITECTURE.md) §5.3 · **Decisões:** AD-003, AD-008, AD-022 · **Pré-requisitos:** P3 (link do grupo); P4 (Audience no Resend) só na versão 2
+
+> **Escopo do lançamento (AD-022):** só o grupo do WhatsApp. As histórias do e-mail da semana (NEWS-01 e NEWS-02) ficam adiadas para a versão 2 e continuam escritas abaixo.
 
 ## Problem Statement
 
@@ -10,8 +12,8 @@ O site é aberto, sem login. No lugar do login, duas formas de a pessoa continua
 ## Goals
 
 - [ ] Um único botão "Comunidade", que lê o link de `GET /v1/site`, nos cinco lugares certos
-- [ ] Cadastro só com e-mail, sem senha, com confirmação por e-mail e saída com um clique
-- [ ] Nada guardado além do e-mail e da data do aceite (LGPD)
+- [ ] (Versão 2) Cadastro só com e-mail, sem senha, com confirmação por e-mail e saída com um clique
+- [ ] (Versão 2) Nada guardado além do e-mail e da data do aceite (LGPD)
 - [ ] Sem link do grupo, o botão some e nada quebra
 
 ## Out of Scope
@@ -21,6 +23,7 @@ O site é aberto, sem login. No lugar do login, duas formas de a pessoa continua
 | Login e senha | Decisão AD-003 |
 | Comentários e nota no site | A conversa é no grupo |
 | Formulário próprio de sugestão | CAT-08, só se o grupo não der conta |
+| Cadastro no e-mail da semana (NEWS-01, NEWS-02) | Versão 2 (AD-022): o lançamento sai só com o grupo do WhatsApp |
 | E-mail da semana montado por agente | NEWS-03, depois; a aprovação antes de sair continua com a Diglion |
 | Banco de dados | Os e-mails ficam no Resend |
 
@@ -28,7 +31,7 @@ O site é aberto, sem login. No lugar do login, duas formas de a pessoa continua
 
 ## User Stories
 
-### P1: Inscrição no e-mail da semana (API) MVP (NEWS-01, NEWS-02)
+### Versão 2 (adiado, AD-022): Inscrição no e-mail da semana (API) (NEWS-01, NEWS-02)
 
 **User Story:** Como visitante, quero receber as 3 skills da semana só com o meu e-mail, e sair quando quiser.
 
@@ -54,7 +57,7 @@ O site é aberto, sem login. No lugar do login, duas formas de a pessoa continua
 
 **Acceptance Criteria:**
 
-1. WHEN a página inicial é aberta THEN SHALL mostrar o bloco "A curadoria não para", com as duas opções lado a lado: entrar no grupo do WhatsApp da Comunidade Diglion e receber o e-mail das 3 skills da semana (COM-01).
+1. WHEN a página inicial é aberta THEN SHALL mostrar o bloco "A curadoria não para", com a opção de entrar no grupo do WhatsApp da Comunidade Diglion (COM-01). A segunda opção, receber o e-mail das 3 skills da semana, entra na versão 2 (AD-022).
 2. WHEN o menu ou o rodapé é visto THEN SHALL existir "Comunidade", com endereço próprio (`#comunidade`) para usar na bio do Instagram (COM-02).
 3. WHEN a página de um item é aberta THEN SHALL existir a caixa "Ficou com dúvida? Pergunte no grupo" (COM-03).
 4. WHEN o Meu kit é aberto THEN SHALL existir a caixa "Instalou? Mostre no grupo"; o que for bom vira post e entra nos kits (COM-04).
@@ -66,7 +69,7 @@ O site é aberto, sem login. No lugar do login, duas formas de a pessoa continua
 
 ---
 
-### P1: Formulário do e-mail da semana (web) MVP (NEWS-01)
+### Versão 2 (adiado, AD-022): Formulário do e-mail da semana (web) (NEWS-01)
 
 **User Story:** Como visitante, quero me cadastrar na página inicial sabendo para que o meu e-mail serve.
 
@@ -100,14 +103,14 @@ O site é aberto, sem login. No lugar do login, duas formas de a pessoa continua
 
 | ID | Story | Status |
 |---|---|---|
-| COM-01 | Bloco "A curadoria não para" na página inicial com as duas opções | Pending |
-| COM-02 | "Comunidade" no menu e no rodapé, com `#comunidade` | Pending |
-| COM-03 | Caixa "Ficou com dúvida? Pergunte no grupo" na página do item | Pending |
-| COM-04 | Caixa "Instalou? Mostre no grupo" no Meu kit | Pending |
-| COM-05 | "Sugira na comunidade" na busca sem resultado | Pending |
-| COM-06 | Link do grupo vindo de um lugar só | Pending |
-| NEWS-01 | Cadastro só com e-mail, com confirmação e texto de para que serve | Pending |
-| NEWS-02 | Sair da lista com um clique, em todo e-mail | Pending |
+| COM-01 | Bloco "A curadoria não para" na página inicial com a opção do grupo (e-mail na versão 2) | Verified |
+| COM-02 | "Comunidade" no menu e no rodapé, com `#comunidade` | Verified |
+| COM-03 | Caixa "Ficou com dúvida? Pergunte no grupo" na página do item | Verified |
+| COM-04 | Caixa "Instalou? Mostre no grupo" no Meu kit | Verified |
+| COM-05 | "Sugira na comunidade" na busca sem resultado | Verified |
+| COM-06 | Link do grupo vindo de um lugar só | Verified |
+| NEWS-01 | Cadastro só com e-mail, com confirmação e texto de para que serve | Deferred |
+| NEWS-02 | Sair da lista com um clique, em todo e-mail | Deferred |
 | NEWS-03 | E-mail da semana montado por agente, aprovado antes de sair | Deferred |
 
 **Coverage:** 9 total.

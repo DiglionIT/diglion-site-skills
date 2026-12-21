@@ -25,7 +25,7 @@ T2 → T7 → T8 ──┬→ T9 → T14
 
 ### T7: Domínio do catálogo
 
-**Status:** pending
+**Status:** done
 
 **What:** `Item`, `Kit`, `Categoria` e `ConfigDoSite`, com as regras de conferência:
 - campos obrigatórios;
@@ -50,7 +50,7 @@ T2 → T7 → T8 ──┬→ T9 → T14
 
 ### T8: Fonte em arquivos
 
-**Status:** pending
+**Status:** done
 
 **What:** a porta `FonteDoCatalogo` e a implementação `FonteEmArquivos`, que:
 - lê `conteudo/` com `gray-matter`;
@@ -72,7 +72,7 @@ T2 → T7 → T8 ──┬→ T9 → T14
 
 ### T9: Passar o catálogo do protótipo para arquivos
 
-**Status:** pending
+**Status:** done
 
 **What:** os 73 itens viram 73 arquivos `conteudo/itens/*.md`, mais `kits.md` (com os sinais de cada kit), `categorias.md` e `site.md`.
 **Where:** `conteudo/*`
@@ -90,7 +90,7 @@ T2 → T7 → T8 ──┬→ T9 → T14
 
 ### T10: Busca [P]
 
-**Status:** pending
+**Status:** done
 
 **What:** o serviço de busca no domínio e a consulta `buscar-itens`. Ignora acento; o nome pesa mais, os apelidos depois, e "Usamos na Diglion" desempata. Tem filtros de tipo, custo, "usamos" e categoria, e é paginada.
 **Where:** `apps/api/src/modules/catalogo/domain/busca.ts`, `apps/api/src/modules/catalogo/application/use-cases/itens/buscar/*`
@@ -109,7 +109,7 @@ T2 → T7 → T8 ──┬→ T9 → T14
 
 ### T11: Recomendação [P]
 
-**Status:** pending
+**Status:** done
 
 **What:** o serviço de recomendação no domínio e a consulta `recomendar`. Usa os sinais por kit, dá o motivo de cada item, tira o que a pessoa já tem e devolve `perguntas_pendentes` quando a descrição é vaga.
 **Where:** `apps/api/src/modules/catalogo/domain/recomendacao.ts`, `apps/api/src/modules/catalogo/application/use-cases/recomendar/*`
@@ -127,7 +127,7 @@ T2 → T7 → T8 ──┬→ T9 → T14
 
 ### T12: Rotas de leitura
 
-**Status:** pending
+**Status:** done
 
 **What:** as rotas `GET /v1/categorias`, `/v1/itens`, `/v1/itens/{id}`, `/v1/kits`, `/v1/kits/{id}` e `/v1/site`, mais `POST /v1/recomendar`. Cada uma chama o seu caso de uso (`listar-categorias`, `detalhar-item`, `listar-kits`, `abrir-kit`, `ler-site` e os da T10 e T11). Id que não existe devolve `404` com os ids parecidos.
 **Where:** `apps/api/src/modules/catalogo/application/use-cases/*`, `apps/api/src/modules/catalogo/http/rotas.ts`
@@ -145,7 +145,7 @@ T2 → T7 → T8 ──┬→ T9 → T14
 
 ### T13: Catálogo para a IA ler
 
-**Status:** pending
+**Status:** done
 
 **What:** as consultas `exportar-llms` e `exportar-json`, com as rotas `/llms.txt` e `/catalogo.json`.
 **Where:** `apps/api/src/modules/catalogo/application/use-cases/exportar/*`, `apps/api/src/modules/catalogo/http/*`
@@ -162,7 +162,8 @@ T2 → T7 → T8 ──┬→ T9 → T14
 
 ### T14: Conferir links e comandos antes do lançamento
 
-**Status:** pending
+**Status:** blocked
+**Blocked:** o Founder Pack saiu do catálogo (AD-023). Falta uma pessoa rodar `npm run conteudo:comandos` numa máquina limpa (Node 22.20 ou mais; o executor não roda código de terceiros) e devolver `docs/lancamento/comandos.md`; o item que falhar sai do lançamento. Ainda à mão: o link certo do Mermaid e abrir manychat.com. Feito aqui: `npm run conteudo:conferir` (links) e `-- --comandos` (existência dos repositórios), `conferido_em` atualizado em 69 itens, item sem link saiu das rotas.
 
 **What:** um comando que abre cada link e lista o que respondeu errado. Os comandos `npx skills add` são conferidos um a um numa máquina limpa.
 **Where:** `scripts/conferir-links.ts`, `conteudo/itens/*`

@@ -11,3 +11,4 @@ playwright-report/
 test-results/
 *.tsbuildinfo
 .claude/settings.local.json
+apps/web/AGENTS.md

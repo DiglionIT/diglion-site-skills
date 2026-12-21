@@ -9,10 +9,10 @@ O catálogo é o coração do produto. Precisa transformar 73 itens de curadoria
 
 ## Goals
 
-- [ ] 73 itens, 9 categorias e 5 kits em arquivos, carregados em memória sem erro
+- [ ] 72 itens, 9 categorias e 5 kits em arquivos, carregados em memória sem erro
 - [ ] Todo item no ar tem link `https` conferido e dado com data de conferência
 - [ ] Busca e recomendação testadas sem rede nem arquivo (regra no `domain`)
-- [ ] `/llms.txt` e `/catalogo.json` com os 73 itens
+- [ ] `/llms.txt` e `/catalogo.json` com os 72 itens
 
 ## Out of Scope
 
@@ -81,10 +81,10 @@ O catálogo é o coração do produto. Precisa transformar 73 itens de curadoria
 **Acceptance Criteria:**
 
 1. WHEN o conteúdo é mantido THEN SHALL existir um arquivo `.md` por item em `conteudo/itens/`, mais `conteudo/kits.md` (com os sinais de cada kit), `conteudo/categorias.md` e `conteudo/site.md` (link da comunidade).
-2. WHEN a conversão do protótipo termina THEN a API SHALL subir com 73 itens, 9 categorias e 5 kits, sem nenhum erro.
+2. WHEN a conversão do protótipo termina THEN a API SHALL subir com 72 itens, 9 categorias e 5 kits, sem nenhum erro.
 3. WHEN a fonte em arquivos carrega THEN SHALL ler com `gray-matter`, passar cada item pelo domínio e manter o catálogo em memória por trás da porta `FonteDoCatalogo`.
 
-**Independent Test:** Teste de contagem: 73 itens, 9 categorias e 5 kits.
+**Independent Test:** Teste de contagem: 72 itens, 9 categorias e 5 kits.
 
 ---
 
@@ -147,11 +147,11 @@ O catálogo é o coração do produto. Precisa transformar 73 itens de curadoria
 
 **Acceptance Criteria:**
 
-1. WHEN `GET /llms.txt` é chamado THEN SHALL devolver o catálogo em texto, com os 73 itens, cabendo em poucos milhares de palavras.
-2. WHEN `GET /catalogo.json` é chamado THEN SHALL devolver a lista completa em JSON, com os 73 itens.
+1. WHEN `GET /llms.txt` é chamado THEN SHALL devolver o catálogo em texto, com os 72 itens, cabendo em poucos milhares de palavras.
+2. WHEN `GET /catalogo.json` é chamado THEN SHALL devolver a lista completa em JSON, com os 72 itens.
 3. WHEN os dois são gerados THEN SHALL sair dos casos de uso `exportar-llms` e `exportar-json`, a partir da mesma fonte do catálogo.
 
-**Independent Test:** As duas rotas respondem com os 73 itens.
+**Independent Test:** As duas rotas respondem com os 72 itens.
 
 ---
 
@@ -175,13 +175,13 @@ O catálogo é o coração do produto. Precisa transformar 73 itens de curadoria
 
 | ID | Story | Status |
 |---|---|---|
-| CAT-01 | Item com todos os campos (nome, tipo, categorias, o que faz, quando usar, custo, link, comando, combina com, selo, data) | Pending |
-| CAT-02 | Cinco tipos de item | Pending |
-| CAT-03 | Nove categorias por tarefa | Pending |
-| CAT-04 | Item em mais de uma categoria | Pending |
+| CAT-01 | Item com todos os campos (nome, tipo, categorias, o que faz, quando usar, custo, link, comando, combina com, selo, data) | Verified |
+| CAT-02 | Cinco tipos de item | Verified |
+| CAT-03 | Nove categorias por tarefa | Verified |
+| CAT-04 | Item em mais de uma categoria | Verified |
 | CAT-05 | Só entra item conferido (link, licença, atividade, preço com data) | Pending |
-| CAT-06 | Conteúdo em arquivos no repositório, sem painel | Pending |
-| MCP-03 | `/llms.txt` e `/catalogo.json` | Pending |
+| CAT-06 | Conteúdo em arquivos no repositório, sem painel | Verified |
+| MCP-03 | `/llms.txt` e `/catalogo.json` | Verified |
 | CAT-07 | Revisão mensal por agente | Deferred |
 | CAT-08 | Formulário próprio de sugestão | Deferred |
 
@@ -189,6 +189,6 @@ O catálogo é o coração do produto. Precisa transformar 73 itens de curadoria
 
 ## Success Criteria
 
-- [ ] A API sobe com 73 itens, 9 categorias e 5 kits, sem erro
+- [ ] A API sobe com 72 itens, 9 categorias e 5 kits, sem erro
 - [ ] Zero link quebrado e todo comando de instalação testado antes do lançamento
 - [ ] Busca e recomendação passam nos casos de exemplo

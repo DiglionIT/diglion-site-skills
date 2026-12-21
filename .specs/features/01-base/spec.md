@@ -138,15 +138,15 @@ Todas as outras features dependem de uma base executável: monorepo com a stack 
 
 | ID | Story | Status |
 |---|---|---|
-| BAS-01 | Monorepo, workspaces e scripts da raiz | Pending |
-| BAS-02 | API Fastify de pé: config, `/health`, `problem+json`, log, limite de chamadas, `defineUseCase` | Pending |
-| BAS-03 | Contrato OpenAPI primeiro e teste de conformidade | Pending |
-| BAS-04 | Regras de camada e de módulo verificadas (`test:arch`, eslint da web) | Pending |
-| BAS-05 | Esteira de qualidade e sensores | Pending |
-| BAS-06 | Controle por specs enxuto: harness de dois comandos e regras de engenharia | Pending |
-| MAR-01 | Identidade da Diglion: logo, Alfabet + Chivo Mono, azul, ciano e fundo | Pending |
-| NAV-08 | Modo claro e escuro, escuro como padrão | Pending |
-| MAR-03 | Sem "cara de IA" na tela (régua do Impeccable) | Pending |
+| BAS-01 | Monorepo, workspaces e scripts da raiz | Verified |
+| BAS-02 | API Fastify de pé: config, `/health`, `problem+json`, log, limite de chamadas, `defineUseCase` | Verified |
+| BAS-03 | Contrato OpenAPI primeiro e teste de conformidade | Verified |
+| BAS-04 | Regras de camada e de módulo verificadas (`test:arch`, eslint da web) | Verified |
+| BAS-05 | Esteira de qualidade e sensores | Verified |
+| BAS-06 | Controle por specs enxuto: harness de dois comandos e regras de engenharia | Verified |
+| MAR-01 | Identidade da Diglion: logo, Alfabet + Chivo Mono, azul, ciano e fundo | Verified |
+| NAV-08 | Modo claro e escuro, escuro como padrão | Verified |
+| MAR-03 | Sem "cara de IA" na tela (régua do Impeccable) | Verified |
 
 **Coverage:** 9 total.
 

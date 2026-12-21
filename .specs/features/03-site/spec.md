@@ -178,17 +178,17 @@ A pessoa chega pelo Instagram, em celular, sabendo só o que quer fazer. As tela
 
 | ID | Story | Status |
 |---|---|---|
-| NAV-01 | Página inicial com busca e as nove categorias | Pending |
-| NAV-02 | Busca instantânea com atalho `/` | Pending |
-| NAV-03 | Página da categoria com filtros | Pending |
-| NAV-04 | Página do item com botão Copiar | Pending |
-| NAV-05 | Kits prontos com itens em ordem de uso | Pending |
-| NAV-06 | Endereço próprio e prévia de compartilhamento em cada página | Pending |
-| KIT-01 | Guardar itens no Meu kit, sem login | Pending |
-| KIT-02 | Instalar tudo e prompt para o Claude | Pending |
-| MCP-01 | Página Conectar ao Claude (comando e passo a passo) | Pending |
-| MCP-02 | Prompt pronto para quem não quer instalar nada | Pending |
-| MAR-02 | Rodapé e bloco discreto levando à Diglion (Squad IA) | Pending |
+| NAV-01 | Página inicial com busca e as nove categorias | Verified |
+| NAV-02 | Busca instantânea com atalho `/` | Verified |
+| NAV-03 | Página da categoria com filtros | Verified |
+| NAV-04 | Página do item com botão Copiar | Verified |
+| NAV-05 | Kits prontos com itens em ordem de uso | Verified |
+| NAV-06 | Endereço próprio e prévia de compartilhamento em cada página | Verified |
+| KIT-01 | Guardar itens no Meu kit, sem login | Verified |
+| KIT-02 | Instalar tudo e prompt para o Claude | Verified |
+| MCP-01 | Página Conectar ao Claude (comando e passo a passo) | Verified |
+| MCP-02 | Prompt pronto para quem não quer instalar nada | Verified |
+| MAR-02 | Rodapé e bloco discreto levando à Diglion (Squad IA) | Verified |
 | KIT-03 | Link para compartilhar o kit | Deferred |
 | KIT-04 | Conta para salvar o kit entre aparelhos | Deferred |
 
@@ -196,5 +196,5 @@ A pessoa chega pelo Instagram, em celular, sabendo só o que quer fazer. As tela
 
 ## Success Criteria
 
-- [ ] Os caminhos "categoria", "busca" e "kit" completos no computador (1440) e no celular (375), nos dois temas
+- [x] Os caminhos "categoria", "busca" e "kit" completos no computador (1440) e no celular (375), nos dois temas
 - [ ] A conferência visual de cada tela passa na régua do Impeccable (MAR-03)

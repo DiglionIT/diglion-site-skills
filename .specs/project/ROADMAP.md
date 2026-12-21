@@ -35,7 +35,7 @@ As 7 etapas do plano viram 6 features (as etapas 6 e 7 ficam juntas em `06-lanca
 
 ## M2 Catálogo (Etapa 2)
 
-**Goal:** Os 73 itens viram arquivos conferidos, com busca, recomendação e rotas testadas.
+**Goal:** Os 72 itens viram arquivos conferidos, com busca, recomendação e rotas testadas.
 
 **[02] Catálogo** (`02-catalogo`), T7 a T14: PLANNED
 
@@ -72,11 +72,10 @@ As 7 etapas do plano viram 6 features (as etapas 6 e 7 ficam juntas em `06-lanca
 
 **Goal:** Grupo do WhatsApp e e-mail semanal ligados, sem travar o uso.
 
-**[05] Comunidade** (`05-comunidade`), T27 a T29: PLANNED
+**[05] Comunidade** (`05-comunidade`), T28 no lançamento; T27 e T29 adiadas para a versão 2 (AD-022)
 
-- Inscrição no e-mail da semana (T27, pode começar logo após a T3; depende de P4)
 - Botão da comunidade nos cinco lugares (T28; sem link do grupo, o botão some, P3)
-- Formulário do e-mail na página inicial (T29)
+- Versão 2: inscrição no e-mail da semana (T27, depende de P4) e formulário na página inicial (T29)
 
 ---
 
@@ -103,7 +102,7 @@ CAT-07 (revisão mensal por agente), CAT-08 (formulário de sugestão), KIT-03 e
 | # | Critério | Feature(s) |
 |---|---|---|
 | 1 | Os quatro caminhos do usuário funcionam no computador (1440) e no celular (375), nos temas claro e escuro | 03, 04, 05, 06 |
-| 2 | Os 73 itens estão no ar, cada um com link `https` aberto e comando de instalação testado | 02, 06 |
+| 2 | Os 72 itens estão no ar, cada um com link `https` aberto e comando de instalação testado | 02, 06 |
 | 3 | O conector MCP e o `/llms.txt` deixam o Claude recomendar itens do catálogo, com o motivo e as perguntas que faltam | 02, 04, 06 |
 | 4 | Item com arquivo errado nunca chega ao ar (a API não sobe e a publicação falha) | 02 |
 | 5 | Comunidade e e-mail semanal aparecem sem travar o uso; sem link do grupo, o botão some e nada quebra | 05 |

@@ -24,7 +24,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T15: Moldura do site
 
-**Status:** pending
+**Status:** done
 
 **What:** cabeçalho com logo e menu (Categorias, Kits, Conectar ao Claude, Comunidade, Meu kit, Buscar) e rodapé com o link da Diglion.
 **Where:** `apps/web/app/layout.tsx`, `apps/web/components/moldura/*`
@@ -42,7 +42,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T16: Página inicial
 
-**Status:** pending
+**Status:** done
 
 **What:** a pergunta "O que você vai fazer?", a busca, as 9 categorias, os kits e o bloco "Deixe o seu Claude escolher". O espaço da comunidade fica reservado para a T28.
 **Where:** `apps/web/app/page.tsx`
@@ -60,7 +60,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T17: Página da categoria
 
-**Status:** pending
+**Status:** done
 
 **What:** a lista da categoria com os filtros de tipo, custo e "Usamos na Diglion".
 **Where:** `apps/web/app/categoria/[id]/page.tsx`
@@ -78,7 +78,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T18: Página do item
 
-**Status:** pending
+**Status:** done
 
 **What:** o que faz, quando usar, comando com Copiar, link, ficha, "combina com" e "está nos kits".
 **Where:** `apps/web/app/item/[id]/page.tsx`
@@ -97,7 +97,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T19: Kits
 
-**Status:** pending
+**Status:** done
 
 **What:** a lista de kits e a página de cada kit, com os itens em ordem, "Guardar todos" e "Copiar a instalação".
 **Where:** `apps/web/app/kits/page.tsx`, `apps/web/app/kit/[id]/page.tsx`
@@ -115,7 +115,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T20: Busca na tela
 
-**Status:** pending
+**Status:** done
 
 **What:** a janela de busca (`cmdk`), com o atalho `/`, as setas do teclado, Enter e o resultado aparecendo enquanto a pessoa digita.
 **Where:** `apps/web/components/busca/*`
@@ -133,7 +133,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T21: Meu kit
 
-**Status:** pending
+**Status:** done
 
 **What:** guardar e tirar itens no navegador (sem conta), a página Meu kit, "Instalar tudo" e o prompt para o Claude.
 **Where:** `apps/web/components/meu-kit/*`, `apps/web/app/meu-kit/page.tsx`
@@ -152,7 +152,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T22: Conectar ao Claude
 
-**Status:** pending
+**Status:** done
 
 **What:** a página com o prompt pronto, o comando do conector, o passo a passo do Claude Desktop e do claude.ai e a conversa de exemplo.
 **Where:** `apps/web/app/conectar/page.tsx`
@@ -170,7 +170,7 @@ T4, T3 → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23
 
 ### T23: Link bonito no WhatsApp e no Google
 
-**Status:** pending
+**Status:** done
 
 **What:** título, descrição e imagem de compartilhamento de cada página, mais o mapa do site para o Google.
 **Where:** `apps/web/app/sitemap.ts`, `apps/web/app/opengraph-image.tsx`, `apps/web/app/**/page.tsx`

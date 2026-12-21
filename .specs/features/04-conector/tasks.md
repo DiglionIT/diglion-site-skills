@@ -22,7 +22,7 @@ T12 → T24 → T25 → T26
 
 ### T24: Endereço do conector
 
-**Status:** pending
+**Status:** done
 
 **What:** a rota `/mcp` com o SDK oficial em TypeScript pelo transporte HTTP. Não guarda estado e tem um limite de chamadas próprio.
 **Where:** `apps/api/src/modules/mcp/http/*`, `apps/api/src/modules/mcp/application/servidor.ts`
@@ -41,7 +41,7 @@ T12 → T24 → T25 → T26
 
 ### T25: Ferramentas de consulta
 
-**Status:** pending
+**Status:** done
 
 **What:** `listar_categorias`, `buscar`, `detalhar`, `listar_kits` e `abrir_kit`, cada uma chamando só o caso de uso do catálogo.
 **Where:** `apps/api/src/modules/mcp/application/ferramentas/*`
@@ -60,7 +60,7 @@ T12 → T24 → T25 → T26
 
 ### T26: Ferramenta de recomendação
 
-**Status:** pending
+**Status:** done
 
 **What:** `recomendar`, que devolve a lista, os motivos e as perguntas pendentes. Sem resultado, devolve o link da comunidade (de `ler-site`) para a pessoa sugerir o item.
 **Where:** `apps/api/src/modules/mcp/application/ferramentas/recomendar.ts`

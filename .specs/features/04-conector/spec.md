@@ -94,13 +94,13 @@ O MCP é uma "tomada" que liga o Claude a um serviço. Com a tomada do catálogo
 
 | ID | Story | Status |
 |---|---|---|
-| MCP-04 | Conector MCP remoto (HTTP), só de leitura, sem login, com as seis ferramentas | Pending |
-| MCP-05 | `recomendar` faz perguntas sobre o projeto antes de responder | Pending |
+| MCP-04 | Conector MCP remoto (HTTP), só de leitura, sem login, com as seis ferramentas | Verified |
+| MCP-05 | `recomendar` faz perguntas sobre o projeto antes de responder | Verified |
 | MCP-06 | Contagem anônima do que é mais buscado | Deferred |
 
 **Coverage:** 3 total.
 
 ## Success Criteria
 
-- [ ] Um cliente MCP de teste usa as seis ferramentas e recebe respostas válidas
-- [ ] Nenhuma ferramenta guarda ou devolve dado da pessoa
+- [x] Um cliente MCP de teste usa as seis ferramentas e recebe respostas válidas
+- [x] Nenhuma ferramenta guarda ou devolve dado da pessoa

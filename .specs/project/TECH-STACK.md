@@ -20,7 +20,7 @@
 | Decisão | Simples agora | Como escala sem reescrever |
 |---|---|---|
 | **Monólito modular** (um código de API) | Um deploy, uma base de testes | Módulos com fronteira (pastas e regra de dependência testada); extrair um módulo vira serviço quando doer |
-| **Catálogo em arquivos, em memória** | Sem banco; 73 itens ocupam poucos KB e a conferência acontece ao subir | A porta `FonteDoCatalogo` permite trocar por Postgres sem mexer no domínio |
+| **Catálogo em arquivos, em memória** | Sem banco; 72 itens ocupam poucos KB e a conferência acontece ao subir | A porta `FonteDoCatalogo` permite trocar por Postgres sem mexer no domínio |
 | **E-mails no Resend** | Nada para guardar nem fazer backup | A porta `ListaDeEmail` permite trocar o provedor |
 | **Serviços stateless** | Sem sessão; réplicas atrás do proxy sem mudança | Mais instâncias de web e API |
 | **Páginas guardadas por 5 min** | Rápidas e boas para o Google | Item novo aparece sem republicar a web |

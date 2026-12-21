@@ -1,0 +1,27 @@
+#!/bin/sh
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+
+for file in $staged; do
+  case "$(basename "$file")" in
+    .env.example) ;;
+    .env|.env.*)
+      echo "x $file é um arquivo de segredos e não pode ser commitado."
+      exit 1
+      ;;
+    *.pem|*.key|*.p12|id_rsa*|id_ed25519*)
+      echo "x $file parece uma chave privada."
+      exit 1
+      ;;
+  esac
+done
+
+if git diff --cached -U0 --diff-filter=ACM | grep -E '^\+' | grep -Eq 'sk-ant-[A-Za-z0-9_-]{20,}|re_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|ghp_[A-Za-z0-9]{30,}'; then
+  echo "x O diff contém o que parece ser um segredo. Remova e use variáveis de ambiente."
+  exit 1
+fi
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --no-banner --redact || exit 1
+fi
+
+npm run lint --silent && npm run typecheck --silent && npm run harness:check --silent

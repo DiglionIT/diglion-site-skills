@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-12-19
-**Current Work:** Specs completas (6 features, 32 tarefas, 0 concluídas). **Próximo passo: T1** (monorepo e controle por specs, feature `01-base`). Aguarda a aprovação do desenho v2 pelo dono do produto e os pré-requisitos P2 a P5 nas tarefas que dependem deles. Retomada: ver `.specs/HANDOFF.md`.
+**Last Updated:** 2026-12-20
+**Current Work:** 26 tarefas prontas; falta a T14 (conferência manual), a T30 (jornadas), a T31 (publicar, fase do deploy com o Gabriel) e a T32 (aceite do dono). O e-mail da semana (T27, T29) saiu do lançamento (AD-022). Retomada: ver `.specs/HANDOFF.md`.
 
 ---
 
@@ -14,8 +14,8 @@ Nenhum é tarefa de código. Cada um bloqueia só a tarefa indicada.
 | P1 | Criar o repositório no GitHub (privado até o lançamento) | Dono do produto | T1 | Resolvido: `DiglionIT/diglion-site-skills` existe (o desenho previa `diglion-skills`; o nome ficou como foi criado) |
 | P2 | Entrada de DNS `skills.diglion.com.br` para a VPS Oracle e dizer qual proxy ela usa | Responsável pela infraestrutura | T31 | Pendente |
 | P3 | Link do grupo da Comunidade Diglion (ver Q-08) | Dono do produto | Só o botão; sem link ele some (T28) | Pendente |
-| P4 | Lista ("Audience") no Resend da Diglion e a chave de envio no cofre do servidor | Dono do produto ou infraestrutura | T27 | Pendente |
-| P5 | Repositório do Founder Pack: achar o oficial ou tirar o item do lançamento (Q-07) | Dono do produto | T14 | Pendente |
+| P4 | Lista ("Audience") no Resend da Diglion e a chave de envio no cofre do servidor | Dono do produto ou infraestrutura | T27 (adiada para a versão 2, AD-022) | Adiado |
+| P5 | Repositório do Founder Pack: achar o oficial ou tirar o item do lançamento (Q-07) | Dono do produto | T14 | Resolvido em 2026-12-20: fora do lançamento (AD-023) |
 
 **Extra (não numerado no plano):** levar para o repositório, ou indicar onde estão, o material de origem usado nas tarefas T4 e T9: fontes Alfabet e Chivo Mono, logo e símbolo (T4) e os dados do protótipo aprovado (`dados.js`, com os 73 itens, 9 categorias e 5 kits; T9). Bloqueia T4 e T9.
 
@@ -28,9 +28,9 @@ Nenhum é tarefa de código. Cada um bloqueia só a tarefa indicada.
 | Q-07 | Os links e comandos que faltam conferir: o repositório do Founder Pack (licença MIT, repositório oficial não achado) e cada comando `npx skills add` | Nenhum item vai ao ar sem link e comando testados (CAT-05); o que falhar sai do lançamento | T14 |
 | Q-08 | Link e formato da comunidade | Sugestão: uma "Comunidade" do WhatsApp com um grupo de avisos (só a Diglion posta a skill da semana) e um grupo de conversa. O site usa um link só (COM-06) | T28 |
 | Q-09 | Quem modera o grupo | Sugestão: alguém da casa responde dúvidas uma vez por dia; regras fixadas (sem spam, sem venda) | Fora do código |
-| Q-10 | Licença de uso web da Alfabet e da Chivo Mono | O site da Diglion já usa as duas; provavelmente está coberto | T4 |
-| Q-11 | O plano do Resend da Diglion inclui Audiences? Quantos contatos cabem? | Conferir na documentação oficial antes da T27 | T27 |
-| Q-12 | O transporte HTTP do SDK do MCP em TypeScript se pluga numa rota do Fastify só com as requisições cruas do Node? | Conferir na documentação oficial antes da T24 | T24 |
+| Q-10 | Licença de uso web da Alfabet e da Chivo Mono | Decidido em 21/12: a Alfabet fica, e o dono afirma ter a licença; aviso de que não é MIT em MARCA.md e em app/fonts/LEIAME.md | T4 |
+| Q-11 | O plano do Resend da Diglion inclui listas de contatos? Quantos contatos cabem? | Em aberto: a documentação agora fala em Segments, não define o limite do plano nem o e-mail repetido, e não tem confirmação por e-mail nativa; precisa da conta (P4) | T27 |
+| Q-12 | O transporte HTTP do SDK do MCP em TypeScript se pluga numa rota do Fastify só com as requisições cruas do Node? | Respondida na T24: sim, pelo `createMcpHandler` do SDK 2.x, sem as requisições cruas (AD-021) | T24 |
 | Q-13 | Qual proxy a VPS Oracle usa (Caddy ou nginx)? | Resolvido junto com P2 | T31 |
 
 ---
@@ -100,4 +100,44 @@ Nenhum é tarefa de código. Cada um bloqueia só a tarefa indicada.
 
 ## Blockers
 
-Nenhum bloqueio ativo. P2 a P5 e o material de origem (extra) só bloqueiam as tarefas indicadas.
+Nenhum bloqueio ativo. Tudo o que depende do Gabriel (P2, DNS e proxy) fica para a fase do deploy. P2 a P5 e o material de origem (extra) só bloqueiam as tarefas indicadas.
+
+### AD-014: Forma do JSON da API (2026-12-19)
+
+**Decision:** campos em `snake_case` (`o_que_faz`, `quando_usar`, `conferido_em`, `por_pagina`, `ja_tenho`, `perguntas_pendentes`, `comunidade_url`); 404 de item e kit traz `parecidos` (ids); inscrição responde `202` com `status: confirmar_no_email`. **Reason:** mesma grafia dos arquivos de conteúdo e das entradas do MCP, sem tradução entre as pontas.
+
+### AD-015: Cor de erro e página de marca (2026-12-19)
+
+**Decision:** o token `destructive` (`#F97066` no escuro, `#B42318` no claro) foi acrescentado à paleta só para estados de erro, sempre com texto ou ícone; `/marca` mostra cores, fontes e logo nos dois temas e responde 404 em produção. **Reason:** a paleta aprovada não tem cor de erro, e a página de conferência não deve ir ao ar.
+
+### AD-016: Conteúdo inicial e datas (2026-12-19)
+
+**Decision:** os 73 itens vieram do protótipo aprovado; `conferido_em` de todos é `2026-11-14` (data nominal: as fichas são de nov/2026) até a conferência da T14; os sinais dos 5 kits em `conteudo/kits.md` foram escritos aqui (o protótipo não os tinha) e a T11 pode ajustá-los; `founder-pack` está sem link, portanto em conferência e fora das rotas (P5). **Reason:** o catálogo precisa subir completo sem inventar link nem data de conferência real.
+
+### AD-017: Recomendação por regra, ligada aos ids dos kits (2026-12-19)
+
+**Decision:** `recomendar` casa palavras do projeto com os `sinais` de cada kit (igual ou começo da palavra) e com nome e apelidos dos itens; item específico (fora dos sinais) vem primeiro, depois o kit na ordem de uso, no máximo 12. As perguntas usam os ids de kit `sistema`, `conteudo` e `site`. **Reason:** sem IA no servidor e com resultado previsível nos 10 casos de teste.
+
+### AD-018: Contrato com schemas compostos (2026-12-19)
+
+**Decision:** `ItemResumo`, `KitResumo`, `Item` e `Kit` usam `unevaluatedProperties: false` sobre `ItemCampos` e `KitCampos`, em vez de `additionalProperties: false` dentro de `allOf`. **Reason:** o `allOf` com `additionalProperties: false` rejeitava os campos do outro ramo e o teste de conformidade falhou na ficha do item; os campos a mais continuam recusados.
+
+### AD-019: Telas testadas contra a API real com conteúdo de teste (2026-12-19)
+
+**Decision:** o Playwright (`apps/web/playwright.config.ts`) sobe a API real com a pasta `apps/web/e2e/fixtures/catalogo` (20 itens, 9 categorias, 3 kits, comunidade de teste) e a web em produção (`next build` e `next start`), no Chrome instalado (`channel: 'chrome'`, sem baixar navegador); o Prism não é usado. **Reason:** a API já existe e devolve respostas que o teste de contrato valida; com o Prism os filtros, a busca e os erros não seriam exercitados. `E2E_REUTILIZAR=1` reaproveita servidores já no ar. O link do site e da Squad IA fica em `lib/config/links.ts` (os dois apontam para o site da Diglion até existir a página da Squad IA).
+
+### AD-020: Busca e Meu kit pela própria web, imagem de prévia com a fonte da marca (2026-12-19)
+
+**Decision:** a janela de busca e o Meu kit chamam `/api/busca` e `/api/itens` da web (route handlers que usam o cliente do contrato), em vez de baixar a lista completa no navegador; a busca é por pedido, com 120 ms de espera e cancelamento. O endereço público vem de `SITE_URL` (padrão `https://skills.diglion.com.br`). As imagens de prévia leem `app/fonts/Alfabet-Bold.otf` por `process.cwd()`; `next.config.ts` inclui o arquivo no `standalone`, e a T31 precisa conferir que a imagem de produção o carrega. **Reason:** o contrato já faz a busca no servidor (pesos, apelidos e sugestões), e duplicar isso no navegador divergiria.
+
+### AD-021: Conector com o SDK oficial 2.x, sem estado (2026-12-19)
+
+**Decision:** `@modelcontextprotocol/server` 2.6.0 (conferido em ts.sdk.modelcontextprotocol.io/v2, que é a linha estável; o pacote `@modelcontextprotocol/sdk` 1.x só recebe correções) e `@modelcontextprotocol/client` 2.6.0 só nos testes. `createMcpHandler` cria um `McpServer` novo a cada chamada, e a rota `POST /mcp` converte a requisição do Fastify em `Request` web e devolve a resposta do `handler.fetch`, então helmet, id de requisição e erros padrão continuam valendo. Sem sessão, sem login, limite próprio (`MCP_RATE_LIMIT_MAX`, 60 por minuto por endereço). O SDK não valida Host nem Origin: não há cookie nem credencial a roubar, e a rota só lê. **Reason:** o desenho de 1.x com `StreamableHTTPServerTransport` exigia `reply.hijack()` e perdia os cabeçalhos do Fastify. **Atenção:** o limite é por IP, então `TRUST_PROXY` precisa estar certo atrás do proxy (T31). Revisão de segurança da T24: entrada validada pelo SDK com zod, texto da pessoa fora dos logs, erros 5xx sem detalhe, corpo limitado a 64 KB.
+
+### AD-022: Lançamento sem o e-mail da semana (2026-12-20)
+
+**Decision:** a primeira versão sai só com o grupo do WhatsApp; T27 (inscrição) e T29 (formulário) e os requisitos NEWS-01 e NEWS-02 ficam adiados para a versão 2, e COM-01 passa a valer só com a opção do grupo. T30 passa a depender da T28 no lugar da T29. P4 (Resend) deixa de bloquear o lançamento. **Reason:** o Resend não tem confirmação por e-mail nativa; confirmar exigiria um e-mail e uma rota nossos com link assinado, e a pressa é publicar. **Rota:** `POST /v1/inscricoes` continua no contrato, marcada como "Versão 2" na descrição (`inscreverEmail` em `PENDENTES`); no lançamento ela responde 404.
+
+### AD-023: Founder Pack fora do lançamento (2026-12-20)
+
+**Decision:** o Founder Pack não entra na primeira versão (P5 resolvido). O arquivo `conteudo/itens/founder-pack.md` foi apagado e saiu do kit "ideia" e do `combina` do Roast Room; o catálogo passa a ter 72 itens (o Mermaid segue em conferência, sem link). **Reason:** o repositório oficial não foi achado e nenhum item vai ao ar sem link testado (CAT-05). 

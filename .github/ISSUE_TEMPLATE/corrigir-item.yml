@@ -1,0 +1,18 @@
+name: Corrigir um item do catálogo
+description: Link quebrado, descrição errada, item desatualizado ou na categoria errada.
+title: "Correção: "
+labels: ["catalogo"]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Qual item
+      description: Nome ou endereço da página dele no site.
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que está errado e qual seria o certo
+    validations:
+      required: true

@@ -1,0 +1,59 @@
+name: Sugerir um item para o catálogo
+description: Uma skill, repositório, conector (MCP), site ou ferramenta que deveria estar no catálogo.
+title: "Sugestão: "
+labels: ["catalogo"]
+body:
+  - type: input
+    id: nome
+    attributes:
+      label: Nome
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link (https)
+      description: Página oficial ou repositório.
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo
+      options: [skill, repositório, conector (MCP), site, ferramenta]
+    validations:
+      required: true
+  - type: dropdown
+    id: custo
+    attributes:
+      label: Custo
+      options: [grátis, tem plano grátis, pago]
+    validations:
+      required: true
+  - type: textarea
+    id: faz
+    attributes:
+      label: O que faz
+      description: Uma ou duas frases, em linguagem simples.
+    validations:
+      required: true
+  - type: textarea
+    id: quando
+    attributes:
+      label: Quando usar
+      description: Em que momento do trabalho ela ajuda, e para qual tarefa.
+    validations:
+      required: true
+  - type: textarea
+    id: instalar
+    attributes:
+      label: Como instalar (se tiver um comando)
+  - type: checkboxes
+    id: conferi
+    attributes:
+      label: Conferência
+      options:
+        - label: Abri o link hoje e ele funciona.
+          required: true
+        - label: Já procurei no catálogo e ainda não existe.
+          required: true

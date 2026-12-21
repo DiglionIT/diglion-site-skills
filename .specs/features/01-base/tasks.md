@@ -24,7 +24,7 @@ Detalhe: T2 e T4 saem da T1 e podem andar em paralelo; T3 depende só da T2; T5 
 
 ### T1: Monorepo e controle por specs
 
-**Status:** pending
+**Status:** done
 
 **What:** criar o projeto:
 - `package.json` da raiz com workspaces (`apps/web`, `apps/api`, `packages/contract`, `packages/config`) e os scripts agregados (`typecheck`, `lint`, `test:unit`, `test:int`, `test:e2e`, `test:arch`, `contract:gen`, `contract:check`, `build`, delegando com `--workspaces --if-present`), mais `harness:check` e `harness:next`;
@@ -51,7 +51,7 @@ Detalhe: T2 e T4 saem da T1 e podem andar em paralelo; T3 depende só da T2; T5 
 
 ### T2: API de pé
 
-**Status:** pending
+**Status:** done
 
 **What:** Fastify 5 com:
 - `server.ts`, `app.ts` (montagem) e `/health`;
@@ -76,7 +76,7 @@ Detalhe: T2 e T4 saem da T1 e podem andar em paralelo; T3 depende só da T2; T5 
 
 ### T3: Contrato
 
-**Status:** pending
+**Status:** done
 
 **What:**
 - `openapi.yaml` com todas as rotas e erros do desenho;
@@ -98,7 +98,7 @@ Detalhe: T2 e T4 saem da T1 e podem andar em paralelo; T3 depende só da T2; T5 
 
 ### T4: Web de pé com a marca
 
-**Status:** pending
+**Status:** done
 
 **What:**
 - Next.js 16 com shadcn e Tailwind v4;
@@ -122,7 +122,7 @@ Detalhe: T2 e T4 saem da T1 e podem andar em paralelo; T3 depende só da T2; T5 
 
 ### T5: Testes de arquitetura
 
-**Status:** pending
+**Status:** done
 
 **What:** o `dependency-cruiser` da API checa três coisas:
 - as camadas de cada módulo;
@@ -146,7 +146,7 @@ Na web, uma regra do eslint impede importar a API ou ler `conteudo/`.
 
 ### T6: Esteira local de qualidade
 
-**Status:** pending
+**Status:** done
 
 **What:** esteira **local**, sem GitHub Actions por ora (AD-013): o script `npm run verify` roda lint, tipos, testes unitários, de integração, de arquitetura e ponta a ponta, `contract:check`, `harness:check`, build, Knip e o detector do Impeccable nas telas, e também gitleaks e Semgrep quando estiverem instalados (senão avisa e segue); hooks do git (`pre-commit` com lint, tipos e `harness:check`; `pre-push` com o `verify` completo) como os do Prospector. Versões das ferramentas travadas. Sem `.github/workflows` e sem Dependabot por enquanto.
 **Where:** `/package.json` (script `verify`), `.githooks/*`
