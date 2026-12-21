@@ -1,0 +1,23 @@
+name: Relatar um erro no site
+description: Algo quebrou, ficou ilegível ou não funciona no seu aparelho.
+title: "Erro: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: o-que-aconteceu
+    attributes:
+      label: O que aconteceu
+    validations:
+      required: true
+  - type: textarea
+    id: como-repetir
+    attributes:
+      label: Como repetir
+      description: Os passos, a página e o tema (claro ou escuro).
+    validations:
+      required: true
+  - type: input
+    id: aparelho
+    attributes:
+      label: Aparelho e navegador
+      placeholder: iPhone 15, Safari

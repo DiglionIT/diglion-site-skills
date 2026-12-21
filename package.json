@@ -2,6 +2,7 @@
   "name": "diglion-skills",
   "version": "0.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Diglion Skills: o site aberto que organiza skills, repositórios, conectores e sites por tarefa, mais o conector MCP.",
   "engines": {
