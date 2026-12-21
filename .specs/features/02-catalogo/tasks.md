@@ -163,7 +163,7 @@ T2 → T7 → T8 ──┬→ T9 → T14
 ### T14: Conferir links e comandos antes do lançamento
 
 **Status:** blocked
-**Blocked:** o link do Founder Pack espera o P5; os 21 comandos `npx skills add` precisam ser rodados por uma pessoa numa máquina limpa (o executor não roda código de terceiros). Feito aqui: `npm run conteudo:conferir` (links) e `-- --comandos` (existência dos repositórios), `conferido_em` atualizado em 69 itens, item sem link saiu das rotas.
+**Blocked:** o Founder Pack saiu do catálogo (AD-023). Falta uma pessoa rodar `npm run conteudo:comandos` numa máquina limpa (Node 22.20 ou mais; o executor não roda código de terceiros) e devolver `docs/lancamento/comandos.md`; o item que falhar sai do lançamento. Ainda à mão: o link certo do Mermaid e abrir manychat.com. Feito aqui: `npm run conteudo:conferir` (links) e `-- --comandos` (existência dos repositórios), `conferido_em` atualizado em 69 itens, item sem link saiu das rotas.
 
 **What:** um comando que abre cada link e lista o que respondeu errado. Os comandos `npx skills add` são conferidos um a um numa máquina limpa.
 **Where:** `scripts/conferir-links.ts`, `conteudo/itens/*`

@@ -30,7 +30,8 @@
     "knip": "knip",
     "design:check": "impeccable detect apps/web/app apps/web/components",
     "verify": "node scripts/verify.mjs",
-    "conteudo:conferir": "node scripts/conferir-links.ts"
+    "conteudo:conferir": "node scripts/conferir-links.ts",
+    "conteudo:comandos": "node scripts/conferir-comandos.ts"
   },
   "devDependencies": {
     "eslint": "^10.12.0",

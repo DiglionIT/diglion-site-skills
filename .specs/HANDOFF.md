@@ -14,7 +14,7 @@ T1 a T13, T15 a T26 e T28 (features 02, 03 e 04 fechadas; botão da comunidade n
 T30 (jornadas de ponta a ponta com a pilha inteira, Docker, sem simulação); confira com `harness:next`. Depois T14 (conferência manual), T31 (só prepara a publicação; quem publica é o dono) e T32 (aceite do dono num Claude limpo).
 
 ## Pendências do dono
-- T14: rodar os 21 `npx skills add` numa máquina limpa, link certo do Mermaid, abrir manychat.com à mão (recusa robô). Como o Founder Pack saiu, são 21 comandos a conferir.
+- T14: numa máquina limpa (Node 22.20+), rodar `npm run conteudo:comandos` (21 comandos `npx skills add`, um por vez, em pasta temporária) e devolver `docs/lancamento/comandos.md`; link certo do Mermaid; abrir manychat.com à mão (recusa robô).
 - P3 link do grupo do WhatsApp (sem ele o botão some); P2 DNS e proxy (fase do deploy).
 - `POST /v1/inscricoes` fica no contrato como "Versão 2" (responde 404 no lançamento).
 
