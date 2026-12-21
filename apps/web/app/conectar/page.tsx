@@ -22,7 +22,7 @@ export default function Conectar() {
       <p className="mt-6 max-w-xl text-xl leading-relaxed text-lead">{conectarCopy.lead}</p>
 
       <div className="mt-16 grid gap-16 lg:grid-cols-2 lg:gap-20">
-        <div className="flex flex-col gap-16">
+        <div className="flex min-w-0 flex-col gap-16">
           <section aria-labelledby="conector" className="flex flex-col gap-4">
             <h2 id="conector" className="titulo-display text-3xl md:text-4xl">
               {connector.title}
@@ -43,7 +43,7 @@ export default function Conectar() {
             {plataformas.map((plataforma) => (
               <div key={plataforma} className="border-t border-border pt-6">
                 <h3 className="label-marca text-sm text-accent-cyan">{steps[plataforma].name}</h3>
-                <ol className="mt-4 list-decimal space-y-2 pl-5 text-lg text-muted-foreground marker:font-mono marker:text-accent-cyan">
+                <ol className="mt-4 ml-3 list-decimal space-y-2 pl-8 text-lg text-muted-foreground marker:font-mono marker:text-accent-cyan">
                   {steps[plataforma].items.map((passo) => (
                     <li key={passo}>{passo}</li>
                   ))}
@@ -57,7 +57,7 @@ export default function Conectar() {
           </section>
         </div>
 
-        <div className="flex flex-col gap-16">
+        <div className="flex min-w-0 flex-col gap-16">
           <ConversaDeExemplo />
 
           <section aria-labelledby="prompt" className="flex flex-col gap-4">

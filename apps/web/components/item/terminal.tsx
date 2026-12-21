@@ -31,7 +31,7 @@ export function Terminal({
         </span>
       </figcaption>
       <div className="relative flex flex-wrap items-center gap-4 px-5 py-6 md:px-6">
-        <p className="flex min-w-0 flex-1 gap-3 font-mono text-base md:text-lg">
+        <p className="flex w-full min-w-0 gap-3 font-mono text-base sm:w-auto sm:flex-1 md:text-lg">
           <span aria-hidden className="text-cyan-on-navy select-none">
             $
           </span>
