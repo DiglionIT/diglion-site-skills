@@ -10,6 +10,7 @@ import type { ItemResumo } from '@/lib/http/catalogo';
 import { comandosDeInstalacao } from '@/lib/meu-kit/instalacao';
 import { promptDoMeuKit } from '@/lib/meu-kit/prompt';
 import { useMeuKit } from '@/lib/meu-kit/use-meu-kit';
+import { LinkComAncora } from '@/components/moldura/link-com-ancora';
 
 type Carga = { chave: string; itens: ItemResumo[] } | { chave: string; erro: true };
 
@@ -53,9 +54,9 @@ export function MeuKitConteudo() {
         <p className="font-medium">{meuKitCopy.empty.title}</p>
         <p className="mt-1 text-muted-foreground">{meuKitCopy.empty.text}</p>
         <div className="mt-4 flex flex-wrap gap-3">
-          <Link href="/#categorias" className={buttonVariants()}>
+          <LinkComAncora href="/#categorias" className={buttonVariants()}>
             {meuKitCopy.empty.categories}
-          </Link>
+          </LinkComAncora>
           <Link href="/kits" className={buttonVariants({ variant: 'outline' })}>
             {meuKitCopy.empty.kits}
           </Link>

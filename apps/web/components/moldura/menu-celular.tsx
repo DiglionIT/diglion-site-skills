@@ -1,9 +1,9 @@
 'use client';
 
 import { Menu, X } from 'lucide-react';
-import Link from 'next/link';
 import { useState } from 'react';
 import { moldura } from '@/lib/copy/moldura';
+import { LinkComAncora } from './link-com-ancora';
 
 export function MenuCelular() {
   const [aberto, setAberto] = useState(false);
@@ -28,13 +28,13 @@ export function MenuCelular() {
           <ul className="flex flex-col">
             {moldura.menu.map((item) => (
               <li key={item.href}>
-                <Link
+                <LinkComAncora
                   href={item.href}
                   onClick={() => setAberto(false)}
                   className="flex h-12 items-center border-b border-border text-base text-foreground last:border-b-0"
                 >
                   {item.label}
-                </Link>
+                </LinkComAncora>
               </li>
             ))}
           </ul>

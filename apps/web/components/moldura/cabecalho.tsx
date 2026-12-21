@@ -1,8 +1,8 @@
-import Link from 'next/link';
 import { Logo } from '@/components/brand/logo';
 import { moldura } from '@/lib/copy/moldura';
 import { BotaoBuscar } from './botao-buscar';
 import { BotaoTema } from './botao-tema';
+import { LinkComAncora } from './link-com-ancora';
 import { MenuCelular } from './menu-celular';
 
 export function Cabecalho() {
@@ -14,12 +14,12 @@ export function Cabecalho() {
           <ul className="flex items-center gap-1">
             {moldura.menu.map((item) => (
               <li key={item.href}>
-                <Link
+                <LinkComAncora
                   href={item.href}
                   className="rounded-md px-3 py-2.5 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {item.label}
-                </Link>
+                </LinkComAncora>
               </li>
             ))}
           </ul>

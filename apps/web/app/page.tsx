@@ -5,6 +5,7 @@ import { GradeDeCategorias } from '@/components/inicio/grade-de-categorias';
 import { ListaDeKits } from '@/components/inicio/lista-de-kits';
 import { buttonVariants } from '@/components/ui/button';
 import { BotaoComunidade } from '@/components/comunidade/botao-comunidade';
+import { RolarParaAncora } from '@/components/moldura/rolar-para-ancora';
 import { comunidadeCopy } from '@/lib/copy/comunidade';
 import { inicioCopy } from '@/lib/copy/inicio';
 import { lerLinkDaComunidade, listarCategorias, listarKits } from '@/lib/http/catalogo';
@@ -20,6 +21,7 @@ export default async function Inicio() {
 
   return (
     <>
+      <RolarParaAncora />
       <section className="relative overflow-hidden border-b border-border">
         <Simbolo className="pointer-events-none absolute -top-16 -right-24 w-xl opacity-10 max-sm:w-96" />
         <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 pt-14 pb-12 md:px-8 md:pt-24">
