@@ -7,4 +7,4 @@ Você pode copiar, adaptar e usar, inclusive em projetos comerciais, desde que d
 
 O catálogo só **aponta** para ferramentas de terceiros. Cada skill, repositório, conector e site citado tem a sua própria licença e os seus próprios termos, que valem no lugar destes.
 
-O código do repositório tem outra licença: veja [`LICENSE`](./LICENSE) (MIT). O logo, o símbolo e as fotos da Diglion não entram em nenhuma das duas: veja [`MARCA.md`](./MARCA.md).
+O código do repositório tem outra licença: veja [`LICENSE`](./LICENSE) (MIT). O logo, o símbolo, as fotos da Diglion e a fonte Alfabet não entram em nenhuma das duas: veja [`MARCA.md`](./MARCA.md).

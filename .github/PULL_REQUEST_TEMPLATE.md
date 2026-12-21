@@ -13,4 +13,4 @@
 - [ ] Li o [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 - [ ] Item do catálogo: abri o link, ajustei `conferido_em` e rodei `npm run conteudo:conferir`.
 - [ ] Código: `npm run verify` passou.
-- [ ] Não incluí logo, foto, fonte comercial nem segredo (veja o [`MARCA.md`](../MARCA.md)).
+- [ ] Não incluí logo da Diglion, foto, fonte comercial nova nem segredo (veja o [`MARCA.md`](../MARCA.md)).

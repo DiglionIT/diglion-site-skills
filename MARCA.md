@@ -2,7 +2,11 @@
 
 O código deste repositório é MIT e o catálogo é CC BY 4.0. **A marca não.**
 
-O nome **Diglion**, o logo, o logotipo e o símbolo de asterisco (em `apps/web/components/brand/` e nos arquivos que os usam), as fotos da equipe e a fonte Alfabet continuam sendo da Diglion, com todos os direitos reservados. A licença do código não dá permissão de usá-los.
+O nome **Diglion**, o logo, o logotipo e o símbolo de asterisco (em `apps/web/components/brand/` e nos arquivos que os usam) e as fotos da equipe continuam sendo da Diglion, com todos os direitos reservados. A licença do código não dá permissão de usá-los.
+
+## A fonte Alfabet
+
+Os arquivos da fonte **Alfabet** (em `apps/web/app/fonts/`) são de Mateusz Machalski, com todos os direitos reservados, e a Diglion os usa com licença. Eles estão no repositório só para o site da Diglion funcionar, e **a licença MIT deste projeto não cobre a Alfabet**. Quem fizer um fork ou publicar o seu próprio site deve trocá-la por outra fonte ou comprar a licença dela. Veja `apps/web/app/fonts/LEIAME.md`.
 
 ## O que você pode fazer
 
@@ -20,7 +24,6 @@ O nome **Diglion**, o logo, o logotipo e o símbolo de asterisco (em `apps/web/c
 1. Troque os componentes de `apps/web/components/brand/` pelo seu logo.
 2. Ajuste os nomes e textos em `apps/web/lib/copy/` e as cores em `apps/web/app/globals.css`.
 3. Troque a foto da seção de comunidade (se a sua versão tiver uma) e o link do grupo em `conteudo/site.md`.
-
-A fonte Alfabet **não** está no repositório. O site usa a Hanken Grotesk e a Chivo Mono, ambas livres (licença OFL, com os textos em `apps/web/app/fonts/`).
+4. Troque a fonte Alfabet (veja acima) em `apps/web/app/layout.tsx`, `apps/web/lib/imagem-de-compartilhamento.tsx` e `apps/web/next.config.ts`. Fontes livres como a Hanken Grotesk servem.
 
 Dúvidas sobre o uso da marca: abra uma issue neste repositório.

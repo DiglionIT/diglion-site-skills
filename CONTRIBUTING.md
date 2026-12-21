@@ -65,7 +65,7 @@ As regras de cada lado estão em [`docs/engineering/`](./docs/engineering/).
 
 - Cores só por tokens definidos em `apps/web/app/globals.css`: nada de hex, rgb ou tamanho arbitrário no componente (o lint confere).
 - Todo texto de tela fica em `apps/web/lib/copy/`, em português do Brasil.
-- Só as fontes que já estão no projeto, servidas do próprio site, e ícones só do `lucide-react`.
+- Só as fontes que já estão no projeto, servidas do próprio site, e ícones só do `lucide-react`. Não envie arquivos de fontes comerciais.
 - Toda tela tem estado de carregamento, vazio e erro, e funciona por teclado, sem rolagem horizontal em 375 px.
 - Dados só pelo cliente gerado do contrato; a web nunca lê `conteudo/` nem importa a API.
 - Sem GitHub Actions: a verificação é local (`npm run verify`).

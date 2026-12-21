@@ -83,5 +83,6 @@ Qualquer pessoa pode sugerir um item novo, corrigir uma descrição ou melhorar 
 |---|---|
 | Código | [MIT](./LICENSE) |
 | Catálogo (`conteudo/`) | [CC BY 4.0](./LICENSE-CONTEUDO.md) |
-| Fontes Hanken Grotesk e Chivo Mono | OFL 1.1, com os textos em `apps/web/app/fonts/` |
+| Fonte Chivo Mono | OFL 1.1, com o texto em `apps/web/app/fonts/` |
+| Fonte Alfabet | De Mateusz Machalski, direitos reservados, usada com licença pela Diglion. **Não coberta pela MIT:** veja [`MARCA.md`](./MARCA.md) |
 | Nome, logo, símbolo e fotos da Diglion | Todos os direitos reservados: veja [`MARCA.md`](./MARCA.md) |
