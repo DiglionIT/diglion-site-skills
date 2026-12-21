@@ -11,11 +11,11 @@ export function BlocoDeCodigo({
 }) {
   return (
     <div className="flex flex-col gap-3">
-      <pre className="overflow-x-auto rounded-md border border-border bg-card px-4 py-3 text-sm whitespace-pre-wrap break-words">
+      <pre className="superficie overflow-x-auto rounded-2xl border border-border p-6 font-mono text-sm leading-relaxed whitespace-pre-wrap break-words">
         <code>{texto}</code>
       </pre>
       <div className="flex flex-wrap items-center gap-3">
-        <CopiarBotao texto={texto} rotulo={rotulo} copiado={copiado} variante="default" />
+        <CopiarBotao texto={texto} rotulo={rotulo} copiado={copiado} variante="marca" />
       </div>
     </div>
   );

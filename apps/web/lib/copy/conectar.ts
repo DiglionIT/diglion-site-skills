@@ -1,4 +1,5 @@
 export const conectarCopy = {
+  kicker: 'Conector para o Claude',
   title: 'Conectar ao Claude',
   lead: 'Deixe o seu Claude consultar o catálogo e montar a lista do que instalar para o seu projeto, com o motivo de cada item.',
   connector: {
