@@ -19,23 +19,21 @@ export default function Conectar() {
   const { connector, steps, prompt } = conectarCopy;
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border bg-navy text-on-navy">
-        <div aria-hidden className="bg-brilho-deep pointer-events-none absolute inset-0 opacity-80" />
-        <div aria-hidden className="grao pointer-events-none absolute inset-0" />
-        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
+      <section className="border-b border-border">
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
           <div className="flex flex-col items-start gap-6">
-            <RotuloDeSecao tom="navy">{conectarCopy.kicker}</RotuloDeSecao>
+            <RotuloDeSecao>{conectarCopy.kicker}</RotuloDeSecao>
             <h1 className="titulo-display max-w-2xl text-5xl md:text-7xl">{conectarCopy.title}</h1>
-            <p className="max-w-xl text-xl leading-relaxed text-subtitle">{conectarCopy.lead}</p>
+            <p className="max-w-xl text-xl leading-relaxed text-lead">{conectarCopy.lead}</p>
             <Terminal
-              className="mt-4 w-full max-w-xl border-cyan-on-navy/30"
+              className="mt-4 w-full max-w-xl"
               comando={comandoDoConector}
               rotulo={connector.title}
               dica={connector.text}
               botao={{ rotulo: connector.copy, copiado: connector.copied }}
             />
           </div>
-          <ConversaDeExemplo className="border border-cyan-on-navy/20 bg-deep/40 shadow-2xl lg:mt-16" />
+          <ConversaDeExemplo className="lg:mt-16" />
         </div>
       </section>
 
