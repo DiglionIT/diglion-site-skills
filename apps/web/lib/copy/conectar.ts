@@ -1,5 +1,4 @@
 export const conectarCopy = {
-  kicker: 'Conector para o Claude',
   title: 'Conectar ao Claude',
   lead: 'Deixe o seu Claude consultar o catálogo e montar a lista do que instalar para o seu projeto, com o motivo de cada item.',
   connector: {
@@ -7,6 +6,7 @@ export const conectarCopy = {
     text: 'Um comando e o Claude passa a consultar o catálogo da Diglion sozinho.',
     copy: 'Copiar o comando',
     copied: 'Comando copiado',
+    terminal: 'Terminal',
   },
   steps: {
     title: 'Passo a passo',
