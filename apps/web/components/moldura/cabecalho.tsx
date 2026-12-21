@@ -7,7 +7,7 @@ import { MenuCelular } from './menu-celular';
 
 export function Cabecalho() {
   return (
-    <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-border bg-background/75 backdrop-blur-md">
       <div className="relative mx-auto flex h-16 w-full max-w-7xl items-center gap-4 px-5 md:px-8">
         <Logo />
         <nav aria-label={moldura.mainNav} className="ml-auto max-md:hidden">

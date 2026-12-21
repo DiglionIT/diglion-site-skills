@@ -16,7 +16,7 @@ export function CopiarBotao({
   texto: string;
   rotulo?: string;
   copiado?: string;
-  variante?: 'default' | 'outline' | 'ghost';
+  variante?: 'default' | 'outline' | 'ghost' | 'marca' | 'contorno';
 }) {
   const [estado, setEstado] = useState<'parado' | 'copiado' | 'falhou'>('parado');
   const relogio = useRef<ReturnType<typeof setTimeout> | null>(null);

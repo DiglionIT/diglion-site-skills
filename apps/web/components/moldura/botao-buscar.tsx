@@ -9,7 +9,7 @@ export function BotaoBuscar() {
     <button
       type="button"
       onClick={abrirBusca}
-      className="flex h-10 items-center gap-2.5 rounded-md border border-border bg-card pr-2.5 pl-3 text-sm text-muted-foreground transition-colors hover:border-muted-foreground hover:text-foreground xl:min-w-56"
+      className="flex h-10 items-center gap-2.5 rounded-full border border-border-strong bg-transparent pr-2.5 pl-3.5 text-sm text-muted-foreground transition-colors hover:border-foreground hover:text-foreground xl:min-w-56"
     >
       <Search aria-hidden className="size-4" />
       <span className="max-xl:sr-only">{moldura.search}</span>
