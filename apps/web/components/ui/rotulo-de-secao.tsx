@@ -25,7 +25,7 @@ export function RotuloDeSecao({
       <span className={cn('label-mono text-sm font-semibold tracking-widest', cores.texto)}>
         {children}
       </span>
-      <span aria-hidden className={cn('h-px w-24 bg-gradient-to-r to-transparent', cores.linha)} />
+      <span aria-hidden className={cn('h-px w-24 bg-gradient-to-r to-transparent max-sm:hidden', cores.linha)} />
     </p>
   );
 }

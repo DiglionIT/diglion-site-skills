@@ -23,7 +23,7 @@ export default async function Inicio() {
       <section className="relative overflow-hidden border-b border-border">
         <Simbolo className="pointer-events-none absolute -top-16 -right-24 w-xl opacity-25 max-sm:w-96" />
         <div className="relative mx-auto flex w-full max-w-7xl flex-col px-5 pt-20 pb-16 md:px-8 md:pt-32 md:pb-24">
-          <RotuloDeSecao className="animate-surgir">{inicioCopy.kicker}</RotuloDeSecao>
+          <RotuloDeSecao className="animate-surgir max-sm:pr-24">{inicioCopy.kicker}</RotuloDeSecao>
           <h1 className="titulo-display animate-surgir mt-6 max-w-4xl text-5xl [--ordem:1] md:text-7xl">
             {inicioCopy.title}
           </h1>
