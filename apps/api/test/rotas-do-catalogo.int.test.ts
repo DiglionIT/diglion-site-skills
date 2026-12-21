@@ -80,7 +80,7 @@ describe('rotas do catálogo com o conteúdo do repositório', () => {
   });
 
   it('não mostra o item em conferência: 404 com os parecidos', async () => {
-    const response = await ler('detalharItem', '/v1/itens/founder-pack');
+    const response = await ler('detalharItem', '/v1/itens/mermaid');
     expect(response.statusCode).toBe(404);
     expect(response.json().code).toBe('catalogo.item_nao_encontrado');
   });

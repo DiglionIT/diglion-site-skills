@@ -79,7 +79,7 @@ describe('catálogo para a IA ler, com o conteúdo do repositório', () => {
     expect(texto).toContain('### Vou criar um site');
     expect(texto).toContain('Instalar: `npx skills add pbakaus/impeccable`');
     expect(texto).toContain('Usamos na Diglion');
-    expect(texto).not.toContain('Founder Pack');
+    expect(texto).not.toContain('Mermaid');
     expect(texto.endsWith('\n')).toBe(true);
   });
 });

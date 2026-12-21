@@ -18,7 +18,7 @@ kits:
   - id: ideia
     nome: "Vou validar uma ideia de negócio"
     descricao: "Conselho, concorrentes, preço e pitch antes de gastar."
-    itens: [founder-pack, roast-room, open-seo, deck-gallery]
+    itens: [roast-room, open-seo, deck-gallery]
     sinais: [ideia, "negócio", negocio, startup, validar, concorrentes, pitch, empreender, mercado, "preço", preco]
   - id: sozinho
     nome: "Quero o Claude trabalhando sozinho"

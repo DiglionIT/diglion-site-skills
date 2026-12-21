@@ -20,7 +20,7 @@ const IMPLEMENTADAS = [
 ] as const;
 
 const PENDENTES: Readonly<Record<string, readonly string[]>> = {
-  'T27 (inscrição no e-mail)': ['inscreverEmail'],
+  'versão 2 (inscrição no e-mail)': ['inscreverEmail'],
 };
 const IDS_PENDENTES = Object.values(PENDENTES).flat();
 

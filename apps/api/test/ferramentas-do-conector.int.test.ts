@@ -120,7 +120,7 @@ describe('ferramentas do conector com o conteúdo do repositório', () => {
   });
 
   it('detalhar não mostra item em conferência', async () => {
-    const resposta = await chamar(cliente, 'detalhar', { id: 'founder-pack' });
+    const resposta = await chamar(cliente, 'detalhar', { id: 'mermaid' });
     expect(resposta.isError).toBe(true);
   });
 

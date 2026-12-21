@@ -4,7 +4,6 @@ tipo: repositorio
 categorias: [negocios]
 custo: gratis
 link: https://github.com/nateherkai/roast-room
-combina: [founder-pack]
 apelidos: ["decisão", conselho, ideia]
 conferido_em: 2026-12-19
 ---

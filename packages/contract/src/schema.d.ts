@@ -164,7 +164,9 @@ export interface paths {
         put?: never;
         /**
          * Inscreve um e-mail no e-mail da semana
-         * @description Envia o e-mail à lista com confirmação por e-mail. A resposta é a mesma para e-mail novo e repetido, e nada é
+         * @description Versão 2: rota declarada, mas ainda não implementada; no lançamento ela responde 404.
+         *
+         *     Envia o e-mail à lista com confirmação por e-mail. A resposta é a mesma para e-mail novo e repetido, e nada é
          *     duplicado. Só o e-mail e a data do aceite são guardados, no serviço de e-mail.
          */
         post: operations["inscreverEmail"];

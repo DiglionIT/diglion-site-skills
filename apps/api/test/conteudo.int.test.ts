@@ -9,9 +9,9 @@ const hoje = new Date('2026-12-19T12:00:00Z');
 const carregar = () => new FonteEmArquivos({ pasta, hoje: () => hoje }).carregar();
 
 describe('conteúdo do repositório', () => {
-  it('sobe com 73 itens, 9 categorias e 5 kits, sem nenhum erro', async () => {
+  it('sobe com 72 itens, 9 categorias e 5 kits, sem nenhum erro', async () => {
     const catalogo = await carregar();
-    expect(catalogo.itens.length + catalogo.escondidos.length).toBe(73);
+    expect(catalogo.itens.length + catalogo.escondidos.length).toBe(72);
     expect(catalogo.categorias).toHaveLength(9);
     expect(catalogo.kits).toHaveLength(5);
     expect(catalogo.avisosDeVencimento).toEqual([]);
@@ -19,7 +19,7 @@ describe('conteúdo do repositório', () => {
 
   it('mostra só os itens com link https; o que está em conferência fica de fora', async () => {
     const catalogo = await carregar();
-    expect(catalogo.escondidos.map((item) => item.id)).toEqual(['founder-pack', 'mermaid']);
+    expect(catalogo.escondidos.map((item) => item.id)).toEqual(['mermaid']);
     expect(catalogo.itens.every((item) => item.link?.startsWith('https://'))).toBe(true);
   });
 
