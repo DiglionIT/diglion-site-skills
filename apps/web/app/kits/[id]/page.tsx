@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ListaDeItens } from '@/components/item/lista-de-itens';
 import { AcoesDoKit } from '@/components/kit/acoes-do-kit';
-import { LuzDaMarca } from '@/components/marca/luz-da-marca';
 import { RotuloDeSecao } from '@/components/ui/rotulo-de-secao';
 import { itemCopy, kitsCopy } from '@/lib/copy/catalogo';
 import { abrirKit } from '@/lib/http/catalogo';
@@ -30,7 +29,6 @@ export default async function PaginaDoKit({ params }: { params: Promise<{ id: st
   return (
     <>
     <section className="relative overflow-hidden border-b border-border">
-      <LuzDaMarca />
       <div className="relative mx-auto w-full max-w-7xl px-5 pt-10 pb-14 md:px-8 md:pt-16 md:pb-20">
       <nav
         aria-label={kitsCopy.breadcrumb}

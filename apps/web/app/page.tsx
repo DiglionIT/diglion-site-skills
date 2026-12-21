@@ -1,7 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Simbolo } from '@/components/brand/simbolo';
-import { LuzDaMarca } from '@/components/marca/luz-da-marca';
 import { BuscaGrande } from '@/components/busca-grande';
 import { GradeDeCategorias } from '@/components/inicio/grade-de-categorias';
 import { ListaDeKits } from '@/components/inicio/lista-de-kits';
@@ -22,7 +21,6 @@ export default async function Inicio() {
     <>
       <RolarParaAncora />
       <section className="relative overflow-hidden border-b border-border">
-        <LuzDaMarca />
         <Simbolo className="pointer-events-none absolute -top-16 -right-24 w-xl opacity-10 max-sm:w-96" />
         <div className="relative mx-auto flex w-full max-w-7xl flex-col px-5 pt-20 pb-16 md:px-8 md:pt-32 md:pb-24">
           <RotuloDeSecao className="animate-surgir">{inicioCopy.kicker}</RotuloDeSecao>
