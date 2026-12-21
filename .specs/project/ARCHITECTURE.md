@@ -288,4 +288,4 @@ Os mesmos tipos de teste do Prospector; só o Testcontainers fica de fora, porqu
 - **SDK MCP no Fastify.** Não está confirmado se o transporte HTTP do SDK MCP em TypeScript se pluga numa rota do Fastify só com as requisições cruas do Node. Conferir na documentação oficial, na T24.
 - **Proxy e DNS.** O endereço público manda `/mcp`, `/llms.txt`, `/catalogo.json` e `/v1` para a API, e o resto para a web. Falta confirmar qual proxy a VPS Oracle já usa (Caddy ou nginx) e criar a entrada de DNS de `skills` (P2).
 - **Resend.** Não está confirmado se o plano da Diglion inclui listas de contatos (Audiences) nem quantos contatos cabem (T27).
-- **Licença das fontes.** Falta confirmar a licença de uso web da Alfabet e da Chivo Mono; o site da Diglion já usa as duas, então provavelmente está coberto.
+- **Licença das fontes.** Resolvido: a Alfabet é comercial (direitos reservados) e saiu do repositório aberto, que usa Hanken Grotesk e Chivo Mono, ambas OFL, com as licenças junto dos arquivos.

@@ -13,7 +13,7 @@ const CIANO = '#82e0f9';
 const CLARO = '#f5f7f7';
 const SUAVE = '#bed7ff';
 
-export const arquivoDaFonte = './app/fonts/Alfabet-Bold.otf';
+export const arquivoDaFonte = './app/fonts/HankenGrotesk-700.woff';
 
 async function carregarFonte(): Promise<Buffer> {
   return readFile(join(process.cwd(), arquivoDaFonte));
@@ -41,7 +41,7 @@ export async function imagemDeCompartilhamento({
         padding: 72,
         background: FUNDO,
         color: CLARO,
-        fontFamily: 'Alfabet',
+        fontFamily: 'Hanken Grotesk',
         position: 'relative',
       }}
     >
@@ -66,6 +66,6 @@ export async function imagemDeCompartilhamento({
       </div>
       <div style={{ display: 'flex', fontSize: 30 }}>{appCopy.name}</div>
     </div>,
-    { ...tamanhoDaImagem, fonts: [{ name: 'Alfabet', data: fonte, weight: 700, style: 'normal' }] },
+    { ...tamanhoDaImagem, fonts: [{ name: 'Hanken Grotesk', data: fonte, weight: 700, style: 'normal' }] },
   );
 }

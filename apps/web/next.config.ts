@@ -8,8 +8,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   agentRules: false,
   outputFileTracingIncludes: {
-    '/opengraph-image': ['./app/fonts/Alfabet-Bold.otf'],
-    '/itens/[id]/opengraph-image': ['./app/fonts/Alfabet-Bold.otf'],
+    '/opengraph-image': ['./app/fonts/HankenGrotesk-700.woff'],
+    '/itens/[id]/opengraph-image': ['./app/fonts/HankenGrotesk-700.woff'],
   },
 };
 
