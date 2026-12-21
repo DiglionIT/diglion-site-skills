@@ -1,4 +1,5 @@
 export const inicioCopy = {
+  kicker: 'Curadoria Diglion para o Claude',
   title: 'O que você vai fazer?',
   lead: 'Escolha uma tarefa e leve o que instalar, explicado em linguagem simples, com o link e o comando prontos.',
   searchPlaceholder: 'Buscar por nome, tarefa ou apelido',
