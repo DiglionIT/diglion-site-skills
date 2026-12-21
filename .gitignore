@@ -12,6 +12,3 @@ test-results/
 *.tsbuildinfo
 .claude/settings.local.json
 apps/web/AGENTS.md
-
-# Fonte comercial da marca: nunca versionar.
-apps/web/app/fonts/Alfabet*

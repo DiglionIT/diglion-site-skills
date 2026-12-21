@@ -35,9 +35,9 @@ Na T4 esses tokens são mapeados para as variáveis do shadcn (`--background`, `
 
 ## 3. Tipografia
 
-- **Hanken Grotesk** (400, 500, 600 e 700): títulos e texto corrido, em caixa normal. É a fonte livre (OFL) que substitui a Alfabet no repositório aberto; a Alfabet é comercial e fica fora dele.
+- **Alfabet** (400, 500, 600 e 700): títulos e texto corrido, em caixa normal.
 - **Chivo Mono** (400 e 500): rótulos, kickers, contagens, numeração e atalhos de teclado. **Sempre maiúsculas**, com `letter-spacing` entre 0,05em e 0,12em.
-- As fontes são servidas do próprio site (`font-display: swap`); **nenhuma fonte de fora** (Inter, Geist e similares).
+- As fontes são servidas do próprio site (`font-display: swap`); **nenhuma fonte de fora** (Inter, Geist, Hanken e similares).
 - Pendência: confirmar a licença de uso web das duas (Q-10 no STATE.md).
 
 ## 4. Forma e componentes

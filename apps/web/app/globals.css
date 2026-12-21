@@ -79,7 +79,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-principal), 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: var(--font-alfabet), 'Helvetica Neue', Arial, sans-serif;
   --font-mono: var(--font-chivo-mono), ui-monospace, Menlo, monospace;
 
   --color-background: var(--background);

@@ -85,7 +85,7 @@ Todas as outras features dependem de uma base executável: monorepo com a stack 
 
 **Acceptance Criteria:**
 
-1. WHEN a web carrega THEN SHALL usar Hanken Grotesk (títulos e corpo) e Chivo Mono (rótulos) servidas do próprio site, o logo e o símbolo da Diglion, o azul `#0C67F0`, o ciano `#82E0F9` e o fundo `#08090A`.
+1. WHEN a web carrega THEN SHALL usar Alfabet (títulos e corpo) e Chivo Mono (rótulos) servidas do próprio site, o logo e o símbolo da Diglion, o azul `#0C67F0`, o ciano `#82E0F9` e o fundo `#08090A`.
 2. WHEN a página é aberta pela primeira vez THEN o tema escuro SHALL ser o padrão, com o tema claro completo disponível.
 3. WHEN a página de teste da base é aberta THEN SHALL mostrar as cores, as fontes e o logo nos dois temas, sem nenhuma fonte de fora (Inter, Geist ou Hanken).
 4. WHEN um componente é escrito THEN SHALL usar só os tokens de `globals.css` (nenhum hex, raio ou espaçamento solto).

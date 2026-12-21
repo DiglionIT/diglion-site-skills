@@ -12,7 +12,7 @@ Regras de `apps/web`. Toda tarefa obedece.
 ## Design system
 1. Nenhum hex, rgb, hsl ou oklch em componente: só tokens, definidos em `app/globals.css`.
 2. Nenhum raio, espaçamento ou tamanho arbitrário (`rounded-[7px]`, `p-[13px]`).
-3. Só as fontes Hanken Grotesk e Chivo Mono, ambas livres (licença OFL), servidas do próprio site. Nada de Inter, Geist e similares. A Alfabet, fonte comercial da marca Diglion, não entra no repositório.
+3. Só as fontes Alfabet e Chivo Mono, servidas do próprio site. Nada de Inter, Geist ou Hanken.
 4. Ícones só do `lucide-react`.
 5. Estado nunca só por cor: texto ou ícone junto.
 6. Componente novo só se não houver equivalente em `components/ui`; variação vira `variant`.

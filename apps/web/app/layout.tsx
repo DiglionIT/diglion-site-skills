@@ -10,14 +10,14 @@ import { enderecoDoSite } from '@/lib/config/site';
 import { moldura } from '@/lib/copy/moldura';
 import './globals.css';
 
-const hanken = localFont({
+const alfabet = localFont({
   src: [
-    { path: './fonts/HankenGrotesk-400.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/HankenGrotesk-500.woff2', weight: '500', style: 'normal' },
-    { path: './fonts/HankenGrotesk-600.woff2', weight: '600', style: 'normal' },
-    { path: './fonts/HankenGrotesk-700.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/Alfabet-Regular.otf', weight: '400', style: 'normal' },
+    { path: './fonts/Alfabet-Medium.otf', weight: '500', style: 'normal' },
+    { path: './fonts/Alfabet-SemiBold.otf', weight: '600', style: 'normal' },
+    { path: './fonts/Alfabet-Bold.otf', weight: '700', style: 'normal' },
   ],
-  variable: '--font-principal',
+  variable: '--font-alfabet',
   display: 'swap',
 });
 
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="pt-BR"
       data-theme="dark"
-      className={`${hanken.variable} ${chivoMono.variable}`}
+      className={`${alfabet.variable} ${chivoMono.variable}`}
       suppressHydrationWarning
     >
       <body className="flex min-h-dvh flex-col">

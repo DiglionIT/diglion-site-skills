@@ -4,7 +4,7 @@ export const marcaCopy = {
   colors: 'Cores',
   fonts: 'Fontes',
   logo: 'Logo',
-  sample: 'Pesos da Hanken Grotesk',
+  sample: 'Pesos da Alfabet',
   mono: 'Rótulo em Chivo Mono',
   toggle: 'Trocar tema',
   dark: 'Escuro',
