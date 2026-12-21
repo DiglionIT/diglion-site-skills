@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-12-19
-**Current Work:** Specs completas (6 features, 32 tarefas, 0 concluídas). **Próximo passo: T1** (monorepo e controle por specs, feature `01-base`). Aguarda a aprovação do desenho v2 pelo dono do produto e os pré-requisitos P2 a P5 nas tarefas que dependem deles. Retomada: ver `.specs/HANDOFF.md`.
+**Last Updated:** 2026-12-20
+**Current Work:** 26 tarefas prontas; falta a T14 (conferência manual), a T30 (jornadas), a T31 (publicar, fase do deploy com o Gabriel) e a T32 (aceite do dono). O e-mail da semana (T27, T29) saiu do lançamento (AD-022). Retomada: ver `.specs/HANDOFF.md`.
 
 ---
 
@@ -14,8 +14,8 @@ Nenhum é tarefa de código. Cada um bloqueia só a tarefa indicada.
 | P1 | Criar o repositório no GitHub (privado até o lançamento) | Dono do produto | T1 | Resolvido: `DiglionIT/diglion-site-skills` existe (o desenho previa `diglion-skills`; o nome ficou como foi criado) |
 | P2 | Entrada de DNS `skills.diglion.com.br` para a VPS Oracle e dizer qual proxy ela usa | Responsável pela infraestrutura | T31 | Pendente |
 | P3 | Link do grupo da Comunidade Diglion (ver Q-08) | Dono do produto | Só o botão; sem link ele some (T28) | Pendente |
-| P4 | Lista ("Audience") no Resend da Diglion e a chave de envio no cofre do servidor | Dono do produto ou infraestrutura | T27 | Pendente |
-| P5 | Repositório do Founder Pack: achar o oficial ou tirar o item do lançamento (Q-07) | Dono do produto | T14 | Pendente |
+| P4 | Lista ("Audience") no Resend da Diglion e a chave de envio no cofre do servidor | Dono do produto ou infraestrutura | T27 (adiada para a versão 2, AD-022) | Adiado |
+| P5 | Repositório do Founder Pack: achar o oficial ou tirar o item do lançamento (Q-07) | Dono do produto | T14 | Resolvido em 2026-12-20: fora do lançamento (AD-023) |
 
 **Extra (não numerado no plano):** levar para o repositório, ou indicar onde estão, o material de origem usado nas tarefas T4 e T9: fontes Alfabet e Chivo Mono, logo e símbolo (T4) e os dados do protótipo aprovado (`dados.js`, com os 73 itens, 9 categorias e 5 kits; T9). Bloqueia T4 e T9.
 
@@ -100,7 +100,7 @@ Nenhum é tarefa de código. Cada um bloqueia só a tarefa indicada.
 
 ## Blockers
 
-Nenhum bloqueio ativo. P2 a P5 e o material de origem (extra) só bloqueiam as tarefas indicadas.
+Nenhum bloqueio ativo. Tudo o que depende do Gabriel (P2, DNS e proxy) fica para a fase do deploy. P2 a P5 e o material de origem (extra) só bloqueiam as tarefas indicadas.
 
 ### AD-014: Forma do JSON da API (2026-12-19)
 
@@ -133,3 +133,11 @@ Nenhum bloqueio ativo. P2 a P5 e o material de origem (extra) só bloqueiam as t
 ### AD-021: Conector com o SDK oficial 2.x, sem estado (2026-12-19)
 
 **Decision:** `@modelcontextprotocol/server` 2.6.0 (conferido em ts.sdk.modelcontextprotocol.io/v2, que é a linha estável; o pacote `@modelcontextprotocol/sdk` 1.x só recebe correções) e `@modelcontextprotocol/client` 2.6.0 só nos testes. `createMcpHandler` cria um `McpServer` novo a cada chamada, e a rota `POST /mcp` converte a requisição do Fastify em `Request` web e devolve a resposta do `handler.fetch`, então helmet, id de requisição e erros padrão continuam valendo. Sem sessão, sem login, limite próprio (`MCP_RATE_LIMIT_MAX`, 60 por minuto por endereço). O SDK não valida Host nem Origin: não há cookie nem credencial a roubar, e a rota só lê. **Reason:** o desenho de 1.x com `StreamableHTTPServerTransport` exigia `reply.hijack()` e perdia os cabeçalhos do Fastify. **Atenção:** o limite é por IP, então `TRUST_PROXY` precisa estar certo atrás do proxy (T31). Revisão de segurança da T24: entrada validada pelo SDK com zod, texto da pessoa fora dos logs, erros 5xx sem detalhe, corpo limitado a 64 KB.
+
+### AD-022: Lançamento sem o e-mail da semana (2026-12-20)
+
+**Decision:** a primeira versão sai só com o grupo do WhatsApp; T27 (inscrição) e T29 (formulário) e os requisitos NEWS-01 e NEWS-02 ficam adiados para a versão 2, e COM-01 passa a valer só com a opção do grupo. T30 passa a depender da T28 no lugar da T29. P4 (Resend) deixa de bloquear o lançamento. **Reason:** o Resend não tem confirmação por e-mail nativa; confirmar exigiria um e-mail e uma rota nossos com link assinado, e a pressa é publicar. **Rota:** `POST /v1/inscricoes` continua no contrato, marcada como "Versão 2" na descrição (`inscreverEmail` em `PENDENTES`); no lançamento ela responde 404.
+
+### AD-023: Founder Pack fora do lançamento (2026-12-20)
+
+**Decision:** o Founder Pack não entra na primeira versão (P5 resolvido). O arquivo `conteudo/itens/founder-pack.md` foi apagado e saiu do kit "ideia" e do `combina` do Roast Room; o catálogo passa a ter 72 itens (o Mermaid segue em conferência, sem link). **Reason:** o repositório oficial não foi achado e nenhum item vai ao ar sem link testado (CAT-05). 

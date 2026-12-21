@@ -11,11 +11,11 @@
 ### Phase 1: Conferência e publicação (Sequential)
 
 ```
-T23, T26, T29, T9 → T30 ─┐
+T23, T26, T28, T9 → T30 ─┐
                   T14 ───┴→ T31 → T32
 ```
 
-(T9 e T14 são da feature 02-catalogo; T23 da 03-site; T26 da 04-conector; T29 da 05-comunidade. T31 também espera o pré-requisito P2.)
+(T9 e T14 são da feature 02-catalogo; T23 da 03-site; T26 da 04-conector; T28 da 05-comunidade. T31 também espera o pré-requisito P2. O formulário de e-mail, T29, saiu do lançamento: AD-022.)
 
 ---
 
@@ -31,7 +31,7 @@ T23, T26, T29, T9 → T30 ─┐
 
 Cada um roda no computador (1440) e no celular (375), nos temas claro e escuro.
 **Where:** `apps/web/e2e/jornadas.spec.ts`, `docker-compose.yml`
-**Depends on:** T23, T26, T29, T9
+**Depends on:** T23, T26, T28, T9
 **Requirement:** NAV-07, LAN-02
 **Tools:** MCP: NONE · Skill: NONE
 **Done when:**
@@ -86,7 +86,7 @@ Cada um roda no computador (1440) e no celular (375), nos temas claro e escuro.
 
 | Tarefa | Depende de | Fluxo | Ok |
 |---|---|---|---|
-| T30 | T23, T26, T29, T9 | junta os quatro | sim |
+| T30 | T23, T26, T28, T9 | junta os quatro | sim |
 | T31 | T30, T14, P2 | depois de T30 e T14 (P2 é pré-requisito da Diglion) | sim |
 | T32 | T31 | último | sim |
 

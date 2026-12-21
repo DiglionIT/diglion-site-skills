@@ -13,7 +13,7 @@
 - **Pronto para usar:** cada item traz o que faz em uma frase, quando usar, o custo, o link e, quando é skill, o comando de instalação com botão Copiar.
 - **Conectável ao Claude:** `/llms.txt`, `/catalogo.json` e um conector MCP remoto, só de leitura e sem login, para o Claude recomendar o que serve ao projeto da pessoa.
 - **Comunidade sem travar o uso:** grupo da Comunidade Diglion no WhatsApp e e-mail das 3 skills da semana, ambos opcionais.
-- **Catálogo de saída:** 73 itens, 9 categorias e 5 kits prontos, todos com link e comando testados antes do lançamento.
+- **Catálogo de saída:** 72 itens, 9 categorias e 5 kits prontos, todos com link e comando testados antes do lançamento.
 
 ## Os quatro caminhos do usuário
 
@@ -44,7 +44,7 @@ Mesma stack e mesmo jeito de trabalhar do Diglion Prospector, sem banco de dados
 
 **v1 (MVP) inclui:**
 
-- Catálogo com os 73 itens, 9 categorias por tarefa e 5 kits, com conferência dos dados ao subir
+- Catálogo com os 72 itens, 9 categorias por tarefa e 5 kits, com conferência dos dados ao subir
 - Página inicial, página da categoria (filtros de tipo, custo e "Usamos na Diglion"), página do item, kits, busca instantânea e endereço próprio em cada página
 - Meu kit sem login (fica no navegador), com "Instalar tudo" e prompt para o Claude
 - Página Conectar ao Claude, `/llms.txt`, `/catalogo.json` e conector MCP com seis ferramentas (`listar_categorias`, `buscar`, `detalhar`, `listar_kits`, `abrir_kit`, `recomendar`)
