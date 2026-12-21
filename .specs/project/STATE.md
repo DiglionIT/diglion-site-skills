@@ -28,7 +28,7 @@ Nenhum é tarefa de código. Cada um bloqueia só a tarefa indicada.
 | Q-07 | Os links e comandos que faltam conferir: o repositório do Founder Pack (licença MIT, repositório oficial não achado) e cada comando `npx skills add` | Nenhum item vai ao ar sem link e comando testados (CAT-05); o que falhar sai do lançamento | T14 |
 | Q-08 | Link e formato da comunidade | Sugestão: uma "Comunidade" do WhatsApp com um grupo de avisos (só a Diglion posta a skill da semana) e um grupo de conversa. O site usa um link só (COM-06) | T28 |
 | Q-09 | Quem modera o grupo | Sugestão: alguém da casa responde dúvidas uma vez por dia; regras fixadas (sem spam, sem venda) | Fora do código |
-| Q-10 | Licença de uso web da Alfabet e da Chivo Mono | O site da Diglion já usa as duas; provavelmente está coberto | T4 |
+| Q-10 | Licença de uso web da Alfabet e da Chivo Mono | Decidido em 21/12: a Alfabet fica, e o dono afirma ter a licença; aviso de que não é MIT em MARCA.md e em app/fonts/LEIAME.md | T4 |
 | Q-11 | O plano do Resend da Diglion inclui listas de contatos? Quantos contatos cabem? | Em aberto: a documentação agora fala em Segments, não define o limite do plano nem o e-mail repetido, e não tem confirmação por e-mail nativa; precisa da conta (P4) | T27 |
 | Q-12 | O transporte HTTP do SDK do MCP em TypeScript se pluga numa rota do Fastify só com as requisições cruas do Node? | Respondida na T24: sim, pelo `createMcpHandler` do SDK 2.x, sem as requisições cruas (AD-021) | T24 |
 | Q-13 | Qual proxy a VPS Oracle usa (Caddy ou nginx)? | Resolvido junto com P2 | T31 |

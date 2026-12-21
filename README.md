@@ -4,7 +4,8 @@ Site aberto da Diglion que organiza, por tarefa, as melhores skills, repositóri
 
 - **Endereço:** `skills.diglion.com.br` (no ar a partir da feature `06-lancamento`)
 - **Catálogo de saída:** 72 itens, 9 categorias por tarefa e 5 kits prontos
-- **Aberto:** sem login. A comunidade (grupo do WhatsApp) e o e-mail das 3 skills da semana são opcionais.
+- **Aberto:** sem login. A comunidade Shapers (grupo do WhatsApp) e o e-mail das 3 skills da semana são opcionais.
+- **Contribua:** sugerir ou corrigir um item do catálogo é editar um arquivo de texto. Veja o [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 ## Os quatro caminhos
 
@@ -71,3 +72,17 @@ claude mcp add --transport http diglion-skills https://skills.diglion.com.br/mcp
 ```
 
 Sem instalar nada, o catálogo também pode ser lido pelo link: `https://skills.diglion.com.br/llms.txt` (lista completa em `/catalogo.json`).
+
+## Contribuir
+
+Qualquer pessoa pode sugerir um item novo, corrigir uma descrição ou melhorar o código. O passo a passo, as regras do catálogo e o jeito de abrir um pull request estão em [`CONTRIBUTING.md`](./CONTRIBUTING.md). Participar significa seguir o [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md). Vulnerabilidades vão pelo caminho privado do [`SECURITY.md`](./SECURITY.md).
+
+## Licenças
+
+| O quê | Licença |
+|---|---|
+| Código | [MIT](./LICENSE) |
+| Catálogo (`conteudo/`) | [CC BY 4.0](./LICENSE-CONTEUDO.md) |
+| Fonte Chivo Mono | OFL 1.1, com o texto em `apps/web/app/fonts/` |
+| Fonte Alfabet | De Mateusz Machalski, direitos reservados, usada com licença pela Diglion. **Não coberta pela MIT:** veja [`MARCA.md`](./MARCA.md) |
+| Nome, logo, símbolo e fotos da Diglion | Todos os direitos reservados: veja [`MARCA.md`](./MARCA.md) |
