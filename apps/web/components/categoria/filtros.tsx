@@ -25,10 +25,10 @@ function Chip({ href, ativo, children }: { href: string; ativo: boolean; childre
       scroll={false}
       aria-current={ativo ? 'true' : undefined}
       className={cn(
-        'inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm transition-colors',
+        'inline-flex h-10 items-center gap-1.5 rounded-full border px-4 text-sm transition-colors',
         ativo
           ? 'border-foreground bg-foreground font-medium text-background'
-          : 'border-border text-muted-foreground hover:border-muted-foreground hover:text-foreground',
+          : 'border-border-strong text-foreground hover:border-foreground',
       )}
     >
       {children}
@@ -45,7 +45,7 @@ export function Filtros({ base, ativos }: { base: string; ativos: FiltrosAtivos 
         aria-label={categoriaCopy.type}
         className="flex flex-wrap items-center gap-2"
       >
-        <span className="label-mono mr-1 text-xs text-muted-foreground">{categoriaCopy.type}</span>
+        <span className="label-marca mr-2 w-14 text-xs text-muted-foreground">{categoriaCopy.type}</span>
         {(Object.keys(tipos) as Tipo[]).map((tipo) => (
           <Chip
             key={tipo}
@@ -61,7 +61,7 @@ export function Filtros({ base, ativos }: { base: string; ativos: FiltrosAtivos 
         aria-label={categoriaCopy.cost}
         className="flex flex-wrap items-center gap-2"
       >
-        <span className="label-mono mr-1 text-xs text-muted-foreground">{categoriaCopy.cost}</span>
+        <span className="label-marca mr-2 w-14 text-xs text-muted-foreground">{categoriaCopy.cost}</span>
         {(Object.keys(custos) as Custo[]).map((custo) => (
           <Chip
             key={custo}

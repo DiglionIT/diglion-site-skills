@@ -18,11 +18,11 @@ export function FichaDoItem({
 }) {
   const nomes = item.categorias.map((id) => categorias.find((c) => c.id === id));
   return (
-    <section aria-labelledby="ficha" className="rounded-lg border border-border bg-card p-5">
-      <h2 id="ficha" className="mb-4 text-sm font-medium text-muted-foreground">
+    <section aria-labelledby="ficha" className="superficie rounded-2xl border border-border p-6">
+      <h2 id="ficha" className="label-marca mb-5 text-xs text-muted-foreground">
         {itemPagina.fact}
       </h2>
-      <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-3 text-sm">
+      <dl className="grid grid-cols-[auto_minmax(0,1fr)] text-sm [&>*]:border-t [&>*]:border-border [&>*]:py-3 [&>dt]:pr-6">
         <dt className="text-muted-foreground">{itemPagina.type}</dt>
         <dd>{tipos[item.tipo]}</dd>
         <dt className="text-muted-foreground">{itemPagina.cost}</dt>
@@ -48,7 +48,7 @@ export function FichaDoItem({
         href={item.link}
         rel="noopener noreferrer"
         target="_blank"
-        className={`${buttonVariants({ variant: 'outline' })} mt-5 w-full`}
+        className={`${buttonVariants({ variant: 'contorno' })} mt-6 w-full`}
       >
         {itemPagina.open[item.tipo]}
         <ExternalLink aria-hidden />

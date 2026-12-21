@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ListaDeItens } from '@/components/item/lista-de-itens';
 import { AcoesDoKit } from '@/components/kit/acoes-do-kit';
+import { LuzDaMarca } from '@/components/marca/luz-da-marca';
+import { RotuloDeSecao } from '@/components/ui/rotulo-de-secao';
 import { itemCopy, kitsCopy } from '@/lib/copy/catalogo';
 import { abrirKit } from '@/lib/http/catalogo';
 import { metadadosDaPagina } from '@/lib/metadata';
@@ -26,10 +28,13 @@ export default async function PaginaDoKit({ params }: { params: Promise<{ id: st
   if (kit === null) notFound();
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-5 py-10 md:px-8 md:py-16">
+    <>
+    <section className="relative overflow-hidden border-b border-border">
+      <LuzDaMarca />
+      <div className="relative mx-auto w-full max-w-7xl px-5 pt-10 pb-14 md:px-8 md:pt-16 md:pb-20">
       <nav
         aria-label={kitsCopy.breadcrumb}
-        className="mb-5 flex gap-2 text-sm text-muted-foreground"
+        className="mb-12 flex gap-2 text-sm text-muted-foreground"
       >
         <Link href="/" className="hover:text-foreground">
           {kitsCopy.home}
@@ -41,15 +46,17 @@ export default async function PaginaDoKit({ params }: { params: Promise<{ id: st
         <span aria-hidden>/</span>
         <span aria-current="page">{kit.nome}</span>
       </nav>
-      <h1 className="max-w-3xl text-4xl leading-tight font-semibold tracking-tight text-balance md:text-5xl">
-        {kit.nome}
-      </h1>
-      <p className="mt-3 max-w-xl text-lg text-muted-foreground">{kit.descricao}</p>
-      <p className="label-mono mt-4 text-xs text-accent-cyan">{itemCopy.total(kit.total)}</p>
+      <RotuloDeSecao>{`${kitsCopy.kitLabel} · ${itemCopy.total(kit.total)}`}</RotuloDeSecao>
+      <h1 className="titulo-display mt-6 max-w-4xl text-5xl md:text-7xl">{kit.nome}</h1>
+      <p className="mt-6 max-w-xl text-xl leading-relaxed text-lead">{kit.descricao}</p>
 
-      <div className="mt-8">
+      <div className="mt-10">
         <AcoesDoKit itens={kit.itens} />
       </div>
+      </div>
+    </section>
+    <div className="mx-auto w-full max-w-7xl px-5 py-14 md:px-8 md:py-20">
+      <h2 className="titulo-display text-3xl md:text-4xl">{kitsCopy.stepsLabel}</h2>
 
       {kit.itens.length === 0 ? (
         <p className="mt-8 text-muted-foreground">{kitsCopy.empty}</p>
@@ -57,5 +64,6 @@ export default async function PaginaDoKit({ params }: { params: Promise<{ id: st
         <ListaDeItens itens={kit.itens} rotulo={kitsCopy.stepsLabel} ordenada />
       )}
     </div>
+    </>
   );
 }

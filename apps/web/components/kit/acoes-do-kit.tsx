@@ -19,12 +19,12 @@ export function AcoesDoKit({ itens }: { itens: ItemResumo[] }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="button" onClick={() => meuKit.guardar(ids)} disabled={todosGuardados}>
+        <Button type="button" variant="marca" onClick={() => meuKit.guardar(ids)} disabled={todosGuardados}>
           {todosGuardados ? <Check aria-hidden /> : <Plus aria-hidden />}
           {todosGuardados ? kitsCopy.savedAll : kitsCopy.saveAll}
         </Button>
         {instalacao === '' ? null : (
-          <CopiarBotao texto={instalacao} rotulo={kitsCopy.copyInstall} />
+          <CopiarBotao texto={instalacao} rotulo={kitsCopy.copyInstall} variante="contorno" />
         )}
         {todosGuardados ? (
           <Link href="/meu-kit" className={buttonVariants({ variant: 'ghost' })}>

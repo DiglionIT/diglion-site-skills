@@ -12,6 +12,7 @@ export function GuardarBotao({ id, nome }: { id: string; nome: string }) {
     <Button
       type="button"
       variant="outline"
+      className="rounded-full px-5"
       aria-pressed={guardado}
       aria-label={`${guardado ? meuKitCopy.saved : meuKitCopy.save}: ${nome}`}
       onClick={() => meuKit.alternar(id)}

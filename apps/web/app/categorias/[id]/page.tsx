@@ -63,7 +63,7 @@ export default async function Categoria({
     <div className="mx-auto w-full max-w-7xl px-5 py-10 md:px-8 md:py-16">
       <nav
         aria-label={categoriaCopy.breadcrumb}
-        className="mb-5 flex gap-2 text-sm text-muted-foreground"
+        className="mb-12 flex gap-2 text-sm text-muted-foreground"
       >
         <Link href="/" className="hover:text-foreground">
           {categoriaCopy.home}
@@ -71,16 +71,14 @@ export default async function Categoria({
         <span aria-hidden>/</span>
         <span aria-current="page">{categoria.nome}</span>
       </nav>
-      <h1 className="max-w-3xl text-4xl leading-tight font-semibold tracking-tight text-balance md:text-5xl">
-        {categoria.nome}
-      </h1>
-      <p className="mt-3 max-w-xl text-lg text-muted-foreground">{categoria.descricao}</p>
+      <h1 className="titulo-display max-w-4xl text-5xl md:text-7xl">{categoria.nome}</h1>
+      <p className="mt-6 max-w-xl text-xl leading-relaxed text-lead">{categoria.descricao}</p>
 
-      <div className="mt-8">
+      <div className="mt-12 border-t border-border pt-6">
         <Filtros base={base} ativos={ativos} />
       </div>
 
-      <p role="status" className="mt-6 text-sm text-muted-foreground">
+      <p role="status" className="label-marca mt-10 text-xs text-accent-cyan">
         {itemCopy.total(resultado.total)}
       </p>
 

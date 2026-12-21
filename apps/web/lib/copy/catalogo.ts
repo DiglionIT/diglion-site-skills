@@ -73,6 +73,7 @@ export const kitsCopy = {
   home: 'Início',
   kits: 'Kits',
   stepsLabel: 'Itens do kit, em ordem de uso',
+  kitLabel: 'Kit',
   saveAll: 'Guardar todos',
   savedAll: 'Guardado no Meu kit',
   copyInstall: 'Copiar a instalação',
