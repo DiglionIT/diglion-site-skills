@@ -68,7 +68,7 @@ As regras de cada lado estão em [`docs/engineering/`](./docs/engineering/).
 - Só as fontes que já estão no projeto, servidas do próprio site, e ícones só do `lucide-react`. Não envie arquivos de fontes comerciais.
 - Toda tela tem estado de carregamento, vazio e erro, e funciona por teclado, sem rolagem horizontal em 375 px.
 - Dados só pelo cliente gerado do contrato; a web nunca lê `conteudo/` nem importa a API.
-- Sem GitHub Actions: a verificação é local (`npm run verify`).
+- O GitHub Actions repete a verificação no pull request, mas rode `npm run verify` antes de enviar.
 
 ### Commits
 
@@ -83,7 +83,7 @@ Escopos: `repo`, `api`, `web`, `contract`, `catalogo`, `mcp`, `comunidade`, `con
 
 ## 3. O que acontece com o seu pull request
 
-Quem mantém o projeto lê, roda o `npm run verify` e responde. Só a equipe da Diglion faz merge em `main` e publica o site. Se o pedido mudar o jeito do produto (uma tela nova, uma categoria nova), o mais provável é pedirmos uma conversa na issue antes.
+O GitHub Actions roda o `npm run verify` e as jornadas no navegador (`npm run test:jornadas`). Quem mantém o projeto lê e responde. Só a equipe da Diglion faz merge em `main` e publica o site. Se o pedido mudar o jeito do produto (uma tela nova, uma categoria nova), o mais provável é pedirmos uma conversa na issue antes.
 
 ## Conduta e segurança
 

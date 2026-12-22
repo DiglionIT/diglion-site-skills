@@ -25,4 +25,8 @@ Refs: <feature> <Tn>
 3. Um commit e `git push` de `develop`.
 
 ## Esteira
-Sem GitHub Actions por ora: a verificação é local (`npm run verify` e os hooks do git, a partir da T6). Merge, pull request para `main` e publicação são decisões humanas.
+- No computador: `npm run verify` e os hooks do git.
+- No GitHub (`.github/workflows/ci.yml`), em cada pull request e push em `main`: `verify` (`npm run verify`, com gitleaks) e `jornadas` (`npm run test:jornadas`, pilha em Docker e navegador). Sem segredos e só com permissão de leitura.
+- Não há deploy automático: publicar é manual (`deploy/publicar.sh`), e agente nunca publica.
+
+Merge, pull request para `main` e publicação são decisões humanas.

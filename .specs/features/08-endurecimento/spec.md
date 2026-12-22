@@ -12,7 +12,6 @@ O site é público e sem login: uma pessoa não pode conseguir tirá-lo do ar pa
 | Feature | Reason |
 |---|---|
 | Content-Security-Policy completa | Precisa listar os endereços do Google Analytics e ser testada à parte |
-| Testes automáticos em PR de fora | O projeto não usa GitHub Actions (AD-013) |
 
 ## User Stories
 

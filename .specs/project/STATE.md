@@ -77,7 +77,7 @@ Nenhum é tarefa de código. Cada um bloqueia só a tarefa indicada.
 
 **Decision:** o campo `Status` usa os valores do harness do Prospector (`pending`, `in-progress`, `done`, `blocked`). A numeração das tarefas é global (T1 a T32), e uma tarefa pode citar requisito e dependência de outra feature; por isso o harness da T1 (`scripts/harness.mjs`, AD-012) resolve os dois contra todas as features, e não só contra a própria. **Reason:** o Prospector numera as tarefas por feature e as specs são isoladas; aqui o plano já nasceu global.
 
-### AD-013: Sem GitHub Actions por ora (2026-12-19)
+### AD-013: Sem GitHub Actions por ora (2026-12-19, substituída pela AD-025)
 
 **Decision:** a esteira de qualidade roda no computador: `npm run verify` e os hooks do git (`pre-commit` rápido, `pre-push` completo). Não há `.github/workflows` nem Dependabot até nova decisão do dono; no deploy (T31) as conferências rodam à mão antes de publicar. **Reason:** pedido do dono do produto. Quando entrar, o `verify` vira o passo único da Action.
 
@@ -145,3 +145,7 @@ Nenhum bloqueio ativo. Tudo o que depende do Gabriel (P2, DNS e proxy) fica para
 ### AD-024: Google Analytics com aceite (2026-12-22)
 
 **Decision:** o lançamento sai com GA4. Ele só carrega depois do aceite, sem sinais de publicidade, com o identificador em `GA_MEASUREMENT_ID` (sem ele, nada aparece). A busca não envia o texto. **Reason:** o dono precisa saber se o site é usado; o aceite atende a LGPD, ao custo de não contar quem recusa ou ignora o aviso.
+
+### AD-025: GitHub Actions nos pull requests (2026-12-22)
+
+**Decision:** substitui a AD-013. `verify` (com gitleaks) e `jornadas` rodam em cada pull request e push em `main`, sem segredos e só com leitura. Hooks e `npm run verify` não mudam; sem deploy automático (publicar é manual, `deploy/publicar.sh`, e agente não publica). **Reason:** decisão do dono do repositório público.

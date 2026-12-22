@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { chmod, cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,6 +10,7 @@ const API_PORTA = '4200';
 const WEB_PORTA = '3200';
 
 const pasta = await mkdtemp(join(tmpdir(), 'jornadas-conteudo-'));
+await chmod(pasta, 0o755);
 await cp(join(raiz, 'conteudo'), pasta, { recursive: true });
 const site = join(pasta, 'site.md');
 const original = await readFile(site, 'utf8');

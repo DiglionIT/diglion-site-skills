@@ -73,7 +73,8 @@ Banco de dados, Kysely, pg-boss, worker, n8n, login e IA no servidor. Ver AD-004
 | Arquitetura | dependency-cruiser (API) e regra de eslint (web) |
 | Contrato | Teste de conformidade rotas ↔ `openapi.yaml` e `contract:check` |
 | Ponta a ponta | Playwright; Prism serve o contrato nas telas; pilha inteira em Docker nas jornadas finais |
-| Sensores locais (`npm run verify`) | Impeccable (detector nas telas), Knip, Semgrep e gitleaks quando instalados; Dependabot e GitHub Actions ficam para depois (AD-013) |
+| Sensores locais (`npm run verify`) | Impeccable (detector nas telas), Knip, Semgrep e gitleaks quando instalados; Dependabot fica para depois |
+| Esteira no GitHub | GitHub Actions em cada pull request e push em `main`: `verify` e `jornadas`, sem deploy (AD-025) |
 
 Convenção completa em [TESTING.md](../codebase/TESTING.md).
 

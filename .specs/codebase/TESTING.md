@@ -48,6 +48,8 @@ As tarefas de tela, portanto, vão **uma de cada vez**.
 
 Nas tarefas T30 (Web + Base), T31 (Base + conferência no endereço real) e T14 (relatório sem falhas) o portão tem uma parte própria descrita na tarefa. Na T32 o "portão" é a aprovação manual do dono do produto. Os scripts na raiz (`npm run test:unit` etc.) delegam a todos os workspaces via `npm run <script> --workspaces --if-present`.
 
+Em cada pull request e push em `main`, o GitHub Actions roda `npm run verify` (job `verify`) e `npm run test:jornadas` (job `jornadas`). Isso não substitui o portão da tarefa.
+
 ## Regras
 
 - **O teste vai junto com o código, na mesma tarefa.** Nunca existe "tarefa de testes depois".
