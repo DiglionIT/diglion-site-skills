@@ -12,7 +12,7 @@ export const metadata: Metadata = metadadosDaPagina({
 export default function Privacidade() {
   return (
     <div className="mx-auto w-full max-w-7xl px-5 py-12 md:px-8 md:py-20">
-      <h1 className="titulo-display text-5xl md:text-7xl">{privacidadeCopy.title}</h1>
+      <h1 className="titulo-display text-4xl md:text-7xl">{privacidadeCopy.title}</h1>
       <p className="mt-6 max-w-xl text-xl leading-relaxed text-lead">{privacidadeCopy.lead}</p>
       <div className="mt-12 flex max-w-2xl flex-col gap-10">
         {privacidadeCopy.sections.map((section) => (
