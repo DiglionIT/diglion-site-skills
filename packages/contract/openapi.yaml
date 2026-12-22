@@ -21,6 +21,7 @@ info:
 
     | Status | `code` | Quando |
     |---|---|---|
+    | 400 | `bad_request` | Lote de mensagens no conector MCP; envie uma por chamada |
     | 404 | `not_found` | Rota inexistente |
     | 404 | `catalogo.item_nao_encontrado` | O `id` do item não existe; `parecidos` traz ids próximos |
     | 404 | `catalogo.kit_nao_encontrado` | O `id` do kit não existe; `parecidos` traz ids próximos |
@@ -240,6 +241,7 @@ paths:
               schema: { type: object, additionalProperties: true }
             text/event-stream:
               schema: { type: string }
+        '400': { $ref: '#/components/responses/LoteRecusado' }
         '422': { $ref: '#/components/responses/ValidationFailed' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
         '500': { $ref: '#/components/responses/InternalError' }
@@ -642,6 +644,18 @@ components:
             status: 404
             code: catalogo.kit_nao_encontrado
             parecidos: [site]
+            requestId: 0192b7c4-5e1a-7c3d-9a41-6f2b8d1e0a77
+    LoteRecusado:
+      description: O corpo é uma lista de mensagens (`bad_request`); o conector aceita uma por chamada.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ProblemDetails' }
+          example:
+            type: /errors/bad_request
+            title: Requisição inválida
+            status: 400
+            detail: Envie uma mensagem JSON-RPC por chamada, sem lote.
+            code: bad_request
             requestId: 0192b7c4-5e1a-7c3d-9a41-6f2b8d1e0a77
     ValidationFailed:
       description: Formato inválido (`validation.failed`); detalhes por campo em `fields`.
