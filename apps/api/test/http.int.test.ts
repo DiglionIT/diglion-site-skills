@@ -93,9 +93,11 @@ describe('erros', () => {
 describe('limite de chamadas', () => {
   it('responde 429 com o tempo de espera ao passar do limite, em qualquer rota', async () => {
     const app = await criarApp({ rateLimit: { max: 2, windowMs: 60_000 } });
-    expect((await app.inject({ method: 'GET', url: '/health' })).statusCode).toBe(200);
-    expect((await app.inject({ method: 'GET', url: '/nao-existe' })).statusCode).toBe(404);
-    const limited = await app.inject({ method: 'GET', url: '/health' });
+    const get = (url: string) =>
+      app.inject({ method: 'GET', url, headers: { 'x-forwarded-for': '203.0.113.1' } });
+    expect((await get('/health')).statusCode).toBe(200);
+    expect((await get('/nao-existe')).statusCode).toBe(404);
+    const limited = await get('/health');
     expect(limited.statusCode).toBe(429);
     expect(limited.headers['content-type']).toContain('application/problem+json');
     expect(limited.json()).toMatchObject({ status: 429, code: 'rate_limit.exceeded' });
@@ -109,6 +111,15 @@ describe('limite de chamadas', () => {
     expect((await get('203.0.113.1')).statusCode).toBe(200);
     expect((await get('203.0.113.1')).statusCode).toBe(429);
     expect((await get('203.0.113.2')).statusCode).toBe(200);
+  });
+});
+
+describe('chamadas da própria web', () => {
+  it('não limita a chamada sem x-forwarded-for, nem em rota inexistente', async () => {
+    const app = await criarApp({ rateLimit: { max: 1, windowMs: 60_000 } });
+    for (const url of ['/health', '/health', '/v1/categorias', '/nao-existe', '/nao-existe']) {
+      expect((await app.inject({ method: 'GET', url })).statusCode).not.toBe(429);
+    }
   });
 });
 

@@ -181,7 +181,12 @@ describe('limite de chamadas do conector', () => {
   it('passou do limite, responde "tente em instantes"', async () => {
     const corpo = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} });
     const chamar = () =>
-      app.inject({ method: 'POST', url: '/mcp', headers: CABECALHOS, payload: corpo });
+      app.inject({
+        method: 'POST',
+        url: '/mcp',
+        headers: { ...CABECALHOS, 'x-forwarded-for': '203.0.113.1' },
+        payload: corpo,
+      });
     expect((await chamar()).statusCode).toBe(200);
     expect((await chamar()).statusCode).toBe(200);
     const barrada = await chamar();
@@ -197,6 +202,19 @@ describe('limite de chamadas do conector', () => {
       }),
     ).toEqual([]);
     void url;
+  });
+
+  it('não limita a chamada sem x-forwarded-for, que vem da própria web', async () => {
+    const corpo = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} });
+    for (let i = 0; i < 4; i++) {
+      const resposta = await app.inject({
+        method: 'POST',
+        url: '/mcp',
+        headers: CABECALHOS,
+        payload: corpo,
+      });
+      expect(resposta.statusCode).toBe(200);
+    }
   });
 
   it('o limite do conector não tira a cota do resto da API', async () => {
