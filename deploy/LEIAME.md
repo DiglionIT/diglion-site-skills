@@ -8,6 +8,13 @@ O site é duas imagens Docker (a web e a API) ligadas pelo `docker-compose.yml`.
 2. Dizer qual proxy a VPS usa. Os dois exemplos já estão prontos em `deploy/proxy/`: `Caddyfile.exemplo` e `nginx.exemplo.conf`. As duas regras são as mesmas: `/mcp`, `/llms.txt`, `/catalogo.json`, `/health` e `/v1/*` vão para a API (porta 4200 da própria VPS); todo o resto vai para a web (porta 3200). O HTTPS é o do próprio proxy.
 3. Ter Docker e Docker Compose instalados.
 
+Duas coisas que o proxy precisa garantir:
+
+- **Enviar `X-Forwarded-For` nas rotas da API.** O limite de chamadas vale por esse endereço; uma chamada sem o cabeçalho é tratada como vinda da própria web e não é limitada.
+- **Alcançar as portas 4200 e 3200.** Elas só escutam na própria VPS (`127.0.0.1`). Se o proxy rodar num contêiner (Nginx Proxy Manager, por exemplo), ele precisa entrar na rede do compose e apontar para `api:8080` e `web:3000`.
+
+O exemplo do nginx também limita `/api/` por endereço. O Caddy não traz esse limite de fábrica.
+
 ## Publicar (cada vez que o conteúdo ou o código mudar)
 
 Na VPS, na pasta do repositório, já na versão que será publicada:

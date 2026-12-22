@@ -111,6 +111,54 @@ describe('conector MCP', () => {
     expect(resposta.headers['content-type']).toContain('application/problem+json');
   });
 
+  it('responde na hora a um pedido de assinatura, sem manter a conexão aberta', async () => {
+    const resposta = await fetch(url, {
+      method: 'POST',
+      headers: {
+        ...CABECALHOS,
+        'mcp-protocol-version': '2026-07-28',
+        'mcp-method': 'subscriptions/listen',
+      },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 2,
+        method: 'subscriptions/listen',
+        params: {
+          _meta: {
+            'io.modelcontextprotocol/protocolVersion': '2026-07-28',
+            'io.modelcontextprotocol/clientInfo': { name: 'teste', version: '1.0.0' },
+            'io.modelcontextprotocol/clientCapabilities': {},
+          },
+          notifications: { toolsListChanged: true },
+        },
+      }),
+      signal: AbortSignal.timeout(3000),
+    });
+    expect(await resposta.text()).toContain('Subscription limit reached');
+  });
+
+  it('recusa um lote de mensagens com a resposta de erro padrão', async () => {
+    const resposta = await app.inject({
+      method: 'POST',
+      url: '/mcp',
+      headers: CABECALHOS,
+      payload: JSON.stringify([
+        { jsonrpc: '2.0', id: 3, method: 'tools/list', params: {} },
+        { jsonrpc: '2.0', method: 'notifications/cancelled', params: { requestId: 3 } },
+      ]),
+    });
+    expect(resposta.statusCode).toBe(400);
+    expect(resposta.json()).toMatchObject({ code: 'bad_request' });
+    expect(
+      contract.validateResponse({
+        operationId: 'conectarMcp',
+        status: 400,
+        headers: resposta.headers,
+        body: resposta.body,
+      }),
+    ).toEqual([]);
+  });
+
   it('só aceita POST', async () => {
     const resposta = await app.inject({ method: 'GET', url: '/mcp' });
     expect(resposta.statusCode).toBeGreaterThanOrEqual(404);
@@ -133,7 +181,12 @@ describe('limite de chamadas do conector', () => {
   it('passou do limite, responde "tente em instantes"', async () => {
     const corpo = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} });
     const chamar = () =>
-      app.inject({ method: 'POST', url: '/mcp', headers: CABECALHOS, payload: corpo });
+      app.inject({
+        method: 'POST',
+        url: '/mcp',
+        headers: { ...CABECALHOS, 'x-forwarded-for': '203.0.113.1' },
+        payload: corpo,
+      });
     expect((await chamar()).statusCode).toBe(200);
     expect((await chamar()).statusCode).toBe(200);
     const barrada = await chamar();
@@ -149,6 +202,19 @@ describe('limite de chamadas do conector', () => {
       }),
     ).toEqual([]);
     void url;
+  });
+
+  it('não limita a chamada sem x-forwarded-for, que vem da própria web', async () => {
+    const corpo = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} });
+    for (let i = 0; i < 4; i++) {
+      const resposta = await app.inject({
+        method: 'POST',
+        url: '/mcp',
+        headers: CABECALHOS,
+        payload: corpo,
+      });
+      expect(resposta.statusCode).toBe(200);
+    }
   });
 
   it('o limite do conector não tira a cota do resto da API', async () => {

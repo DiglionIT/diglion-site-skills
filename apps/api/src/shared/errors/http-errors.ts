@@ -13,6 +13,18 @@ export interface ServiceUnavailableOptions extends AppErrorOptions {
   retryAfter?: number;
 }
 
+export class BadRequest extends AppError {
+  constructor(options: AppErrorOptions = {}) {
+    super({
+      status: 400,
+      code: options.code ?? ErrorCodes.BadRequest,
+      title: options.title ?? 'Requisição inválida',
+      detail: options.detail,
+      cause: options.cause,
+    });
+  }
+}
+
 export class NotFound extends AppError {
   constructor(options: AppErrorOptions = {}) {
     super({

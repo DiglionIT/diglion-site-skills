@@ -437,6 +437,25 @@ export interface components {
                 "application/problem+json": components["schemas"]["NaoEncontrado"];
             };
         };
+        /** @description O corpo é uma lista de mensagens (`bad_request`); o conector aceita uma por chamada. */
+        LoteRecusado: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "type": "/errors/bad_request",
+                 *       "title": "Requisição inválida",
+                 *       "status": 400,
+                 *       "detail": "Envie uma mensagem JSON-RPC por chamada, sem lote.",
+                 *       "code": "bad_request",
+                 *       "requestId": "0192b7c4-5e1a-7c3d-9a41-6f2b8d1e0a77"
+                 *     }
+                 */
+                "application/problem+json": components["schemas"]["ProblemDetails"];
+            };
+        };
         /** @description Formato inválido (`validation.failed`); detalhes por campo em `fields`. */
         ValidationFailed: {
             headers: {
@@ -804,6 +823,7 @@ export interface operations {
                     "text/event-stream": string;
                 };
             };
+            400: components["responses"]["LoteRecusado"];
             422: components["responses"]["ValidationFailed"];
             429: components["responses"]["TooManyRequests"];
             500: components["responses"]["InternalError"];

@@ -1,4 +1,5 @@
 export const ErrorCodes = {
+  BadRequest: 'bad_request',
   Forbidden: 'forbidden',
   NotFound: 'not_found',
   ValidationFailed: 'validation.failed',

@@ -95,3 +95,12 @@ test('o link de pular para o conteúdo leva ao principal', async ({ page }) => {
   await expect(pular).toBeFocused();
   await expect(pular).toBeVisible();
 });
+
+test('as páginas saem com os cabeçalhos de segurança', async ({ request }) => {
+  const cabecalhos = (await request.get('/')).headers();
+  expect(cabecalhos['content-security-policy']).toContain("frame-ancestors 'none'");
+  expect(cabecalhos['x-frame-options']).toBe('DENY');
+  expect(cabecalhos['x-content-type-options']).toBe('nosniff');
+  expect(cabecalhos['referrer-policy']).toBe('strict-origin-when-cross-origin');
+  expect(cabecalhos['strict-transport-security']).toContain('max-age=');
+});

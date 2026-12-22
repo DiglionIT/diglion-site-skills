@@ -78,6 +78,7 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
     global: true,
     max: deps.rateLimit.max,
     timeWindow: deps.rateLimit.windowMs,
+    allowList: (request) => request.headers['x-forwarded-for'] === undefined,
     errorResponseBuilder: (_request, context) => new TooManyRequests(context.ttl / 1000),
   });
 

@@ -3,6 +3,7 @@ export type { AppErrorInit, FieldErrors } from './app-error.js';
 export { ErrorCodes } from './codes.js';
 export type { KnownErrorCode } from './codes.js';
 export {
+  BadRequest,
   Forbidden,
   NotFound,
   ServiceUnavailable,
