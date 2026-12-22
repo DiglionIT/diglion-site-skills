@@ -1,4 +1,5 @@
 import { CopiarBotao } from '@/components/copiar-botao';
+import type { Medicao } from '@/lib/metricas/eventos';
 import { cn } from '@/lib/utils';
 
 export function Terminal({
@@ -7,12 +8,14 @@ export function Terminal({
   dica,
   botao,
   className,
+  medicao,
 }: {
   comando: string;
   rotulo: string;
   dica?: string;
   botao?: { rotulo: string; copiado: string };
   className?: string;
+  medicao?: Medicao;
 }) {
   return (
     <figure
@@ -37,7 +40,7 @@ export function Terminal({
           </span>
           <code className="min-w-0 wrap-anywhere">{comando}</code>
         </p>
-        <CopiarBotao texto={comando} variante="marca" {...botao} />
+        <CopiarBotao texto={comando} variante="marca" medicao={medicao} {...botao} />
       </div>
       {dica ? (
         <p className="relative border-t border-cyan-on-navy/15 px-5 py-3 text-sm text-subtitle">{dica}</p>

@@ -45,4 +45,4 @@ Depois de publicar, o dono precisa saber se o site é usado: quantas pessoas ent
 |---|---|---|
 | MET-01 | Google Analytics só com identificador configurado e aceite | Verified |
 | MET-02 | Página de privacidade com troca da escolha | Verified |
-| MET-03 | Eventos de uso, sem texto digitado nem dado pessoal | Pending |
+| MET-03 | Eventos de uso, sem texto digitado nem dado pessoal | Verified |

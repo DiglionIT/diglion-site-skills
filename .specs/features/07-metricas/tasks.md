@@ -26,14 +26,14 @@
 
 ### T34: Eventos de uso
 
-**Status:** pending
+**Status:** done
 
 **What:** `copiar_comando`, `abrir_link`, `guardar`, `entrar_comunidade` e `busca`.
 **Where:** `apps/web/components/*`, `apps/web/e2e/metricas.spec.ts`
 **Depends on:** T33
 **Requirement:** MET-03
 **Done when:**
-- [ ] Cada ação registra o evento com os parâmetros da spec
-- [ ] O texto da busca não vai em nenhum evento
+- [x] Cada ação registra o evento com os parâmetros da spec
+- [x] O texto da busca não vai em nenhum evento
 **Tests:** e2e · **Gate:** Web
 **Commit:** `feat(web): eventos de uso no google analytics`

@@ -75,3 +75,93 @@ test('o aviso não faz a página rolar para o lado', async ({ page }) => {
   );
   expect(sobra).toBeLessThanOrEqual(0);
 });
+
+async function aceitando(page: Page): Promise<void> {
+  await comIdentificador(page);
+  await page.addInitScript(() => window.localStorage.setItem('skills:metricas', 'aceito'));
+}
+
+async function abrirMedindo(page: Page, caminho: string): Promise<void> {
+  await page.goto(caminho);
+  await page.waitForFunction(() => window.dataLayer !== undefined);
+}
+
+function eventos(page: Page): Promise<unknown[][]> {
+  return page.evaluate(() =>
+    (window.dataLayer ?? [])
+      .map((entrada) => Array.from(entrada as ArrayLike<unknown>))
+      .filter(([comando]) => comando === 'event')
+      .map(([, nome, parametros]) => [nome, parametros]),
+  );
+}
+
+test.describe('eventos', () => {
+  test.beforeEach(async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await context.route(/github\.com|whatsapp\.com/, (route) => route.fulfill({ body: '' }));
+    await aceitando(page);
+  });
+
+  test('copiar, abrir o link e guardar um item', async ({ page }) => {
+    await abrirMedindo(page, '/itens/impeccable');
+    await page.getByRole('button', { name: 'Copiar' }).click();
+    await page.getByRole('link', { name: 'Abrir repositório' }).click();
+    await page.getByRole('button', { name: 'Guardar: Impeccable' }).click();
+    await expect
+      .poll(() => eventos(page))
+      .toEqual([
+        ['copiar_comando', { origem: 'item', alvo: 'impeccable' }],
+        ['abrir_link', { alvo: 'impeccable' }],
+        ['guardar', { origem: 'item', alvo: 'impeccable' }],
+      ]);
+  });
+
+  test('copiar e guardar um kit', async ({ page }) => {
+    await abrirMedindo(page, '/kits/site');
+    await page.getByRole('button', { name: 'Copiar a instalação' }).click();
+    await page.getByRole('button', { name: 'Guardar todos' }).click();
+    await expect
+      .poll(() => eventos(page))
+      .toEqual(
+        expect.arrayContaining([
+          ['copiar_comando', { origem: 'kit', alvo: 'site' }],
+          ['guardar', { origem: 'kit', alvo: 'site' }],
+        ]),
+      );
+  });
+
+  test('copiar o comando do conector e o prompt', async ({ page }) => {
+    await abrirMedindo(page, '/conectar');
+    await page.getByRole('button', { name: 'Copiar o comando' }).click();
+    await page.getByRole('button', { name: 'Copiar o prompt' }).click();
+    await expect
+      .poll(() => eventos(page))
+      .toEqual(
+        expect.arrayContaining([
+          ['copiar_comando', { origem: 'conector', alvo: 'conector' }],
+          ['copiar_comando', { origem: 'prompt', alvo: 'prompt' }],
+        ]),
+      );
+  });
+
+  test('entrar na comunidade pelo convite', async ({ page }) => {
+    await abrirMedindo(page, '/');
+    await page
+      .getByRole('contentinfo', { name: 'Rodapé' })
+      .getByRole('link', { name: 'Entrar na Comunidade' })
+      .click();
+    await expect.poll(() => eventos(page)).toEqual([['entrar_comunidade', { origem: 'convite' }]]);
+  });
+
+  test('a busca conta os resultados sem enviar o texto', async ({ page }) => {
+    await abrirMedindo(page, '/');
+    await page.keyboard.press('/');
+    await page.getByRole('combobox').fill('impeccable');
+    await expect(page.getByRole('option', { name: /Impeccable/ }).first()).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect.poll(() => eventos(page)).toHaveLength(1);
+    const [[nome, parametros]] = (await eventos(page)) as [[string, Record<string, unknown>]];
+    expect(nome).toBe('busca');
+    expect(Object.keys(parametros)).toEqual(['resultados']);
+  });
+});

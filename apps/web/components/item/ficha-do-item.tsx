@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import Link from 'next/link';
+import { LinkMedido } from '@/components/metricas/link-medido';
 import { buttonVariants } from '@/components/ui/button';
 import { custos, itemPagina, tipos } from '@/lib/copy/catalogo';
 import type { Categoria, ItemDetalhado } from '@/lib/http/catalogo';
@@ -44,7 +45,8 @@ export function FichaDoItem({
         <dt className="text-muted-foreground">{itemPagina.checkedAt}</dt>
         <dd>{dataBr(item.conferido_em)}</dd>
       </dl>
-      <Link
+      <LinkMedido
+        medicao={{ evento: 'abrir_link', alvo: item.id }}
         href={item.link}
         rel="noopener noreferrer"
         target="_blank"
@@ -52,7 +54,7 @@ export function FichaDoItem({
       >
         {itemPagina.open[item.tipo]}
         <ExternalLink aria-hidden />
-      </Link>
+      </LinkMedido>
     </section>
   );
 }

@@ -26,7 +26,7 @@ export function ApeloDaComunidade({ url }: { url: string | null }) {
         </h2>
         <p className="max-w-md text-lg text-lead">{home.text}</p>
         <div className="mt-2">
-          <BotaoComunidade url={url} variante="marca" />
+          <BotaoComunidade url={url} variante="marca" origem="convite" />
         </div>
       </div>
       <dl className="grid border-t border-border md:col-span-2 md:grid-cols-3">
