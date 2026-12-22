@@ -1,8 +1,10 @@
+import Link from 'next/link';
 import { Logo } from '@/components/brand/logo';
 import { ApeloDaComunidade } from '@/components/comunidade/apelo-da-comunidade';
 import { links } from '@/lib/config/links';
 import { lerLinkDaComunidade } from '@/lib/http/catalogo';
 import { moldura } from '@/lib/copy/moldura';
+import { privacidadeCopy } from '@/lib/copy/privacidade';
 
 export async function Rodape() {
   const { footer } = moldura;
@@ -27,7 +29,10 @@ export async function Rodape() {
         </div>
       </div>
       <p className="border-t border-border px-5 py-5 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} {footer.rights}
+        © {new Date().getFullYear()} {footer.rights}{' '}
+        <Link href="/privacidade" className="underline underline-offset-4">
+          {privacidadeCopy.link}
+        </Link>
       </p>
     </footer>
   );

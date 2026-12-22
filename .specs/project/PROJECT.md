@@ -73,7 +73,7 @@ Se algum deles precisar guardar dado, entra Postgres com Kysely atrás de uma po
 ## Constraints
 
 - **Técnico:** monólito modular (web + API), sem banco, sem fila e sem IA no servidor; tudo é público e só de leitura, menos `POST /v1/inscricoes`. O limite de chamadas vale em todas as rotas.
-- **Dados da pessoa:** o site não guarda dado pessoal além do e-mail e da data do aceite (LGPD), que ficam no Resend; o MCP não guarda o texto da pessoa.
+- **Dados da pessoa:** o site não guarda dado pessoal além do e-mail e da data do aceite (LGPD), que ficam no Resend; o MCP não guarda o texto da pessoa. Com aceite, o navegador envia ao Google Analytics as páginas vistas e as ações de uso, sem texto digitado (AD-024).
 - **Conteúdo:** nenhum item vai ao ar sem link `https` e comando testados; item sem link fica marcado "link em conferência" e não aparece.
 - **Marca:** identidade da Diglion e régua anti "cara de IA" em toda tela.
 - **Metodologia:** spec-driven; nenhum código sem tarefa; uma tarefa entrega uma peça só e diz como conferir; um commit por tarefa.

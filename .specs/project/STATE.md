@@ -141,3 +141,7 @@ Nenhum bloqueio ativo. Tudo o que depende do Gabriel (P2, DNS e proxy) fica para
 ### AD-023: Founder Pack fora do lançamento (2026-12-20)
 
 **Decision:** o Founder Pack não entra na primeira versão (P5 resolvido). O arquivo `conteudo/itens/founder-pack.md` foi apagado e saiu do kit "ideia" e do `combina` do Roast Room; o catálogo passa a ter 72 itens (o Mermaid segue em conferência, sem link). **Reason:** o repositório oficial não foi achado e nenhum item vai ao ar sem link testado (CAT-05). 
+
+### AD-024: Google Analytics com aceite (2026-12-22)
+
+**Decision:** o lançamento sai com GA4. Ele só carrega depois do aceite, sem sinais de publicidade, com o identificador em `GA_MEASUREMENT_ID` (sem ele, nada aparece). A busca não envia o texto. **Reason:** o dono precisa saber se o site é usado; o aceite atende a LGPD, ao custo de não contar quem recusa ou ignora o aviso.

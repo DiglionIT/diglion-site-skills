@@ -25,6 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/',
     '/kits',
     '/conectar',
+    '/privacidade',
     ...categorias.map((categoria) => `/categorias/${categoria.id}`),
     ...kits.map((kit) => `/kits/${kit.id}`),
     ...ids.map((id) => `/itens/${id}`),
