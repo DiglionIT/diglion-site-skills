@@ -278,7 +278,7 @@ Os mesmos tipos de teste do Prospector; só o Testcontainers fica de fora, porqu
 - **Arquitetura:** `dependency-cruiser` nas camadas e nos módulos da API. A web não importa a API nem lê `conteudo/`.
 - **Ponta a ponta (Playwright):** as telas rodam contra uma API simulada a partir do contrato (Prism). As jornadas finais rodam contra a pilha inteira em Docker.
 - **Harness:** `npm run harness:check` no `verify`, para nenhuma tarefa ficar sem requisito.
-- **Sensores locais:** Impeccable nas telas, Knip, Semgrep e gitleaks (quando instalados), no `npm run verify`. GitHub Actions e Dependabot ficam para depois (AD-013).
+- **Sensores locais:** Impeccable nas telas, Knip, Semgrep e gitleaks (quando instalados), no `npm run verify`. O GitHub Actions roda o `verify` e as jornadas em cada pull request e push em `main` (AD-025); o Dependabot fica para depois.
 - **Teste de verdade:** antes do lançamento, ligar o conector num Claude Code limpo e pedir "vou fazer um site para uma clínica".
 
 ---
