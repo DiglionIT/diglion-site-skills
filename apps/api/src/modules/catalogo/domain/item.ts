@@ -18,6 +18,7 @@ export type Custo = (typeof CUSTOS)[number];
 export const DIAS_ATE_VENCER = 90;
 const MS_POR_DIA = 86_400_000;
 const DATA = /^\d{4}-\d{2}-\d{2}$/;
+const CONTROLE_OU_INVISIVEL = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u;
 
 export interface Item {
   readonly id: string;
@@ -121,6 +122,12 @@ export function conferirItem(bruto: Bruto, hoje: Date): Resultado<Item> {
     (typeof instalar !== 'string' || instalar.trim() === '')
   ) {
     problemas.push({ origem, campo: 'instalar', mensagem: 'texto vazio ou inválido' });
+  } else if (typeof instalar === 'string' && CONTROLE_OU_INVISIVEL.test(instalar.trim())) {
+    problemas.push({
+      origem,
+      campo: 'instalar',
+      mensagem: 'use uma única linha, sem caracteres de controle ou invisíveis',
+    });
   }
 
   const conferidoEm = lerData(campos['conferido_em']);
