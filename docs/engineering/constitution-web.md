@@ -27,7 +27,7 @@ Regras de `apps/web`. Toda tarefa obedece.
 ## Dados
 1. Tipos vêm do contrato; nunca redeclarados à mão. Zero `any`.
 2. Erro da API tratado pelo `code` do `problem+json`, nunca engolido.
-3. O Meu kit fica no navegador; o site não envia dado da pessoa a lugar nenhum.
+3. O Meu kit fica no navegador. Só as métricas de uso saem dele, para o Google Analytics, depois do aceite e sem texto digitado.
 
 ## Qualidade
 1. Fluxo crítico: Playwright contra a API simulada (Prism do contrato).

@@ -73,7 +73,12 @@ export default async function PaginaDoItem({ params }: { params: Promise<{ id: s
 
           <div className="mt-10">
             {item.instalar !== null ? (
-              <Terminal comando={item.instalar} rotulo={itemPagina.install} dica={itemPagina.installHint} />
+              <Terminal
+                comando={item.instalar}
+                rotulo={itemPagina.install}
+                dica={itemPagina.installHint}
+                medicao={{ evento: 'copiar_comando', origem: 'item', alvo: item.id }}
+              />
             ) : (
               <p className="max-w-2xl text-muted-foreground">{itemPagina.noCommand}</p>
             )}

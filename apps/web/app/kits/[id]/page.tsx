@@ -49,7 +49,7 @@ export default async function PaginaDoKit({ params }: { params: Promise<{ id: st
       <p className="mt-6 max-w-xl text-xl leading-relaxed text-lead">{kit.descricao}</p>
 
       <div className="mt-10">
-        <AcoesDoKit itens={kit.itens} />
+        <AcoesDoKit id={kit.id} itens={kit.itens} />
       </div>
       </div>
     </section>

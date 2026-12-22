@@ -4,6 +4,7 @@ import { Check, Copy } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { itemPagina } from '@/lib/copy/catalogo';
+import { medir, type Medicao } from '@/lib/metricas/eventos';
 
 const MS_DA_CONFIRMACAO = 2000;
 
@@ -12,11 +13,13 @@ export function CopiarBotao({
   rotulo = itemPagina.copy,
   copiado = itemPagina.copied,
   variante = 'outline',
+  medicao,
 }: {
   texto: string;
   rotulo?: string;
   copiado?: string;
   variante?: 'default' | 'outline' | 'ghost' | 'marca' | 'contorno';
+  medicao?: Medicao;
 }) {
   const [estado, setEstado] = useState<'parado' | 'copiado' | 'falhou'>('parado');
   const relogio = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -32,6 +35,7 @@ export function CopiarBotao({
     try {
       await navigator.clipboard.writeText(texto);
       setEstado('copiado');
+      if (medicao) medir(medicao);
     } catch {
       setEstado('falhou');
     }

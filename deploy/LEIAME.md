@@ -33,8 +33,18 @@ Para só conferir o conteúdo, sem publicar: `sh deploy/publicar.sh --so-conferi
 | `TRUST_PROXY`        | o padrão serve para proxy na própria VPS; o limite de chamadas é por IP, então confira que o IP que a API vê é o da pessoa |
 | `RATE_LIMIT_MAX`     | `120` (padrão)                                                                                                             |
 | `MCP_RATE_LIMIT_MAX` | `60` (padrão)                                                                                                              |
+| `GA_MEASUREMENT_ID`  | o identificador `G-...` da propriedade do Google Analytics 4; vazio deixa as métricas desligadas                           |
 
 O link do grupo do WhatsApp (P3) fica em `conteudo/site.md`, no campo `comunidade_url`. Sem ele, o botão da comunidade some e nada quebra.
+
+## Google Analytics
+
+1. Em analytics.google.com, criar a propriedade GA4 e um fluxo de dados da Web para `https://skills.diglion.com.br`. Manter a medição otimizada ligada (conta as trocas de página, a rolagem e os cliques para fora).
+2. Colocar o identificador `G-...` em `GA_MEASUREMENT_ID` no `.env` e publicar de novo.
+3. Em Administração, criar as dimensões personalizadas de evento `origem`, `alvo` e `resultados`.
+4. Depois do primeiro evento, marcar `copiar_comando` como evento principal.
+
+Só é contado quem aceita o aviso. Os eventos são `copiar_comando`, `abrir_link`, `guardar`, `entrar_comunidade` e `busca`.
 
 ## Conferir de fora, depois de publicar
 

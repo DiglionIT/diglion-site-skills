@@ -1,13 +1,16 @@
 import { CopiarBotao } from '@/components/copiar-botao';
+import type { Medicao } from '@/lib/metricas/eventos';
 
 export function BlocoDeCodigo({
   texto,
   rotulo,
   copiado,
+  medicao,
 }: {
   texto: string;
   rotulo: string;
   copiado: string;
+  medicao?: Medicao;
 }) {
   return (
     <div className="flex flex-col gap-3">
@@ -15,7 +18,13 @@ export function BlocoDeCodigo({
         <code>{texto}</code>
       </pre>
       <div className="flex flex-wrap items-center gap-3">
-        <CopiarBotao texto={texto} rotulo={rotulo} copiado={copiado} variante="marca" />
+        <CopiarBotao
+          texto={texto}
+          rotulo={rotulo}
+          copiado={copiado}
+          variante="marca"
+          medicao={medicao}
+        />
       </div>
     </div>
   );

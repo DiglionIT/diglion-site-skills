@@ -97,12 +97,14 @@ export function MeuKitConteudo() {
             rotulo={meuKitCopy.installAll}
             copiado={meuKitCopy.copiedAll}
             variante="default"
+            medicao={{ evento: 'copiar_comando', origem: 'meu_kit', alvo: 'instalacao' }}
           />
         )}
         <CopiarBotao
           texto={promptDoMeuKit(itens)}
           rotulo={meuKitCopy.copyPrompt}
           copiado={meuKitCopy.copiedAll}
+          medicao={{ evento: 'copiar_comando', origem: 'meu_kit', alvo: 'prompt' }}
         />
         <Button variant="ghost" onClick={meuKit.limpar}>
           {meuKitCopy.clear}

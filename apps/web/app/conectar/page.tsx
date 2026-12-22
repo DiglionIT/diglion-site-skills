@@ -31,6 +31,7 @@ export default function Conectar() {
             <Terminal
               className="mt-2"
               comando={comandoDoConector}
+              medicao={{ evento: 'copiar_comando', origem: 'conector', alvo: 'conector' }}
               rotulo={connector.terminal}
               botao={{ rotulo: connector.copy, copiado: connector.copied }}
             />
@@ -65,7 +66,12 @@ export default function Conectar() {
               {prompt.title}
             </h2>
             <p className="max-w-xl text-lg text-lead">{prompt.text}</p>
-            <BlocoDeCodigo texto={promptPronto} rotulo={prompt.copy} copiado={prompt.copied} />
+            <BlocoDeCodigo
+              texto={promptPronto}
+              rotulo={prompt.copy}
+              copiado={prompt.copied}
+              medicao={{ evento: 'copiar_comando', origem: 'prompt', alvo: 'prompt' }}
+            />
           </section>
         </div>
       </div>

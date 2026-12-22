@@ -4,6 +4,7 @@ import { Check, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { meuKitCopy } from '@/lib/copy/catalogo';
+import { medir } from '@/lib/metricas/eventos';
 import { useMeuKit } from '@/lib/meu-kit/use-meu-kit';
 
 export function GuardarBotao({ id, nome }: { id: string; nome: string }) {
@@ -20,7 +21,10 @@ export function GuardarBotao({ id, nome }: { id: string; nome: string }) {
       )}
       aria-pressed={guardado}
       aria-label={`${guardado ? meuKitCopy.saved : meuKitCopy.save}: ${nome}`}
-      onClick={() => meuKit.alternar(id)}
+      onClick={() => {
+        if (!guardado) medir({ evento: 'guardar', origem: 'item', alvo: id });
+        meuKit.alternar(id);
+      }}
     >
       {guardado ? <Check aria-hidden /> : <Plus aria-hidden />}
       {guardado ? meuKitCopy.saved : meuKitCopy.save}

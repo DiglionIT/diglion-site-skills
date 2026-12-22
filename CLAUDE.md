@@ -72,7 +72,7 @@ Portões (detalhe em `TESTING.md`):
 
 1. **Item sem link `https` nunca aparece.** Ele fica marcado "link em conferência" e fora de toda rota.
 2. **A API não sobe com arquivo de item errado.** A publicação falha dizendo o que falta, e a versão anterior continua no ar. Item vencido (mais de 90 dias) só gera aviso.
-3. **Nenhum dado da pessoa.** O site guarda só o e-mail e a data do aceite (no Resend); o MCP não guarda o texto da pessoa; o Meu kit fica no navegador.
+3. **Nenhum dado da pessoa sem aceite.** O site guarda só o e-mail e a data do aceite (no Resend); o MCP não guarda o texto da pessoa; o Meu kit fica no navegador. O Google Analytics só carrega depois do aceite e nunca recebe texto digitado.
 4. **Tudo é público e só de leitura**, menos `POST /v1/inscricoes`. O limite de chamadas vale em todas as rotas.
 5. **Sem IA no servidor.** `recomendar` é regra por palavras, apelidos e sinais dos kits, no `domain` do catálogo.
 6. **O site só aponta para o original.** Nenhuma skill é hospedada ou espelhada, e a instalação é um comando que a pessoa copia.

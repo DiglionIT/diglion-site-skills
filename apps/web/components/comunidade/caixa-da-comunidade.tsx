@@ -19,7 +19,7 @@ export function CaixaDaComunidade({
         <p className="font-medium">{titulo}</p>
         <p className="mt-1 text-sm text-muted-foreground">{texto}</p>
       </div>
-      <BotaoComunidade url={url} variante="outline" />
+      <BotaoComunidade url={url} variante="outline" origem="caixa" />
     </aside>
   );
 }

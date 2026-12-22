@@ -9,6 +9,7 @@ import { tipos } from '@/lib/copy/catalogo';
 import { comunidadeCopy } from '@/lib/copy/comunidade';
 import { moldura } from '@/lib/copy/moldura';
 import type { ItemResumo } from '@/lib/http/catalogo';
+import { medir } from '@/lib/metricas/eventos';
 
 const ESPERA_AO_DIGITAR_MS = 120;
 const copy = moldura.searchDialog;
@@ -75,7 +76,14 @@ export function JanelaDeBusca() {
     };
   }, [busca, aberta]);
 
+  const atual = busca !== '' && desfecho?.texto === busca ? desfecho : null;
+  const pronto = atual !== null && 'resposta' in atual ? atual : null;
+  const falhou = atual !== null && 'erro' in atual;
+  const buscando = busca !== '' && atual === null;
+  const parado = busca === '';
+
   function fechar() {
+    if (pronto !== null) medir({ evento: 'busca', resultados: pronto.resposta.total });
     setAberta(false);
     setTexto('');
     setAviso('');
@@ -85,12 +93,6 @@ export function JanelaDeBusca() {
     fechar();
     router.push(caminho);
   }
-
-  const atual = busca !== '' && desfecho?.texto === busca ? desfecho : null;
-  const pronto = atual !== null && 'resposta' in atual ? atual : null;
-  const falhou = atual !== null && 'erro' in atual;
-  const buscando = busca !== '' && atual === null;
-  const parado = busca === '';
 
   return (
     <Command.Dialog
@@ -179,9 +181,10 @@ export function JanelaDeBusca() {
         {pronto?.resposta.total === 0 && pronto.resposta.comunidade ? (
           <Command.Item
             value="comunidade"
-            onSelect={() =>
-              window.open(pronto.resposta.comunidade ?? '', '_blank', 'noopener,noreferrer')
-            }
+            onSelect={() => {
+              medir({ evento: 'entrar_comunidade', origem: 'busca' });
+              window.open(pronto.resposta.comunidade ?? '', '_blank', 'noopener,noreferrer');
+            }}
             className="mt-3 flex cursor-pointer flex-col gap-0.5 rounded-md border border-border px-3 py-2.5 data-[selected=true]:bg-primary data-[selected=true]:text-primary-foreground"
           >
             <span className="font-medium">{comunidadeCopy.busca.title}</span>
